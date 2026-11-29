@@ -648,6 +648,9 @@ html.is-scrolling body { pointer-events: none; }
 .px__tagline .tg-line { display: block; white-space: nowrap; }
 .px__actions { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .hero--px .hero__cta { display: flex; align-items: center; gap: 20px; }
+/* Download CV: an outline button with a download arrow that dips on hover */
+.btn.btn--cv { gap: 9px; padding: 0 24px 0 20px; }
+.btn.btn--cv:hover svg { transform: translateY(2px); }
 .hero__link { font-size: 15px; color: var(--bone-2); border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: color .3s, border-color .3s; }
 .hero__link:hover { color: var(--accent); border-color: var(--accent); }
 .px__trust { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 14px; font-size: 13px; }
@@ -684,7 +687,7 @@ html.is-scrolling body { pointer-events: none; }
   .px__intro .eyebrow { justify-content: center; font-size: 11px; }
   .px__tagline { font-size: clamp(27px, 7.6vw, 38px); }
   .px__actions { align-items: center; gap: 18px; }
-  .hero--px .hero__cta { justify-content: center; }
+  .hero--px .hero__cta { justify-content: center; flex-wrap: wrap; row-gap: 14px; }
   .px__trust { justify-content: center; max-width: 340px; }
   .px__trust .eyebrow { width: 100%; justify-content: center; text-align: center; margin-bottom: 2px; }
   .hero__glow { top: 20%; }

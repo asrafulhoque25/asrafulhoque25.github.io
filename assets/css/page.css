@@ -89,4 +89,8 @@
 .cta-band .btn--ink { background: var(--ink); color: var(--bone); }
 .cta-band .btn--ink::before { background: var(--bone); }
 .cta-band .btn--ink:hover { color: var(--ink); }
+.cta-band__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta-band .btn--line { border: 1.5px solid var(--ink); color: var(--ink); }
+.cta-band .btn--line::before { background: var(--ink); }
+.cta-band .btn--line:hover { color: var(--bone); }
 
