@@ -187,7 +187,6 @@ const VERT = /* glsl */`
   uniform float uAspect;
   uniform vec2 uMouse;
   uniform float uForce;
-  uniform float uVel;
   uniform float uOpacity;
   uniform vec3 uC1;
   uniform vec3 uC2;
@@ -207,10 +206,11 @@ const VERT = /* glsl */`
     float wv = sin(p.x * 0.85 + uTime * 0.8) * cos(p.y * 0.7 + uTime * 0.55) + 0.5 * sin((p.x + p.y) * 0.45 - uTime * 0.5);
     p.z += wv * uWave;
     float edge = (1.0 - smoothstep(5.0, 7.0, abs(p.x))) * (1.0 - smoothstep(2.7, 3.9, abs(p.y)));
+    // between two shapes each pixel travels on a soft arc, mostly in depth, so the
+    // lines stay thin while one shape flows into the next instead of puffing into a cloud
     float mid = sin(t * 3.14159);
-    p += vec3(sin(aR.y * 6.28 + uTime * 0.9), cos(aR.y * 5.1 + uTime * 0.7), sin(aR.y * 4.3)) * mid * 0.5;
+    p += vec3(sin(aR.y * 6.28 + uTime * 0.9) * 0.12, cos(aR.y * 5.1 + uTime * 0.7) * 0.12, sin(aR.y * 4.3) * 0.55) * mid;
     p += vec3(sin(uTime * 0.8 + aR.y * 20.0), cos(uTime * 0.6 + aR.y * 13.0), 0.0) * 0.02;
-    p += vec3(sin(aR.y * 31.0), cos(aR.y * 17.0), 0.0) * uVel;
     // intro: pixels fly in from everywhere and assemble
     float ie = clamp((uIntro - aR.x * 0.45) / 0.55, 0.0, 1.0);
     ie = 1.0 - pow(1.0 - ie, 3.0);
@@ -284,7 +284,7 @@ export function createPixels(canvas, opts = {}) {
       vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending,
       uniforms: {
         uT: { value: 0 }, uTime: { value: 0 }, uIntro: { value: reduce ? 1 : 0 }, uSize: { value: params.size }, uPR: { value: pr },
-        uAspect: { value: 1 }, uMouse: { value: [9, 9] }, uForce: { value: params.cursor }, uVel: { value: 0 }, uOpacity: { value: 1 },
+        uAspect: { value: 1 }, uMouse: { value: [9, 9] }, uForce: { value: params.cursor }, uOpacity: { value: 1 },
         uC1: { value: new Color(c1) }, uC2: { value: new Color(c2) }, uWave: { value: 0 },
       },
     });
@@ -400,7 +400,7 @@ export function createPixels(canvas, opts = {}) {
 
   const cur = { s: 1, sx: 0, sy: 0, rx: 0, ry: 0, op: 1, wave: 0 };
   let first = true, light = 0, mx = 9, my = 9, tmx = 9, tmy = 9, px = 0, py = 0;
-  let time = 0, lastY = window.scrollY, vel = 0, introT = reduce ? 1 : 0, introDur = 0, introOn = false, introStart = 0;
+  let time = 0, lastY = window.scrollY, vel = 0, lean = 0, introT = reduce ? 1 : 0, introDur = 0, introOn = false, introStart = 0;
   let W = 0, H = 0, dtLast = 0.016;
 
   function resize() {
@@ -442,14 +442,16 @@ export function createPixels(canvas, opts = {}) {
     group.scale.setScalar(cur.s);
     const sway = reduce ? 0 : Math.sin(time * 0.3) * 4;
     const tx = tmx > 2 ? 0 : px, ty = tmy > 2 ? 0 : py;
-    group.rotation.set((cur.rx - ty * 5) * Math.PI / 180, (cur.ry + tx * 8 + sway) * Math.PI / 180, 0);
+    // while scrolling the shape leans a little in the scroll direction, like a card in a
+    // breeze, and settles back when the page stops; the pixels themselves stay put
+    lean = lerp(lean, reduce ? 0 : Math.max(-1, Math.min(1, vel / 2500)) * 9, 1 - Math.exp(-dtLast * 5));
+    group.rotation.set((cur.rx - ty * 5 + lean) * Math.PI / 180, (cur.ry + tx * 8 + sway) * Math.PI / 180, 0);
     camera.setViewOffset(W, H, -cur.sx * W, -cur.sy * H, W, H);
 
     mats.forEach((m) => {
       const u = m.uniforms;
       u.uT.value = t; u.uTime.value = time; u.uIntro.value = introT;
       u.uMouse.value[0] = mx; u.uMouse.value[1] = my;
-      u.uVel.value = Math.min(Math.abs(vel) / 4000, 0.35);
       u.uWave.value = reduce ? 0 : cur.wave;
     });
     glowMat.uniforms.uOpacity.value = cur.op * (1 - light);
