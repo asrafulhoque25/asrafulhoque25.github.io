@@ -1,20 +1,19 @@
 /* =========================================================
-   Hero name: the letters peel up off a tilted page (Three.js)
+   Hero name: letters lift off the page under the cursor (Three.js)
    After "Interactive Text Effect with Three.js & GLSL" by
    Paola Demichelis (Codrops): text on a finely divided plane,
-   seen at a low angle, where a smooth bump under the cursor
-   lifts the plane, so the letters there rise, curl over and
-   leave their shadow on the page.
+   where a smooth bump under the cursor lifts the plane.
 
-   Here the name leans back a little, from the first frame, and
-   stays at that angle. While the pointer is on the letters, the
-   letters under it come up off the page just a touch and cast a
-   soft shadow down and to the right, onto the letters and page
-   around them; when it leaves them the shadow fades away. The
-   angle never changes and the letters keep their shape.
+   The name stands straight and is drawn soft: a low-opacity
+   blue gradient, darker at the top, so it sits behind the
+   portrait without shouting. While the pointer is on the
+   letters, the letters under it come up a touch, brighten,
+   and cast a soft shadow down and to the right onto the
+   letters and page around them; when the pointer leaves they
+   settle back.
    ========================================================= */
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, PlaneGeometry, Mesh, ShaderMaterial,
+  WebGLRenderer, Scene, PerspectiveCamera, PlaneGeometry, Mesh, ShaderMaterial,
   CanvasTexture, LinearFilter
 } from 'three';
 
@@ -50,31 +49,23 @@ const TEXT_VERT = /* glsl */`
 `;
 
 // The text texture holds the letter shape in alpha and, in green, how far down its
-// word each pixel sits (0 top, 1 bottom). The shader colours it with the same
-// flowing gradient the HTML heading uses.
+// word each pixel sits (0 top, 1 bottom). The name is a soft blue gradient: faint at
+// the top, a little stronger at the bottom. Lifted letters come forward and brighten.
 const TEXT_FRAG = /* glsl */`
   uniform sampler2D uText;
-  uniform float uFlow;
   uniform float uOpacity;
   varying vec2 vUv;
   varying float vLift;
-  vec3 ramp(float g) {
-    vec3 c0 = vec3(0.965, 0.953, 0.925);
-    vec3 c1 = vec3(0.875, 0.898, 1.0);
-    vec3 c2 = vec3(0.557, 0.635, 1.0);
-    if (g < 0.22) return mix(c0, c1, g / 0.22);
-    if (g < 0.48) return mix(c1, c2, (g - 0.22) / 0.26);
-    if (g < 0.74) return mix(c2, c1, (g - 0.48) / 0.26);
-    return mix(c1, c0, (g - 0.74) / 0.26);
-  }
   void main() {
     vec4 t = texture2D(uText, vUv);
-    // empty page: draw nothing, so it never hides letters folded behind it
+    // empty page: draw nothing, so it never hides letters behind it
     if (t.a < 0.02) discard;
-    // same mapping as background-size: 100% 260% with a moving background-position
-    float g = (t.g + 1.6 * uFlow) / 2.6;
-    vec3 col = mix(ramp(g), vec3(1.0), 0.16 * vLift);
-    gl_FragColor = vec4(col, t.a * uOpacity);
+    float g = t.g;
+    vec3 col = mix(vec3(0.42, 0.5, 1.0), vec3(0.56, 0.63, 1.0), g);
+    float a = mix(0.3, 0.6, g);
+    col = mix(col, vec3(0.86, 0.89, 1.0), 0.55 * vLift);
+    a = mix(a, 0.95, 0.6 * vLift);
+    gl_FragColor = vec4(col, t.a * a * uOpacity);
   }
 `;
 
@@ -95,15 +86,13 @@ const SHADOW_FRAG = /* glsl */`
   void main() {
     vec2 caster = vUv * uSize - uCast;
     float k = liftAt(caster);
-    float a = texture2D(uShadow, caster / uSize).a * smoothstep(0.0, 0.6, k) * 0.78 * uOpacity;
+    float a = texture2D(uShadow, caster / uSize).a * smoothstep(0.0, 0.6, k) * 0.7 * uOpacity;
     gl_FragColor = vec4(0.0, 0.01, 0.05, a);
   }
 `;
 
 const smooth = (t) => t * t * (3 - 2 * t);
 
-// How far the page leans back (radians from upright). Fixed: it never changes.
-const TILT = 0.42;
 const FOV = 6;
 
 export function createHeroName(h1) {
@@ -119,9 +108,6 @@ export function createHeroName(h1) {
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 1, 20000);
-  // the page turns about a line through the middle of the letters
-  const pivot = new Group();
-  scene.add(pivot);
 
   const mkTex = (cv) => {
     const t = new CanvasTexture(cv);
@@ -144,15 +130,15 @@ export function createHeroName(h1) {
   });
   const textMat = new ShaderMaterial({
     vertexShader: TEXT_VERT, fragmentShader: TEXT_FRAG, transparent: true, depthTest: true, depthWrite: true,
-    uniforms: Object.assign({ uText: { value: textTex }, uFlow: { value: 0 } }, shared),
+    uniforms: Object.assign({ uText: { value: textTex } }, shared),
   });
   const shadowMesh = new Mesh(new PlaneGeometry(1, 1), shadowMat);
   const textMesh = new Mesh(new PlaneGeometry(1, 1), textMat);
   // letters first (they fill the depth buffer), then the shadow over the flat parts
   textMesh.renderOrder = 0; shadowMesh.renderOrder = 1;
-  pivot.add(shadowMesh, textMesh);
+  scene.add(shadowMesh, textMesh);
 
-  let W = 0, H = 0, dpr = 1, padTop = 0, bands = [], midDown = 0;
+  let W = 0, H = 0, dpr = 1, padTop = 0, bands = [];
 
   function drawWords(c, fs, cs, offsetX) {
     c.font = '400 ' + fs + 'px ' + cs.fontFamily;
@@ -224,18 +210,13 @@ export function createHeroName(h1) {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
 
-    // the page turns about the middle of the letters
-    midDown = bands.length ? (bands[0].y0 + bands[bands.length - 1].y1) / 2 : H / 2;
-    const pivotY = H / 2 - midDown;
-    pivot.position.set(0, pivotY, 0);
 
     // about one vertex every 4px, so the bump bends smoothly
     textMesh.geometry.dispose();
     textMesh.geometry = new PlaneGeometry(W, H, Math.min(420, Math.ceil(W / 4)), Math.min(180, Math.ceil(H / 4)));
     shadowMesh.geometry.dispose();
     shadowMesh.geometry = new PlaneGeometry(W, H);
-    textMesh.position.set(0, -pivotY, 0);
-    shadowMesh.position.set(0, -pivotY, 0.6);
+    shadowMesh.position.set(0, 0, 0.6);
 
     shared.uSize.value = [W, H];
     // the letters barely rise, so they keep their shape; the shadow does the work
@@ -249,18 +230,14 @@ export function createHeroName(h1) {
   const target = { x: -9999, y: -9999, near: false };
   const mouse = { x: -9999, y: -9999 };
   let on = 0, edge = 4, client = null;
-  const angle = TILT;
-  pivot.rotation.x = -angle;
-  // Only while the pointer is on the letters themselves (each word's cap-height box).
-  // The pointer is mapped onto the leaning page, so the part of the letter under it
-  // is the part that lifts.
+  // Only while the pointer is on the letters themselves (each word's cap-height box);
+  // the part of the letter under the pointer is the part that lifts.
   function point() {
     if (!client) { target.near = false; return; }
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const x = (client.x - r.left) * W / r.width;
-    const yScreen = (client.y - r.top) * H / r.height;
-    const yDown = midDown + (yScreen - midDown) / Math.cos(angle);
+    const yDown = (client.y - r.top) * H / r.height;
     target.near = bands.some((b) => x >= b.x0 - edge && x <= b.x1 + edge && yDown >= b.y0 - edge && yDown <= b.y1 + edge);
     if (target.near) { target.x = x; target.y = H - yDown; }
   }
@@ -291,15 +268,6 @@ export function createHeroName(h1) {
     shared.uAmp.value = smooth(Math.min(1, on));
   }
 
-  /* ---------- gradient flow, kept in step with the HTML heading's CSS animation ---------- */
-  let cssAnim = null;
-  try { cssAnim = words[0].getAnimations().find((a) => a.animationName === 'name-flow') || null; } catch (e) { cssAnim = null; }
-  function flow(now) {
-    const t = cssAnim && cssAnim.currentTime != null ? cssAnim.currentTime / 1000 : now / 1000;
-    const k = (t % 12) / 6;                       // 6s each way, alternating
-    return smooth(k <= 1 ? k : 2 - k);
-  }
-
   /* ---------- loop: only while the hero is on screen ---------- */
   let running = false, raf = 0, last = performance.now(), shown = false, opacity = 0;
   function frame(now) {
@@ -307,7 +275,6 @@ export function createHeroName(h1) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (shown && opacity < 1) opacity = Math.min(1, opacity + dt / 0.35);
     updatePointer(dt);
-    textMat.uniforms.uFlow.value = flow(now);
     shared.uOpacity.value = opacity;
     renderer.render(scene, camera);
   }
