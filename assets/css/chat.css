@@ -173,6 +173,8 @@
 html.chat-lock, html.chat-lock body { overflow: hidden; }
 /* keep the hero's buttons and "Trusted by" row clear of the chat button */
 @media (min-width: 901px) { .px__bar { right: calc(var(--gutter) + 76px); } }
+/* the gallery hint too */
+.gl3d .mem:not(.mem--flat) .mem__hint { right: max(calc(var(--gutter) + 76px), calc((100vw - var(--max)) / 2 + var(--gutter))); }
 
 @media (prefers-reduced-motion: reduce) {
   .chat__msg, .chat__chip { animation: none; }

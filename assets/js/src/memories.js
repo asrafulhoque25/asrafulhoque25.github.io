@@ -48,26 +48,25 @@ const FRAG = /* glsl */`
     float d = rbox(p, vec2(uAspect * 0.5, 0.5), 0.05);
     float a = 1.0 - smoothstep(-0.006, 0.002, d);
     float fadeY = 1.0 - smoothstep(2.5, 3.9, abs(vY));
-    if (!gl_FrontFacing) {
-      // the back of a photo: a dark card with a faint edge, so the whole spiral reads in 3D
-      float edge = 1.0 - smoothstep(0.0, 0.014, abs(d + 0.007));
-      vec3 c = mix(vec3(0.075, 0.08, 0.11), vec3(0.30, 0.42, 1.0), edge * 0.7);
-      gl_FragColor = vec4(c, a * 0.62 * fadeY * uReady);
-      return;
-    }
+    // Both sides of a card show its photo, so no card in the spiral is ever empty.
+    // From behind the photo is flipped back the right way round, and stays grey and
+    // dim like any photo turned away from you.
+    bool front = gl_FrontFacing;
+    vec2 tuv = front ? uv : vec2(1.0 - uv.x, uv.y);
+    float facing = front ? vFacing : -vFacing;
     float sh = clamp(uVel, -1.0, 1.0) * 0.018;
     vec3 col;
-    col.r = texture2D(uTex, uv + vec2(sh, 0.0)).r;
-    col.g = texture2D(uTex, uv).g;
-    col.b = texture2D(uTex, uv - vec2(sh, 0.0)).b;
-    // in focus at the front: full colour; turning away: grey and dim
-    float focus = max(smoothstep(0.72, 0.98, vFacing), uHover);
+    col.r = texture2D(uTex, tuv + vec2(sh, 0.0)).r;
+    col.g = texture2D(uTex, tuv).g;
+    col.b = texture2D(uTex, tuv - vec2(sh, 0.0)).b;
+    // in focus at the front: full colour; turning away or seen from behind: grey and dim
+    float focus = front ? max(smoothstep(0.72, 0.98, facing), uHover) : 0.0;
     float g = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(vec3(g) * vec3(0.92, 0.95, 1.08), col, focus);
-    col *= mix(0.42, 1.0, focus);
-    float vis = smoothstep(-0.2, 0.3, vFacing) * fadeY;
-    // thin cobalt outline on the photo in focus
-    float rim = (1.0 - smoothstep(0.0, 0.012, abs(d + 0.006))) * focus * 0.9;
+    col *= mix(front ? 0.42 : 0.34, 1.0, focus);
+    float vis = smoothstep(-0.2, 0.3, facing) * fadeY;
+    // thin cobalt outline: bright on the photo in focus, faint on the others
+    float rim = (1.0 - smoothstep(0.0, 0.012, abs(d + 0.006))) * max(focus * 0.9, 0.35);
     col = mix(col, vec3(0.30, 0.42, 1.0), rim);
     gl_FragColor = vec4(col, a * vis * uReady);
   }
