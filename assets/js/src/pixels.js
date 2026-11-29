@@ -228,7 +228,7 @@ const VERT = /* glsl */`
       float shake = smoothstep(0.0, 0.08, L) * (1.0 - smoothstep(0.3, 0.6, L));
       p.x += sin(L * 95.0) * 0.07 * shake;
       // the flame below the nozzle grows and flickers once the engine fires
-      if (home.y < -1.28 && abs(home.x) < 0.4) {
+      if (L < 2.0 && home.y < -1.28 && abs(home.x) < 0.4) {
         float burn = smoothstep(0.05, 0.4, L) * (1.0 + 0.35 * sin(L * 38.0 + aR.y * 6.28));
         p.y = -1.28 + (home.y + 1.28) * (1.0 + 1.4 * burn);
         p.x = home.x * (1.0 + 0.3 * burn);
@@ -462,7 +462,22 @@ export function createPixels(canvas, opts = {}) {
   hit.setAttribute('data-cursor', 'Launch');
   hit.hidden = true;
   document.body.appendChild(hit);
-  hit.addEventListener('click', () => { if (!reduce && launchT === 0) launchT = 0.0001; });
+  hit.addEventListener('click', () => launch());
+
+  // The rocket takes the page with it: as it lifts off, the page scrolls to the top in
+  // step with the flight. While it rides, the scene stays on the rocket; at the top its
+  // pixels gather into the shape of the section there.
+  let riding = false, rideStarted = false, arriving = false, arriveAt = 0;
+  const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  function launch() {
+    if (reduce || launchT !== 0) return;
+    launchT = 0.0001;
+    riding = !!window.__lenis && window.scrollY > 200;
+    rideStarted = false; arriving = false;
+    // during the ride the pixels fly in front of the page, so sections with solid
+    // backgrounds don't hide the rocket on its way up
+    if (riding) document.documentElement.classList.add('px-ride');
+  }
   const corner = new Vector3();
   function placeHit(showing) {
     if (!showing || launchT > 0 || reduce) { if (!hit.hidden) hit.hidden = true; return; }
@@ -561,6 +576,7 @@ export function createPixels(canvas, opts = {}) {
     const seg = segment(window.scrollY);
     let a = seg.A.shape, b = seg.B.shape, t = seg.t;
     if (reduce) t = t < 0.5 ? 0 : 1;
+    if (riding) { a = 'rocket'; b = 'rocket'; t = 0; }
     if (manual || manualT < 1) {
       manualT = Math.min(1, manualT + dtLast / 1.3);
       a = manualFrom; b = manual || manualTo; t = manualT;
@@ -569,7 +585,8 @@ export function createPixels(canvas, opts = {}) {
     // pose follows the scroll, eased
     const k = first ? 1 : 1 - Math.exp(-dtLast * 3.5);
     first = false;
-    POSE.forEach((p) => { cur[p] = lerp(cur[p], lerp(seg.A[p], seg.B[p], seg.t), k); });
+    // (held still while the rocket carries the page to the top)
+    if (!riding) POSE.forEach((p) => { cur[p] = lerp(cur[p], lerp(seg.A[p], seg.B[p], seg.t), k); });
     light = lerp(light, document.documentElement.classList.contains('is-light') ? 1 : 0, 1 - Math.exp(-dtLast * 4));
 
     group.scale.setScalar(cur.s);
@@ -577,19 +594,30 @@ export function createPixels(canvas, opts = {}) {
     const tx = tmx > 2 ? 0 : px, ty = tmy > 2 ? 0 : py;
     // while scrolling the shape leans a little in the scroll direction, like a card in a
     // breeze, and settles back when the page stops; the pixels themselves stay put
-    lean = lerp(lean, reduce ? 0 : Math.max(-1, Math.min(1, vel / 2500)) * 9, 1 - Math.exp(-dtLast * 5));
+    lean = lerp(lean, reduce || riding || arriving ? 0 : Math.max(-1, Math.min(1, vel / 2500)) * 9, 1 - Math.exp(-dtLast * 5));
     group.rotation.set((cur.rx - ty * 5 + lean) * Math.PI / 180, (cur.ry + tx * 8 + sway) * Math.PI / 180, 0);
     camera.setViewOffset(W, H, -cur.sx * W, -cur.sy * H, W, H);
 
     // the rocket can be launched only while it is the shape on screen
     const rocketShown = !manual && manualT >= 1 && ((t < 0.12 && a === 'rocket') || (t > 0.88 && b === 'rocket'));
     if (launchT > 0) {
-      launchT = rocketShown ? launchT + dtLast : 0;
-      if (launchT > LAUNCH_END) launchT = 0;
+      launchT = rocketShown || riding || arriving ? launchT + dtLast : 0;
+      // lift-off: the page follows the rocket up to the top
+      if (riding && !rideStarted && launchT > 0.42) {
+        rideStarted = true;
+        window.__lenis.scrollTo(0, {
+          duration: 1.75, easing: easeInOutCubic, lock: true, force: true,
+          onComplete: () => { riding = false; arriving = true; arriveAt = launchT; document.documentElement.classList.remove('px-ride'); },
+        });
+      }
+      if (launchT > LAUNCH_END) { launchT = 0; riding = false; arriving = false; }
     }
+    if (launchT === 0 && riding) { riding = false; document.documentElement.classList.remove('px-ride'); }
     smoke.visible = launchT > 0;
     smokeMat.uniforms.uLaunch.value = launchT;
-    smokeMat.uniforms.uOpacity.value = cur.op * (1 - light) + 0.25;
+    // after the ride the smoke clears quickly, so it never swings with the new pose
+    const clear = arriving ? Math.max(0, 1 - (launchT - arriveAt) / 0.45) : 1;
+    smokeMat.uniforms.uOpacity.value = (cur.op * (1 - light) + 0.25) * clear;
     placeHit(rocketShown);
 
     mats.forEach((m) => {
@@ -670,6 +698,6 @@ export function createPixels(canvas, opts = {}) {
     },
     measure,
     // launch the footer rocket (only while it is on screen)
-    launch() { if (!reduce && launchT === 0) launchT = 0.0001; },
+    launch,
   };
 }
