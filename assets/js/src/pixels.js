@@ -7,7 +7,7 @@
    ========================================================= */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute,
-  Points, ShaderMaterial, AdditiveBlending, NormalBlending, Color, Group, ColorManagement
+  Points, ShaderMaterial, AdditiveBlending, NormalBlending, Color, Group, ColorManagement, Vector3
 } from 'three';
 
 ColorManagement.enabled = false;   // colours are used exactly as written
@@ -191,10 +191,12 @@ const VERT = /* glsl */`
   uniform vec3 uC1;
   uniform vec3 uC2;
   uniform float uWave;
+  uniform float uLaunch;  // seconds since the footer rocket was launched; 0 while parked
   attribute vec3 aA;
   attribute vec3 aB;
   attribute vec3 aS;
   attribute vec4 aR;     // delay, phase, size, sparkle
+  attribute float aK;    // 1 for pixels that form shapes, 0 for the free dust
   varying vec3 vCol;
   varying float vA;
   void main() {
@@ -215,6 +217,33 @@ const VERT = /* glsl */`
     float ie = clamp((uIntro - aR.x * 0.45) / 0.55, 0.0, 1.0);
     ie = 1.0 - pow(1.0 - ie, 3.0);
     p = mix(aS, p, ie);
+    // Rocket launch (footer): a short shake, then the rocket lifts off and accelerates
+    // out of the top of the screen with its flame stretching; a moment later its
+    // pixels fly back in and it is parked again.
+    float shown = 1.0;
+    if (uLaunch > 0.0 && aK > 0.5) {
+      vec3 home = p;
+      float L = uLaunch;
+      float lift = max(0.0, L - 0.4);
+      float shake = smoothstep(0.0, 0.08, L) * (1.0 - smoothstep(0.3, 0.6, L));
+      p.x += sin(L * 95.0) * 0.07 * shake;
+      // the flame below the nozzle grows and flickers once the engine fires
+      if (home.y < -1.28 && abs(home.x) < 0.4) {
+        float burn = smoothstep(0.05, 0.4, L) * (1.0 + 0.35 * sin(L * 38.0 + aR.y * 6.28));
+        p.y = -1.28 + (home.y + 1.28) * (1.0 + 1.4 * burn);
+        p.x = home.x * (1.0 + 0.3 * burn);
+      }
+      p.y += 0.5 * 34.0 * lift * lift;
+      shown = 1.0 - smoothstep(1.55, 1.7, L);
+      // the way back: pixels gather from around the spot and settle into the rocket
+      float back = smoothstep(2.3, 3.3, L);
+      if (L > 2.3) {
+        vec3 from = home + vec3(sin(aR.y * 41.0) * 3.2, cos(aR.z * 29.0) * 2.2 - 1.5, sin(aR.w * 17.0));
+        float e = 1.0 - pow(1.0 - back, 3.0);
+        p = mix(from, home, e);
+        shown = smoothstep(0.0, 0.25, back);
+      }
+    }
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     vec4 clip = projectionMatrix * mv;
     // the cursor pushes pixels aside
@@ -231,7 +260,7 @@ const VERT = /* glsl */`
     float g = clamp(p.x * 0.11 + p.y * 0.05 + 0.5, 0.0, 1.0);
     vCol = mix(uC1, uC2, g);
     vCol = mix(vCol, vec3(1.0), step(0.93, aR.w) * 0.8);
-    vA = uOpacity * (0.75 + 0.25 * sin(uTime * 2.0 + aR.y * 40.0)) * smoothstep(0.0, 0.2, uIntro) * (1.0 + f * 0.6) * edge * near;
+    vA = uOpacity * (0.75 + 0.25 * sin(uTime * 2.0 + aR.y * 40.0)) * smoothstep(0.0, 0.2, uIntro) * (1.0 + f * 0.6) * edge * near * shown;
     vCol = mix(vCol, vec3(1.0), clamp(wv, 0.0, 1.0) * uWave * 1.2);
   }
 `;
@@ -245,6 +274,43 @@ const FRAG = /* glsl */`
     float s = 1.0 - smoothstep(0.36, 0.5, max(q.x, q.y));
     if (s < 0.05) discard;
     gl_FragColor = vec4(vCol, s * vA);
+  }
+`;
+
+// Rocket smoke: its own small set of square pixels. Each puff leaves the nozzle at
+// its own moment of the flight, bursts out (sideways near the pad, down behind the
+// rocket once it flies), slows, drifts and swells, and fades away.
+const SMOKE_VERT = /* glsl */`
+  uniform float uLaunch;
+  uniform vec3 uNozzle;   // the nozzle, in the shape's own units
+  uniform float uSize;
+  uniform float uPR;
+  uniform float uOpacity;
+  attribute float aE;     // when this puff leaves the nozzle (s)
+  attribute float aLife;  // how long it lasts (s)
+  attribute vec3 aV;      // its burst velocity
+  attribute vec4 aQ;      // random numbers
+  varying float vA;
+  varying vec3 vCol;
+  void main() {
+    float age = uLaunch - aE;
+    float lift = max(0.0, aE - 0.4);
+    vec3 emit = uNozzle + vec3((aQ.x - 0.5) * 0.25, 0.5 * 34.0 * lift * lift, 0.0);
+    float k = 2.4;
+    float a = max(age, 0.0);
+    vec3 p = emit + aV * (1.0 - exp(-k * a)) / k;
+    // after the burst it billows: spreads out, drifts up a little and sways
+    p.x += (aQ.x - 0.5) * 0.9 * a + sin(a * 1.7 + aQ.y * 6.28) * 0.22 * a;
+    p.y += (aQ.y - 0.5) * 0.6 * a + 0.22 * a * a;
+    p.z += (aQ.z - 0.5) * 0.6 * a;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+    float grow = 1.0 + a * 1.6;
+    gl_PointSize = uSize * (0.7 + aQ.w * 0.8) * grow * uPR * 8.0 / -mv.z;
+    float t = clamp(a / aLife, 0.0, 1.0);
+    vA = uOpacity * step(0.0, age) * (1.0 - step(1.0, a / aLife)) * smoothstep(0.0, 0.06, a) * pow(1.0 - t, 1.5) * 0.75;
+    // hot and bright near the nozzle, cooling to a soft blue-grey
+    vCol = mix(vec3(1.0, 0.97, 0.9), mix(vec3(0.72, 0.78, 1.0), vec3(0.45, 0.52, 0.85), t), smoothstep(0.0, 0.25, a));
   }
 `;
 
@@ -285,7 +351,7 @@ export function createPixels(canvas, opts = {}) {
       uniforms: {
         uT: { value: 0 }, uTime: { value: 0 }, uIntro: { value: reduce ? 1 : 0 }, uSize: { value: params.size }, uPR: { value: pr },
         uAspect: { value: 1 }, uMouse: { value: [9, 9] }, uForce: { value: params.cursor }, uOpacity: { value: 1 },
-        uC1: { value: new Color(c1) }, uC2: { value: new Color(c2) }, uWave: { value: 0 },
+        uC1: { value: new Color(c1) }, uC2: { value: new Color(c2) }, uWave: { value: 0 }, uLaunch: { value: 0 },
       },
     });
   }
@@ -339,6 +405,9 @@ export function createPixels(canvas, opts = {}) {
     g.setAttribute('aA', attrA); g.setAttribute('aB', attrB);
     g.setAttribute('aS', new BufferAttribute(aS, 3));
     g.setAttribute('aR', new BufferAttribute(aR, 4));
+    const aK = new Float32Array(N);
+    aK.fill(1, 0, nShape);
+    g.setAttribute('aK', new BufferAttribute(aK, 1));
     if (glow.geometry) glow.geometry.dispose();
     glow.geometry = g; ink.geometry = g;
     loaded = [null, null];
@@ -351,6 +420,67 @@ export function createPixels(canvas, opts = {}) {
   }
   build();
 
+  /* ---------- the footer rocket: click to launch ---------- */
+  const SMOKE_N = small ? 420 : 900;
+  const smokeGeo = new BufferGeometry();
+  {
+    const pos = new Float32Array(SMOKE_N * 3), aE = new Float32Array(SMOKE_N), aLife = new Float32Array(SMOKE_N);
+    const aV = new Float32Array(SMOKE_N * 3), aQ = new Float32Array(SMOKE_N * 4);
+    for (let i = 0; i < SMOKE_N; i++) {
+      const pad = i < SMOKE_N * 0.4;                       // the first puffs roll out over the pad
+      aE[i] = pad ? 0.12 + Math.random() * 0.45 : 0.4 + Math.random() * 1.25;
+      aLife[i] = pad ? 1.6 + Math.random() * 1.2 : 0.9 + Math.random() * 1.0;
+      const side = Math.random() < 0.5 ? -1 : 1;
+      aV[i * 3] = pad ? side * (0.5 + Math.random() * 2.6) : (Math.random() - 0.5) * 1.6;
+      aV[i * 3 + 1] = pad ? -0.2 + Math.random() * 1.1 : -(0.8 + Math.random() * 2.0);
+      aV[i * 3 + 2] = (Math.random() - 0.5) * 0.8;
+      for (let j = 0; j < 4; j++) aQ[i * 4 + j] = Math.random();
+    }
+    smokeGeo.setAttribute('position', new BufferAttribute(pos, 3));
+    smokeGeo.setAttribute('aE', new BufferAttribute(aE, 1));
+    smokeGeo.setAttribute('aLife', new BufferAttribute(aLife, 1));
+    smokeGeo.setAttribute('aV', new BufferAttribute(aV, 3));
+    smokeGeo.setAttribute('aQ', new BufferAttribute(aQ, 4));
+  }
+  const smokeMat = new ShaderMaterial({
+    vertexShader: SMOKE_VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
+    uniforms: { uLaunch: { value: 0 }, uNozzle: { value: new Vector3(0, -1.3, 0) }, uSize: { value: params.size }, uPR: { value: pr }, uOpacity: { value: 1 } },
+  });
+  const smoke = new Points(smokeGeo, smokeMat);
+  smoke.frustumCulled = false;
+  smoke.visible = false;
+  group.add(smoke);
+
+  let launchT = 0;          // seconds since launch; 0 while the rocket is parked
+  const LAUNCH_END = 3.5;
+  // the rocket's box in its own units (from its drawing: 64..192 across, 24..238 down)
+  const ROCKET = { x0: -1.3, x1: 1.3, y0: -2.2, y1: 2.1 };
+  const hit = document.createElement('button');
+  hit.type = 'button';
+  hit.className = 'rocket-hit';
+  hit.setAttribute('aria-label', 'Launch the rocket');
+  hit.setAttribute('data-cursor', 'Launch');
+  hit.hidden = true;
+  document.body.appendChild(hit);
+  hit.addEventListener('click', () => { if (!reduce && launchT === 0) launchT = 0.0001; });
+  const corner = new Vector3();
+  function placeHit(showing) {
+    if (!showing || launchT > 0 || reduce) { if (!hit.hidden) hit.hidden = true; return; }
+    group.updateMatrixWorld();
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    [[ROCKET.x0, ROCKET.y0], [ROCKET.x1, ROCKET.y0], [ROCKET.x0, ROCKET.y1], [ROCKET.x1, ROCKET.y1]].forEach((c) => {
+      corner.set(c[0], c[1], 0);
+      group.localToWorld(corner);
+      corner.project(camera);
+      const sx = (corner.x + 1) / 2 * W, sy = (1 - corner.y) / 2 * H;
+      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    });
+    hit.hidden = false;
+    hit.style.transform = 'translate(' + Math.round(x0) + 'px,' + Math.round(y0) + 'px)';
+    hit.style.width = Math.round(x1 - x0) + 'px';
+    hit.style.height = Math.round(y1 - y0) + 'px';
+  }
+
   /* ---------- one pose and one shape per section ---------- */
   const keys = (opts.keys || []).map((k) => {
     const o = Object.assign({ shape: 'code', s: 1, sx: 0, sy: 0, rx: 0, ry: 0, op: 1, wave: 0 }, k);
@@ -362,12 +492,15 @@ export function createPixels(canvas, opts = {}) {
   let anchors = [];
   function measure() {
     const vh = window.innerHeight, y0 = window.scrollY;
+    // a short last section can't scroll to the middle of the screen; cap every anchor at
+    // the bottom of the page so the last shape (the footer rocket) still fully forms
+    const maxY = Math.max(0, document.documentElement.scrollHeight - vh - 2);
     const list = [];
     keys.forEach((k) => {
       const el = document.querySelector(k.el);
       if (!el) return;
       const r = el.getBoundingClientRect();
-      list.push({ k, a: y0 + r.top + Math.min(r.height, vh) * 0.5 - vh * 0.5 });
+      list.push({ k, a: Math.min(maxY, y0 + r.top + Math.min(r.height, vh) * 0.5 - vh * 0.5) });
     });
     list.sort((p, q) => p.a - q.a);
     anchors = list;
@@ -448,9 +581,20 @@ export function createPixels(canvas, opts = {}) {
     group.rotation.set((cur.rx - ty * 5 + lean) * Math.PI / 180, (cur.ry + tx * 8 + sway) * Math.PI / 180, 0);
     camera.setViewOffset(W, H, -cur.sx * W, -cur.sy * H, W, H);
 
+    // the rocket can be launched only while it is the shape on screen
+    const rocketShown = !manual && manualT >= 1 && ((t < 0.12 && a === 'rocket') || (t > 0.88 && b === 'rocket'));
+    if (launchT > 0) {
+      launchT = rocketShown ? launchT + dtLast : 0;
+      if (launchT > LAUNCH_END) launchT = 0;
+    }
+    smoke.visible = launchT > 0;
+    smokeMat.uniforms.uLaunch.value = launchT;
+    smokeMat.uniforms.uOpacity.value = cur.op * (1 - light) + 0.25;
+    placeHit(rocketShown);
+
     mats.forEach((m) => {
       const u = m.uniforms;
-      u.uT.value = t; u.uTime.value = time; u.uIntro.value = introT;
+      u.uT.value = t; u.uTime.value = time; u.uIntro.value = introT; u.uLaunch.value = launchT;
       u.uMouse.value[0] = mx; u.uMouse.value[1] = my;
       u.uWave.value = reduce ? 0 : cur.wave;
     });
@@ -482,6 +626,7 @@ export function createPixels(canvas, opts = {}) {
         if (slow > 50) {
           degraded = true; pr = 1; renderer.setPixelRatio(1); resize();
           mats.forEach((m) => { m.uniforms.uPR.value = 1; });
+          smokeMat.uniforms.uPR.value = 1;
           glow.geometry.setDrawRange(0, Math.round(N * 0.6));
         }
         frames = 0; slow = 0;
@@ -518,10 +663,13 @@ export function createPixels(canvas, opts = {}) {
       }
       if (rebuild) build();
       mats.forEach((m) => { m.uniforms.uSize.value = params.size; m.uniforms.uForce.value = params.cursor; });
+      smokeMat.uniforms.uSize.value = params.size;
       glowMat.uniforms.uC1.value.set(params.colorA);
       glowMat.uniforms.uC2.value.set(params.colorB);
       if (reduce) render();
     },
     measure,
+    // launch the footer rocket (only while it is on screen)
+    launch() { if (!reduce && launchT === 0) launchT = 0.0001; },
   };
 }
