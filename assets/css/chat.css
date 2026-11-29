@@ -125,6 +125,7 @@
   font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s, filter .2s, background .25s;
 }
 .chat__go { background: var(--c-wa); color: var(--c-wa-ink); }
+.chat__go--cv { background: var(--c-accent); color: #fff; }
 .chat__go:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .chat__alt { height: 36px; background: transparent; color: var(--c-mute); font-weight: 500; font-size: 13px; }
 .chat__alt:hover { color: var(--c-text); background: var(--c-bg-3); }
@@ -170,6 +171,8 @@
   .chat__nudge { width: min(252px, calc(100vw - 90px)); }
 }
 html.chat-lock, html.chat-lock body { overflow: hidden; }
+/* keep the hero's buttons and "Trusted by" row clear of the chat button */
+@media (min-width: 901px) { .px__bar { right: calc(var(--gutter) + 76px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .chat__msg, .chat__chip { animation: none; }

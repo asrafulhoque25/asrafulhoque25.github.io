@@ -16,6 +16,7 @@
   var FIVERR = 'https://www.fiverr.com/asrafulpro';
   var AVATAR = '/assets/images/asraful-face.webp';
   var SITE = 'asrafulhoque25.github.io';
+  var CV = '/assets/files/Md-Asraful-Hoque-Full-Stack-Developer-CV.pdf';
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -44,6 +45,7 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
   };
 
@@ -222,7 +224,8 @@
       { label: '💰 Pricing', go: pricing },
       { label: '⏱ How long does it take?', go: timeline },
       { label: '🗂 See my work', go: work },
-      { label: '💬 Talk to Asraful', go: talk }
+      { label: '💬 Talk to Asraful', go: talk },
+      { label: '📄 Download CV', go: cv }
     ]);
   }
   function restart() { brief = {}; say('Sure, let\'s start again.'); menu(true); }
@@ -285,6 +288,12 @@
     say('There are 19 projects in my <a href="' + (onHome ? '#index' : '/#index') + '" class="chat__all">project index</a>.');
     chips([{ label: 'Start a project', go: project, primary: true }, { label: 'Back', go: function () { menu(); } }]);
   }
+  function cv() {
+    var card = el('div', 'chat__card',
+      '<a class="chat__go chat__go--cv" href="' + CV + '" download type="application/pdf">' + ICON.download + '<span>Download CV (PDF)</span></a>');
+    say('Here\'s my CV: experience, skills and selected projects, 2 pages.', card);
+    chips([{ label: 'Start a project', go: project, primary: true }, { label: 'Back', go: function () { menu(); } }]);
+  }
   function talk() {
     say('Sure! Tell me in a line what you need, and I\'ll open WhatsApp with your message.');
     ask('message', 'What do you need?');
@@ -308,6 +317,7 @@
     if (/seo|speed|google|rank/.test(t)) return topic('seo');
     if (/backend|api|database|server|deploy/.test(t)) return topic('backend');
     if (/abroad|outside|usa|uk|europe|uae|remote|international/.test(t)) return topic('remote');
+    if (/\bcv\b|resume|résumé/.test(t)) return cv();
     if (/portfolio|work|projects?|example|sample/.test(t)) return work();
     if (/whatsapp|call|talk|contact|phone|number|hire/.test(t)) { brief.message = v; return handoff(); }
     brief.message = v;
