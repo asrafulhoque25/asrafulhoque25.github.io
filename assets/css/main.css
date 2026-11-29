@@ -561,20 +561,18 @@ html.is-scrolling body { pointer-events: none; }
   font-size: clamp(90px, 15.4vw, 300px); line-height: .86; letter-spacing: .005em; text-transform: uppercase;
 }
 .px__title { z-index: 2; color: var(--bone); margin: 0; }
+/* Soft name: a low-opacity blue gradient, fainter at the top, so it sits behind the
+   portrait instead of shouting. The WebGL copy uses the same colours. */
 .px__word {
   display: inline-block;
-  background: linear-gradient(180deg, #f6f3ec 0%, #dfe5ff 22%, #8ea2ff 48%, #dfe5ff 74%, #f6f3ec 100%);
-  background-size: 100% 260%; background-position: 50% 0%;
+  background: linear-gradient(180deg, rgba(107, 128, 255, .3) 0%, rgba(143, 161, 255, .6) 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  animation: name-flow 6s ease-in-out infinite alternate;
 }
-@keyframes name-flow { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
-@media (prefers-reduced-motion: reduce) { .px__word { animation: none; background-position: 50% 30%; } }
-/* WebGL copy of the name (grid distortion on hover) sits over the HTML letters */
+/* WebGL copy of the name (lift and shadow on hover) sits over the HTML letters */
 .px__gl { position: absolute; left: 0; width: 100%; z-index: 1; display: block; pointer-events: none; }
 .px__title.has-gl .px__word { background-image: none; }
 .px__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.px__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(77, 107, 255, .8); opacity: 0; }
+.px__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(77, 107, 255, .5); opacity: 0; }
 
 /* Portrait in front of the name */
 .px__portrait { position: absolute; left: 50%; bottom: 0; z-index: 4; width: min(84vh, 68vw); aspect-ratio: 1; margin: 0; transform: translateX(-50%); }
@@ -664,7 +662,8 @@ html.is-scrolling body { pointer-events: none; }
   .px__stage { height: auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center;
     padding: 92px var(--gutter) 40px; text-align: center; }
   .px__title { position: relative; top: auto; order: 1; font-size: 27vw; line-height: .84; white-space: normal; }
-  .px__word { display: block; }
+  /* each word on its own line, centred (the WebGL copy follows these boxes) */
+  .px__word { display: block; width: fit-content; margin-inline: auto; }
   .px__echoes { display: none; }
   .px__portrait { position: relative; left: auto; bottom: auto; transform: none; order: 2; z-index: 4;
     width: min(92vw, 460px); margin: -20vw auto 0; }
