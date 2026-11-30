@@ -1297,3 +1297,30 @@ html.is-light.is-white { --ink: #ffffff; --ink-2: #f5f5f7; --ink-3: #ececf0; --g
 /* while the rocket carries the page to the top, its pixels fly in front of the content */
 html.px-ride .pixels { z-index: 140; }
 .rocket-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Phones: hero name line spacing, tidier footer, glass contact card ---------- */
+/* the contact form card is see-through like the other cards over the pixel scene */
+.has-pixels .form { background-color: color-mix(in srgb, var(--ink) 74%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+
+/* the slot the pixel rocket parks in on phones (the pixel scene aims at it) */
+.footer__rocket { display: none; }
+
+@media (max-width: 900px) {
+  /* room between the two lines of the giant name */
+  .px__title { line-height: 1; }
+  .px__portrait { margin-top: -23vw; }
+
+  /* footer: mail on top, back-to-top and the rocket on one row, then the name,
+     links, profiles and the small print, with tighter gaps */
+  .footer { padding: 40px var(--gutter) 26px; }
+  .footer__top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 16px; }
+  .footer__mail { grid-column: 1 / -1; font-size: clamp(19px, 5.1vw, 30px); }
+  .footer__up { grid-column: 1; grid-row: 2; align-self: center; width: 52px; height: 52px; }
+  .has-pixels .footer__rocket { display: block; grid-column: 2; grid-row: 2; width: 8.5vh; height: 12vh; margin-right: 6px; }
+  .footer__big { margin: 14px 0 24px; }
+  .footer__bottom { display: grid; gap: 20px; padding-top: 22px; }
+  .footer__nav { order: 1; gap: 10px 20px; font-size: 14px; }
+  .footer__social { order: 2; }
+  .footer__bottom > p:first-child { order: 3; }
+  .footer__made { order: 4; margin-top: -12px; }
+}

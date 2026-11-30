@@ -150,7 +150,8 @@ export function createMemories(root, opts = {}) {
   let p = progress(), vel = 0, last = performance.now(), t = 0, active = -1, running = false, raf = 0, tilt = 0, ttilt = 0;
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    // the first frame after start() can carry a timestamp from before it; never step backwards
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; t += dt;
     const target = progress();
     const np = p + (target - p) * (1 - Math.exp(-dt * 7));
     const v = (np - p) / Math.max(dt, 0.001);
@@ -184,7 +185,7 @@ export function createMemories(root, opts = {}) {
       m.scale.set(s, s, 1);
     });
 
-    const ai = Math.round(k);
+    const ai = Math.max(0, Math.min(N - 1, Math.round(k)));
     if (ai !== active) { active = ai; if (opts.onChange) opts.onChange(ai, meshes[ai].userData.alt, N); }
     if (opts.onProgress) opts.onProgress(p);
     renderer.render(scene, camera);
