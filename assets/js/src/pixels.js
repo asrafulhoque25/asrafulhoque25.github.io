@@ -517,6 +517,21 @@ export function createPixels(canvas, opts = {}) {
       const r = el.getBoundingClientRect();
       list.push({ k, a: Math.min(maxY, y0 + r.top + Math.min(r.height, vh) * 0.5 - vh * 0.5) });
     });
+    // a shape can be parked in a slot on the page (the footer rocket on phones): aim it at
+    // the spot that element will be on screen once its section is reached
+    list.forEach((p) => {
+      if (!p.k.at || !W) return;
+      const slot = document.querySelector(p.k.at);
+      if (!slot || !slot.offsetWidth) return;
+      const r = slot.getBoundingClientRect();
+      p.k.sx = (r.left + r.width / 2 - W / 2) / W;
+      p.k.sy = (r.top + y0 - p.a + r.height / 2 - H / 2) / H;
+      // and size the rocket to the slot's height, whatever the camera's field of view
+      if (p.k.shape === 'rocket') {
+        const unit = H / (2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360));
+        p.k.s = r.height / ((ROCKET.y1 - ROCKET.y0) * unit);
+      }
+    });
     list.sort((p, q) => p.a - q.a);
     anchors = list;
   }
