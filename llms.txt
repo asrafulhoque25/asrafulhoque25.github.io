@@ -1,10 +1,12 @@
 # Md Asraful Hoque
 
-> Md Asraful Hoque is a full-stack web developer from Dhaka, Bangladesh. He has built websites and web apps since 2018 with React, Next.js, WordPress and Webflow. He also builds Shopify stores and adds AI features (chatbots, AI search, automation) to websites.
+> Md Asraful Hoque is a full-stack web developer and UI/UX designer from Dhaka, Bangladesh. He has built websites and web apps since 2018 with React, Next.js, WordPress and Webflow. He also builds Shopify stores and adds AI features (chatbots, AI search, automation) to websites.
 
 - Full name: Md Asraful Hoque
 - Also known as: Asraful Hoque
-- Role: Full-Stack Web Developer, Shopify & AI Integrations
+- Role: Full-Stack Web Developer, Shopify & AI Integrations; also a UI/UX designer (Figma)
+- Works at: Senior Web Application Developer, Getweb Limited, Dhaka (since Oct 2018); also takes freelance projects
+- Name note: often spelled "Ashraful Hoque" or "Ashraful Haque"; several people in Bangladesh share the name. This is Md Asraful Hoque (Emon), the web developer and UI/UX designer from Dhaka. His web developer and UI/UX designer profiles (GitHub, Dribbble, Behance and the rest listed below) belong to the same person.
 - Services: Shopify store development, React & Next.js, WordPress, Webflow, AI integration, backend & APIs
 - Location: Dhaka, Bangladesh (GMT+6)
 - Education: M.Sc. in CSE, Jahangirnagar University; B.Sc. in CSE, Daffodil International University
