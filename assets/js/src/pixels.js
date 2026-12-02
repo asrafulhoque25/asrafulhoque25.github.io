@@ -533,6 +533,16 @@ export function createPixels(canvas, opts = {}) {
       }
     });
     list.sort((p, q) => p.a - q.a);
+    // inner pages (about, blog) only have the footer from the list above: hold the page's
+    // own shape until the footer is near, then build the same rocket as the homepage
+    if (list.length < 3) {
+      const foot = list.find((p) => p.k.shape === 'rocket');
+      if (foot) {
+        const hold = Math.max(0, Math.min(foot.a, foot.a - vh * 1.2));
+        anchors = [{ k: FALLBACK, a: 0 }, { k: FALLBACK, a: hold }, foot];
+        return;
+      }
+    }
     anchors = list;
   }
   // where are we between two sections, and how far along
