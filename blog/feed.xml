@@ -7,6 +7,14 @@
     <description>Articles by full-stack web developer Md Asraful Hoque.</description>
     <language>en</language>
     <item>
+      <title>Is Your Website Slow? 9 Fixes That Make It Load Fast</title>
+      <link>https://asrafulhoque25.github.io/blog/website-speed-fixes/</link>
+      <guid>https://asrafulhoque25.github.io/blog/website-speed-fixes/</guid>
+      <pubDate>Fri, 20 Nov 2026 06:00:00 +0000</pubDate>
+      <dc:creator>Md Asraful Hoque</dc:creator>
+      <description>Why business websites load slowly and the fixes full-stack developer Md Asraful Hoque uses to make them fast: images, hosting, plugins, scripts, fonts and Core Web Vitals, in plain words.</description>
+    </item>
+    <item>
       <title>WordPress vs Webflow vs Next.js: How I Choose the Right Stack</title>
       <link>https://asrafulhoque25.github.io/blog/wordpress-vs-webflow-vs-nextjs/</link>
       <guid>https://asrafulhoque25.github.io/blog/wordpress-vs-webflow-vs-nextjs/</guid>
