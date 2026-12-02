@@ -10,7 +10,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // One span per letter; each letter paints its slice of the word-sized gradient
-  var words = [].slice.call(big.children);
+  var words = [].slice.call(big.children).filter(function (el) { return el.tagName === 'SPAN'; });
   words.forEach(function (w) {
     var txt = w.textContent; w.textContent = '';
     txt.split('').forEach(function (ch) { var l = document.createElement('span'); l.className = 'fl'; l.textContent = ch; w.appendChild(l); });

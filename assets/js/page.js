@@ -10,6 +10,8 @@
   if (!reduce && typeof window.Lenis !== 'undefined') {
     lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
     (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+    // shared with the pixel scene, so the footer rocket can carry the page to the top
+    window.__lenis = lenis;
   }
 
   // In-page links glide instead of jumping

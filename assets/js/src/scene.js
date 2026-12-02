@@ -41,7 +41,7 @@ import { createHeroName } from './hero-name.js';
     { el: '.gallery', shape: 'grid', s: 1.15, sx: 0, sy: 0.12, rx: -70, op: 0.4, wave: 0.25 },
     { el: '#faq', shape: 'question', s: 0.62, sx: -0.38, sy: 0.3, ry: 14, op: 0.6 },
     { el: '#contact', shape: 'at', s: 0.72, sx: 0.34, sy: -0.24, ry: -12, op: 0.8 },
-    { el: '.footer', shape: 'rocket', s: 0.4, sx: 0.03, sy: 0.19, op: 0.95, m: { s: 0.3, at: '.footer__rocket', op: 0.85 } },
+    { el: '.footer', shape: 'rocket', s: 0.4, sx: 0.03, sy: 0.19, op: 0.95, at: '.footer__mid', m: { s: 0.3, at: '.footer__rocket', op: 0.85 } },
   ];
   const canvas = document.querySelector('.pixels');
   if (gl && canvas) {

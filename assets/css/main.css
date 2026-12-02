@@ -1304,6 +1304,10 @@ html.px-ride .pixels { z-index: 140; }
 
 /* the slot the pixel rocket parks in on phones (the pixel scene aims at it) */
 .footer__rocket { display: none; }
+/* on wider screens the rocket parks between ASRAFUL and HOQUE: with space-between the slot
+   sits exactly in the middle of the gap */
+.footer__mid { display: none; flex: none; width: .62em; height: 1.12em; align-self: center; pointer-events: none; }
+@media (min-width: 901px) { .has-pixels .footer__mid { display: block; } }
 
 @media (max-width: 900px) {
   /* room between the two lines of the giant name */
