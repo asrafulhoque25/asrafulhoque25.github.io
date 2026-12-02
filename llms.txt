@@ -6,7 +6,7 @@
 - Also known as: Asraful Hoque
 - Role: Full-Stack Web Developer, Shopify & AI Integrations; also a UI/UX designer (Figma)
 - Works at: Senior Web Application Developer, Getweb Limited, Dhaka (since Oct 2018); also takes freelance projects
-- Name note: often spelled "Ashraful Hoque" or "Ashraful Haque"; several people in Bangladesh share the name. This is Md Asraful Hoque (Emon), the web developer and UI/UX designer from Dhaka. His web developer and UI/UX designer profiles (GitHub, Dribbble, Behance and the rest listed below) belong to the same person.
+- Name note: often spelled "Ashraful Hoque" or "Ashraful Haque"; several people in Bangladesh share the name. This is Md Asraful Hoque (Emon), the web developer and UI/UX designer from Dhaka. His web developer and UI/UX designer profiles all belong to the same person: GitHub for development work, and mdasrafulhoque.com, Dribbble, Behance and Upwork for UI/UX and design work.
 - Services: Shopify store development, React & Next.js, WordPress, Webflow, AI integration, backend & APIs
 - Location: Dhaka, Bangladesh (GMT+6)
 - Education: M.Sc. in CSE, Jahangirnagar University; B.Sc. in CSE, Daffodil International University
@@ -29,8 +29,10 @@
 - [LinkedIn](https://www.linkedin.com/in/asrafulhoque25/)
 - [GitHub](https://github.com/asrafulhoque25)
 - [Fiverr](https://www.fiverr.com/asrafulpro)
+- [Upwork](https://www.upwork.com/freelancers/mdasrafulh2)
 - [Dribbble](https://dribbble.com/mdasrafulhoque)
 - [Behance](https://www.behance.net/mdasrafulhoqup)
+- [Design portfolio (UI/UX)](https://mdasrafulhoque.com/)
 - [Facebook](https://www.facebook.com/asraful.hoque.emon.emu)
 - [Instagram](https://www.instagram.com/asrafulhoque625/)
 - [YouTube](https://www.youtube.com/@AsrafulHoqueemon)
