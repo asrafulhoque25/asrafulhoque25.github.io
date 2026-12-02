@@ -21,6 +21,7 @@
 
 ## Articles
 
+- [Is Your Website Slow? 9 Fixes That Make It Load Fast](https://asrafulhoque25.github.io/blog/website-speed-fixes/)
 - [WordPress vs Webflow vs Next.js: How I Choose the Right Stack](https://asrafulhoque25.github.io/blog/wordpress-vs-webflow-vs-nextjs/)
 - [From Figma to a Live Website: My 4-Step Build Process](https://asrafulhoque25.github.io/blog/figma-to-website-process/)
 
