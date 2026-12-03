@@ -1311,8 +1311,8 @@ html.px-ride .pixels { z-index: 140; }
 
 @media (max-width: 900px) {
   /* room between the two lines of the giant name */
-  .px__title { line-height: 1; }
-  .px__portrait { margin-top: -23vw; }
+  .px__title { line-height: .92; }
+  .px__portrait { margin-top: -21.5vw; }
 
   /* footer: mail on top, back-to-top and the rocket on one row, then the name,
      links, profiles and the small print, with tighter gaps */
