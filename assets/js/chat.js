@@ -57,6 +57,7 @@
     figma: 'Yes. Send the Figma, XD or PSD file and I\'ll build it pixel-perfect and responsive in the stack that fits your project.',
     seo: 'Every build uses semantic HTML, compressed images, clean meta tags and schema markup, so it loads fast and is ready for Google and AI search.',
     backend: 'Yes. I set up the CMS, forms, API integrations and the data layer behind the site, then deploy it. One developer for the whole build.',
+    aifix: 'Yes. If your site or app was built with Lovable, Bolt, Cursor, Replit, v0 or Claude Code and it is stuck, I fix the bugs, make it mobile friendly, connect Supabase, login, forms or Stripe, and launch it on your own domain. Fixes start at $80.',
     remote: 'Yes. I work remotely with clients in the US, UK, Europe and the UAE, either directly or through Fiverr.'
   };
   var WORK = [
@@ -236,7 +237,7 @@
   function project() {
     brief = {};
     say('Great, let\'s plan it. What are you building?');
-    pick('type', ['Business website', 'Shopify store', 'Landing page', 'Web app', 'Website redesign', 'AI chatbot or feature'], design);
+    pick('type', ['Business website', 'Shopify store', 'Landing page', 'Web app', 'Website redesign', 'Fix an AI-built site', 'AI chatbot or feature'], design);
   }
   function design() {
     say('Do you already have a design?');
@@ -267,16 +268,17 @@
 
   function pricing() {
     var card = el('div', 'chat__plans',
-      '<div><b>Starter · $30</b><span>One landing page from your design · 1 day</span></div>' +
-      '<div class="is-hot"><b>Standard · $50</b><span>3-page website, SEO optimised · 2 days</span></div>' +
-      '<div><b>Premium · $150</b><span>Complete multi-page website · 7 days</span></div>');
-    say('My fixed packages for websites built from your design:', card);
-    say('Shopify stores, web apps and AI features are quoted per project. You can also order on <a href="' + FIVERR + '" target="_blank" rel="noopener">Fiverr</a>.');
+      '<div><b>Webflow website · from $80</b><span>1 page to a full CMS site · 2 to 6 days</span></div>' +
+      '<div class="is-hot"><b>Shopify store · from $80</b><span>Store setup to a full brand store · 4 to 10 days</span></div>' +
+      '<div><b>WordPress website · from $80</b><span>3 pages to a full site or shop · 3 to 10 days</span></div>' +
+      '<div><b>AI-built site fix · from $80</b><span>Lovable, Bolt or Cursor projects fixed and launched · 2 to 7 days</span></div>');
+    say('Every service starts at $80, the same as my Fiverr gigs:', card);
+    say('Web apps and AI features are quoted per project. You can order the packages on <a href="' + FIVERR + '" target="_blank" rel="noopener">Fiverr</a>.');
     chips([{ label: 'Get a quote', go: project, primary: true }, { label: 'Talk to Asraful', go: talk }, { label: 'Back', go: function () { menu(); } }]);
   }
   function timeline() {
-    say('A landing page takes about 1 day, a 3-page site about 2 days, and a complete multi-page site about 7 days.');
-    say('Shopify stores and web apps depend on the scope. I confirm a clear deadline before we start, and you get a staging link and progress updates along the way.');
+    say('A one-page site takes 2 to 4 days, a business website about a week, and a full website, shop or Shopify store about 10 days. Fixing an AI-built site takes 2 to 7 days.');
+    say('Web apps and AI features depend on the scope. I confirm a clear deadline before we start, and you get a staging link and progress updates along the way.');
     chips([{ label: 'Start a project', go: project, primary: true }, { label: 'Pricing', go: pricing }, { label: 'Back', go: function () { menu(); } }]);
   }
   function work() {
@@ -311,6 +313,7 @@
     if (/price|pricing|cost|budget|how much|rate|charge|\$/.test(t)) return pricing();
     if (/how long|time|deadline|deliver|days|weeks?\b|fast can/.test(t)) return timeline();
     if (/shopify|e-?commerce|store|shop\b/.test(t)) return topic('shopify');
+    if (/lovable|\bbolt\b|cursor|replit|\bv0\b|base44|vibe ?cod|ai[- ]built|built with ai/.test(t)) return topic('aifix');
     if (/\bai\b|chat ?bot|gpt|openai|claude|gemini|automation/.test(t)) return topic('ai');
     if (/wordpress|webflow|next|react|platform|stack|cms/.test(t)) return topic('stack');
     if (/figma|\bxd\b|psd|sketch|design/.test(t)) return topic('figma');

@@ -410,6 +410,18 @@ html:not(.anim) .timeline__line i { transform: scaleY(1); }
 .plan--hot .btn--accent::before { background: var(--ink); }
 .plan--hot .btn--accent:hover { color: var(--bone); }
 
+/* pricing: one card per Fiverr gig */
+.plans--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.plans--4 .plan { padding: 30px 24px; }
+.plans--4 .plan__head { flex-wrap: wrap; row-gap: 4px; }
+.plans--4 .plan__head h3 { font-size: 24px; }
+.plans--4 .plan__price { font-size: clamp(56px, 4.6vw, 76px); }
+.plan__from { display: block; margin-bottom: 10px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.plan__proof { margin-top: -6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--accent); }
+.plan__list li b { margin-left: auto; padding-left: 8px; font-weight: 700; color: var(--bone); white-space: nowrap; }
+.plan--hot .plan__list li b { color: var(--ink); }
+@media (max-width: 1180px) { .plans--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 
 /* ---------- faq ---------- */
 .faq__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
