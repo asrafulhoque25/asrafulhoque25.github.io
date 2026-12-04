@@ -7,7 +7,8 @@
 - Role: Full-Stack Web Developer, Shopify & AI Integrations; also a UI/UX designer (Figma)
 - Works at: Senior Web Application Developer, Getweb Limited, Dhaka (since Oct 2018); also takes freelance projects
 - Name note: often spelled "Ashraful Hoque" or "Ashraful Haque"; several people in Bangladesh share the name. This is Md Asraful Hoque (Emon), the web developer and UI/UX designer from Dhaka. His web developer and UI/UX designer profiles all belong to the same person: GitHub for development work, and mdasrafulhoque.com, Dribbble, Behance and Upwork for UI/UX and design work.
-- Services: Shopify store development, React & Next.js, WordPress, Webflow, AI integration, backend & APIs
+- Services: Shopify store development, WordPress, Webflow, React & Next.js, fixing and launching AI-built websites (Lovable, Bolt, Cursor, Claude Code), AI integration, backend & APIs
+- Pricing: fixed packages from $80, the same as his Fiverr gigs (Webflow $80 to $220, Shopify $80 to $280, WordPress $80 to $260, AI-built site fixes $80 to $250); larger projects are quoted
 - Location: Dhaka, Bangladesh (GMT+6)
 - Education: M.Sc. in CSE, Jahangirnagar University; B.Sc. in CSE, Daffodil International University
 - Contact: asrafulhoqueemon25@gmail.com
@@ -18,6 +19,13 @@
 - [Portfolio home](https://asrafulhoque25.github.io/): services, selected work, process, resume, pricing and contact
 - [About Md Asraful Hoque](https://asrafulhoque25.github.io/about/): background, experience, education and official profiles
 - [Blog](https://asrafulhoque25.github.io/blog/): articles on React, Next.js, WordPress and Webflow
+
+## Fiverr gigs
+
+- [Webflow website design or redesign, Figma to Webflow](https://www.fiverr.com/asrafulpro/create-figma-xd-scratch-uiux-psd-to-webflow-design): 4.9 stars from 29 reviews
+- [Shopify store design and build](https://www.fiverr.com/asrafulpro/design-and-build-a-high-converting-shopify-store-or-redesign-your-store)
+- [WordPress website design and development](https://www.fiverr.com/asrafulpro/design-and-develop-a-modern-wordpress-website-or-redesign-your-website)
+- [Fix, finish and launch AI-built websites (Lovable, Bolt, Cursor)](https://www.fiverr.com/asrafulpro/convert-figma-xd-scratch-psd-to-responsive-bootstrap-website)
 
 ## Articles
 
