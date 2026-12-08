@@ -309,8 +309,8 @@ const SMOKE_VERT = /* glsl */`
     gl_PointSize = uSize * (0.7 + aQ.w * 0.8) * grow * uPR * 8.0 / -mv.z;
     float t = clamp(a / aLife, 0.0, 1.0);
     vA = uOpacity * step(0.0, age) * (1.0 - step(1.0, a / aLife)) * smoothstep(0.0, 0.06, a) * pow(1.0 - t, 1.5) * 0.75;
-    // hot and bright near the nozzle, cooling to a soft blue-grey
-    vCol = mix(vec3(1.0, 0.97, 0.9), mix(vec3(0.72, 0.78, 1.0), vec3(0.45, 0.52, 0.85), t), smoothstep(0.0, 0.25, a));
+    // hot and bright near the nozzle, cooling to a soft lime-grey
+    vCol = mix(vec3(1.0, 0.97, 0.9), mix(vec3(0.88, 1.0, 0.45), vec3(0.5, 0.56, 0.38), t), smoothstep(0.0, 0.25, a));
   }
 `;
 
@@ -319,8 +319,8 @@ export const DEFAULTS = {
   size: 2.6,
   cursor: 1,
   shape: 'auto',
-  colorA: '#4d6bff',
-  colorB: '#dfe5ff',
+  colorA: '#cfff00',
+  colorB: '#f4ffd1',
 };
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -356,7 +356,7 @@ export function createPixels(canvas, opts = {}) {
     });
   }
   const glowMat = makeMat(AdditiveBlending, params.colorA, params.colorB);
-  const inkMat = makeMat(NormalBlending, '#0b0b0b', '#3049d8');
+  const inkMat = makeMat(NormalBlending, '#0b0b0b', '#7fa000');
   const mats = [glowMat, inkMat];
   const glow = new Points(new BufferGeometry(), glowMat);
   const ink = new Points(new BufferGeometry(), inkMat);

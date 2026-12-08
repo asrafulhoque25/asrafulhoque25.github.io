@@ -400,6 +400,7 @@
       .to(loader, { opacity: 0, duration: .7, ease: 'power2.out' }, '-=.1')
       .to(heroChars, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .12, ease: 'expo.out' }, '-=.55')
       .to('.px__portrait img', { yPercent: 0, opacity: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, '-=1.1')
+      .add(function () { onScene(function (s) { if (s.portraitIntro) s.portraitIntro(); }); }, '<')
       .to('.ptile', { opacity: 1, duration: .8, stagger: { each: .06, from: 'random' }, ease: 'power2.out' }, '-=1.1')
       .to(['.nav', '.px__intro > *', '.px__actions > *', '.px__note'], { opacity: 1, y: 0, stagger: .07, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }, '-=1');
   }
