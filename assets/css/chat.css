@@ -46,6 +46,7 @@
 .chat__nudge p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--c-mute); }
 .chat__nudge strong { display: block; margin-bottom: 2px; color: var(--c-text); font-weight: 600; }
 .chat__nudge-x { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; padding: 4px; border: 0; border-radius: 50%; background: transparent; color: var(--c-mute); cursor: pointer; }
+.chat__nudge-short { display: none; }
 .chat__nudge-x:hover { background: var(--c-bg-3); color: var(--c-text); }
 .chat__nudge-x svg { width: 100%; height: 100%; }
 
@@ -168,7 +169,13 @@
   .chat__status { font-size: 11.5px; }
   .chat__wa span { display: none; }
   .chat__wa { width: 32px; padding: 0; justify-content: center; }
-  .chat__nudge { width: min(252px, calc(100vw - 90px)); }
+  /* phones: a one-line pill instead of a three-line card, so it doesn't cover the page */
+  .chat__nudge { width: auto; max-width: calc(100vw - 90px); bottom: 66px; padding: 8px 30px 8px 12px; border-radius: 14px 14px 4px 14px; white-space: nowrap; }
+  .chat__nudge p { font-size: 13px; line-height: 1.25; }
+  .chat__nudge strong { display: inline; margin: 0 2px 0 0; }
+  .chat__nudge-long { display: none; }
+  .chat__nudge-short { display: inline; }
+  .chat__nudge-x { top: 50%; right: 6px; width: 20px; height: 20px; margin-top: -10px; }
 }
 html.chat-lock, html.chat-lock body { overflow: hidden; }
 /* keep the hero's buttons and "Trusted by" row clear of the chat button */
