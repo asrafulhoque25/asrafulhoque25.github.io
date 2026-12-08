@@ -65,9 +65,9 @@ const FRAG = /* glsl */`
     col = mix(vec3(g) * vec3(0.92, 0.95, 1.08), col, focus);
     col *= mix(front ? 0.42 : 0.34, 1.0, focus);
     float vis = smoothstep(-0.2, 0.3, facing) * fadeY;
-    // thin cobalt outline: bright on the photo in focus, faint on the others
+    // thin lime outline: bright on the photo in focus, faint on the others
     float rim = (1.0 - smoothstep(0.0, 0.012, abs(d + 0.006))) * max(focus * 0.9, 0.35);
-    col = mix(col, vec3(0.30, 0.42, 1.0), rim);
+    col = mix(col, vec3(0.81, 1.0, 0.0), rim);
     gl_FragColor = vec4(col, a * vis * uReady);
   }
 `;

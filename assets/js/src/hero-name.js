@@ -61,9 +61,9 @@ const TEXT_FRAG = /* glsl */`
     // empty page: draw nothing, so it never hides letters behind it
     if (t.a < 0.02) discard;
     float g = t.g;
-    vec3 col = mix(vec3(0.42, 0.5, 1.0), vec3(0.56, 0.63, 1.0), g);
-    float a = mix(0.3, 0.6, g);
-    col = mix(col, vec3(0.86, 0.89, 1.0), 0.55 * vLift);
+    vec3 col = mix(vec3(0.7, 0.88, 0.0), vec3(0.81, 1.0, 0.0), g);
+    float a = mix(0.32, 0.86, g);
+    col = mix(col, vec3(0.93, 1.0, 0.62), 0.55 * vLift);
     a = mix(a, 0.95, 0.6 * vLift);
     gl_FragColor = vec4(col, t.a * a * uOpacity);
   }
