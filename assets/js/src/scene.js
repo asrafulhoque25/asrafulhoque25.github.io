@@ -8,7 +8,6 @@ import { createPixels, DEFAULTS } from './pixels.js';
 import { createPixelsPanel } from './pixels-panel.js';
 import { createMemories } from './memories.js';
 import { createHeroName } from './hero-name.js';
-import { createPortrait } from './portrait.js';
 
 (function () {
   const doc = document.documentElement;
@@ -95,22 +94,6 @@ import { createPortrait } from './portrait.js';
       } catch (e) { api.memories = null; }
     }
     mem.classList.add(api.memories ? 'mem--3d' : 'mem--flat');
-  }
-
-  /* ---------- hero portrait in 3D ---------- */
-  // The photo stays as a plain image until the 3D face is ready to build itself.
-  // main.js asks for the build at the moment the photo would fade in.
-  const fig = document.querySelector('.px__portrait');
-  api.portraitIntro = function () {
-    api.portraitWanted = true;
-    if (api.portrait) api.portrait.intro();
-  };
-  if (gl && fig && !reduce) {
-    createPortrait(fig, { small }).then((p) => {
-      api.portrait = p;
-      if (api.portraitWanted) p.intro();
-      else if (!document.querySelector('.loader')) p.show();
-    }).catch(() => { /* the photo stays */ });
   }
 
   /* ---------- hero name: grid distortion on hover ---------- */

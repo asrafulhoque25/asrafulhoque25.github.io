@@ -16,7 +16,7 @@ const ROWS = [
 ];
 
 const PALETTES = [
-  ['#cfff00', '#f4ffd1'],
+  ['#4d6bff', '#dfe5ff'],
   ['#7c3aed', '#f5d0fe'],
   ['#0ea5e9', '#d1fae5'],
   ['#96bf48', '#f4ffe0'],
