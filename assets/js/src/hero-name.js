@@ -273,7 +273,8 @@ export function createHeroName(h1) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (shown && opacity < 1) opacity = Math.min(1, opacity + dt / 0.35);
+    // swap, don't fade: both copies look the same, so stacking them for a fade made the name flash brighter
+    if (shown) opacity = 1;
     updatePointer(dt);
     shared.uOpacity.value = opacity;
     renderer.render(scene, camera);
@@ -292,11 +293,12 @@ export function createHeroName(h1) {
     layout();
     start();
     return {
-      // fade the canvas in over the HTML heading, then hide the HTML letters underneath
+      // show the canvas over the HTML heading, then hide the HTML letters underneath
       show() {
         if (shown) return;
         shown = true;
-        setTimeout(() => h1.classList.add('has-gl'), 380);
+        // hide the HTML letters once the canvas has drawn at full opacity (two frames later)
+        requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('gl-in', 'has-gl')));
       },
       layout,
     };
