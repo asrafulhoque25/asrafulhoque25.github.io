@@ -35,9 +35,10 @@
   <meta name="twitter:image" content="https://asrafulhoque25.github.io/assets/images/og-image.jpg">
 
   <!-- Icons -->
-  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
-  <link rel="apple-touch-icon" href="assets/images/icon.png">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Fonts (self-hosted) -->
@@ -195,7 +196,7 @@
   <!-- Header -->
   <header class="nav" id="top">
     <a href="#home" class="nav__logo" aria-label="Asraful Hoque home">
-      <span class="nav__mark">AH</span><span class="nav__logo-text">Asraful Hoque</span>
+      <span class="nav__mark" aria-hidden="true"><svg><use href="/assets/images/brand/sprite.svg#mark"/></svg></span><span class="nav__logo-text"><svg class="nav__logo-svg" role="img" aria-label="Asraful, al-Haqq"><use href="/assets/images/brand/sprite.svg#logo"/></svg></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="about/">About</a>

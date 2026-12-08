@@ -181,14 +181,21 @@ ul, ol { list-style: none; }
   padding: 18px var(--gutter);
   transition: transform .6s var(--ease), background .4s, backdrop-filter .4s, padding .4s;
 }
+.nav.is-scrolled .nav__logo-svg { height: 50px; width: 81px; }
 .nav.is-scrolled { background: color-mix(in srgb, var(--ink) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .nav.is-hidden { transform: translateY(-110%); }
-.nav__logo { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -.02em; }
+.nav__logo { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -.02em; color: var(--bone); }
+/* A + qaf mark: shown on small screens, where the full logo is hidden */
 .nav__mark {
-  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: var(--accent); color: var(--ink); font-weight: 800; font-size: 15px; letter-spacing: -.04em;
+  --mark-bg: var(--ink-3);
+  width: 44px; height: 44px; border-radius: 12px; display: none; place-items: center;
+  background: var(--mark-bg); border: 1px solid var(--line);
   transition: transform .6s var(--ease), border-radius .6s var(--ease);
 }
+.nav__mark svg { width: 34px; height: 24px; overflow: visible; }
+/* Asraful over al-Haqq: the full logo on wider screens */
+.nav__logo-svg { display: block; height: 60px; width: 97px; overflow: visible; transition: transform .6s var(--ease); }
+.nav__logo:hover .nav__logo-svg { transform: rotate(-4deg); }
 .nav__logo:hover .nav__mark { transform: rotate(-12deg); border-radius: 50%; }
 .nav__links { display: flex; gap: 4px; padding: 6px; border-radius: 999px; border: 1px solid var(--line); background: rgba(20,20,18,.5); }
 .nav__links a { position: relative; padding: 8px 16px; border-radius: 999px; font-size: 14px; color: var(--bone-2); transition: color .3s, background .3s; }
@@ -525,6 +532,7 @@ html.is-scrolling body { pointer-events: none; }
   body { font-size: 16px; }
   .nav .btn--small { display: none; }
   .nav__logo-text { display: none; }
+  .nav__mark { display: grid; }
   .hero { padding-top: 100px; }
   .hero { min-height: auto; padding-top: 104px; }
   .hero__scroll { display: none; }
