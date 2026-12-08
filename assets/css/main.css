@@ -179,9 +179,11 @@ ul, ol { list-style: none; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 18px var(--gutter);
-  transition: transform .6s var(--ease), background .4s, backdrop-filter .4s, padding .4s;
+  transition: transform .6s var(--ease), background .4s, backdrop-filter .4s, padding .4s var(--ease);
 }
-.nav.is-scrolled .nav__logo-svg { height: 50px; width: 81px; }
+/* shrink with scale, not width/height: no layout work per frame, so it doesn't stutter */
+.nav.is-scrolled .nav__logo-svg { transform: scale(.84); }
+.nav.is-scrolled .nav__logo:hover .nav__logo-svg { transform: scale(.84) rotate(-4deg); }
 .nav.is-scrolled { background: color-mix(in srgb, var(--ink) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .nav.is-hidden { transform: translateY(-110%); }
 .nav__logo { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -.02em; color: var(--bone); }
@@ -194,7 +196,7 @@ ul, ol { list-style: none; }
 }
 .nav__mark svg { width: 34px; height: 24px; overflow: visible; }
 /* Asraful over al-Haqq: the full logo on wider screens */
-.nav__logo-svg { display: block; height: 60px; width: 97px; overflow: visible; transition: transform .6s var(--ease); }
+.nav__logo-svg { display: block; height: 60px; width: 97px; overflow: visible; transform-origin: left center; transition: transform .45s var(--ease); }
 .nav__logo:hover .nav__logo-svg { transform: rotate(-4deg); }
 .nav__logo:hover .nav__mark { transform: rotate(-12deg); border-radius: 50%; }
 .nav__links { display: flex; gap: 4px; padding: 6px; border-radius: 999px; border: 1px solid var(--line); background: rgba(20,20,18,.5); }
@@ -591,6 +593,9 @@ html.is-scrolling body { pointer-events: none; }
 /* WebGL copy of the name (lift and shadow on hover) sits over the HTML letters */
 .px__gl { position: absolute; left: 0; width: 100%; z-index: 1; display: block; pointer-events: none; }
 .px__title.has-gl .px__word { background-image: none; }
+/* Swap, not fade: once the WebGL copy is drawn the HTML letters hide in the same step,
+   so the two never stack and the name doesn't flash brighter on load */
+.px__title.gl-in .px__word { opacity: 0; }
 .px__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .px__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(77, 107, 255, .5); opacity: 0; }
 
