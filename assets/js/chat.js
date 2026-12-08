@@ -90,7 +90,7 @@
 
   var nudge = el('div', 'chat__nudge',
     '<button type="button" class="chat__nudge-x" aria-label="Hide message">' + ICON.close + '</button>' +
-    '<p><strong>Hi there 👋</strong> Have a project in mind? Ask me anything, I reply on WhatsApp.</p>');
+    '<p><strong>Hi there 👋</strong> <span class="chat__nudge-long">Have a project in mind? Ask me anything, I reply on WhatsApp.</span><span class="chat__nudge-short">Got a question? Ask me</span></p>');
   nudge.setAttribute('role', 'status');
   root.appendChild(nudge);
 
@@ -377,7 +377,14 @@
       root.classList.add('is-ready');
       if (!store.get('ah-chat-seen')) {
         setTimeout(function () {
-          if (root.getAttribute('data-open') !== 'true' && !store.get('ah-chat-seen')) nudge.classList.add('is-in');
+          if (root.getAttribute('data-open') !== 'true' && !store.get('ah-chat-seen')) {
+            nudge.classList.add('is-in');
+            // on phones the bubble covers content: hide it after a few seconds or on the first scroll
+            if (window.matchMedia('(max-width: 900px)').matches) {
+              setTimeout(hideNudge, 6000);
+              window.addEventListener('scroll', hideNudge, { passive: true, once: true });
+            }
+          }
         }, 9000);
       }
     };
