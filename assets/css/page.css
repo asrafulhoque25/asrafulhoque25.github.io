@@ -132,3 +132,32 @@
   .cs-facts > div:nth-child(odd) { border-right: 1px solid var(--line); }
   .cs-facts > div:last-child { border-bottom: 0; grid-column: 1 / -1; border-right: 0; }
 }
+
+/* Shopify case studies: gallery, audit stats and findings */
+.cs-note { max-width: 860px; margin: -40px 0 72px; padding: 16px 20px; border-left: 2px solid var(--accent); font-size: 15.5px; line-height: 1.6; color: var(--bone-2); background: rgba(77,107,255,.05); border-radius: 0 12px 12px 0; }
+.cs-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.cs-gal figure { margin: 0; }
+.cs-gal img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.cs-gal figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
+.cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 32px; }
+.cs-stat { padding: 22px; border: 1px solid var(--line); border-radius: 18px; }
+.cs-stat b { display: block; font-size: clamp(28px, 3.4vw, 40px); line-height: 1; letter-spacing: -.03em; color: var(--bone); font-weight: 700; }
+.cs-stat span { display: block; margin-top: 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.cs-rows { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.cs-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.cs-row h3 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--bone); }
+.cs-row h3 .cs-card__n { display: block; margin-bottom: 8px; }
+.cs-row p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--bone-2); }
+.cs-row__fix b { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
+.cs-method { max-width: 860px; margin: 24px 0 0; font-size: 14px; line-height: 1.65; color: var(--mute); }
+.cs-method b { color: var(--bone-2); font-weight: 600; }
+.cs-group { display: flex; align-items: baseline; gap: 12px; font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.02em; color: var(--bone); margin: 0 0 8px; }
+.cs-group .num { font-family: var(--f-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.cs-group__lead { margin: 0 0 28px; color: var(--bone-2); font-size: 16px; max-width: 760px; }
+@media (max-width: 900px) {
+  .cs-stats { grid-template-columns: 1fr 1fr; }
+  .cs-row { grid-template-columns: 1fr; gap: 10px; }
+  .cs-gal { grid-template-columns: 1fr; }
+  .cs-note { margin-top: -40px; }
+}
+.cs-tiles--shop .cs-tile__img img { aspect-ratio: 941 / 436; object-fit: cover; object-position: top; }

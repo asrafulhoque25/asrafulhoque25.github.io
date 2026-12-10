@@ -23,6 +23,10 @@
 - [Pixxen case study](https://asrafulhoque25.github.io/work/pixxen/): WordPress site for a UI/UX design agency
 - [Pexnet case study](https://asrafulhoque25.github.io/work/pexnet/): WordPress site for a local SEO agency
 - [Quecut case study](https://asrafulhoque25.github.io/work/quecut/): WordPress site for a graphic design agency
+- [Maison Atelier case study](https://asrafulhoque25.github.io/work/maison-atelier/): custom Shopify theme for a luxury furniture concept store, with a speed audit
+- [Huemly case study](https://asrafulhoque25.github.io/work/huemly/): custom Shopify theme for a homeware concept store, with a speed audit
+- [Elora case study](https://asrafulhoque25.github.io/work/elora/): Shopify Horizon store with custom sections for jewellery, with a speed audit
+- [Vith case study](https://asrafulhoque25.github.io/work/vith/): Shopify fashion store with 935 variants, with a catalog and speed audit
 
 ## Fiverr gigs
 
