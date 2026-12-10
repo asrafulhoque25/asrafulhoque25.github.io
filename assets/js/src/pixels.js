@@ -588,14 +588,8 @@ export function createPixels(canvas, opts = {}) {
   resize();
   window.addEventListener('resize', () => { resize(); if (reduce) render(); });
   window.addEventListener('load', measure);
-  if (!reduce) {
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      tmx = e.clientX / W * 2 - 1; tmy = -(e.clientY / H * 2 - 1);
-      px = tmx; py = tmy;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { tmx = tmy = 9; });
-  }
+  // The pixels no longer follow the pointer: tmx/tmy stay off-screen (9), so there is
+  // no tilt towards the mouse and no push in the shader. The scroll motion is unchanged.
 
   function render() {
     const seg = segment(window.scrollY);

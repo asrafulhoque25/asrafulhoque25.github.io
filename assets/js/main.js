@@ -381,6 +381,9 @@
   Promise.all([bootDone, imgReady, fontsReady, sceneReady]).then(intro);
 
   function intro() {
+    // Let the page scroll as soon as the boot ends, while the hero is still animating in.
+    body.classList.remove('is-loading');
+    if (lenis) lenis.start();
     var secs = ((performance.now() - t0) / 1000).toFixed(2);
     out.innerHTML += '\n<span class="ok">&#10003; ready</span> in ' + secs + 's <span class="dim">&middot; shipping since 2018</span>';
     var tl = gsap.timeline({
