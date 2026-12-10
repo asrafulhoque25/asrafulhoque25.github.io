@@ -19,6 +19,10 @@
 - [Portfolio home](https://asrafulhoque25.github.io/): services, selected work, process, resume, pricing and contact
 - [About Md Asraful Hoque](https://asrafulhoque25.github.io/about/): background, experience, education and official profiles
 - [Blog](https://asrafulhoque25.github.io/blog/): articles on React, Next.js, WordPress and Webflow
+- [Case studies](https://asrafulhoque25.github.io/work/): client sites with the brief, the build and the result
+- [Pixxen case study](https://asrafulhoque25.github.io/work/pixxen/): WordPress site for a UI/UX design agency
+- [Pexnet case study](https://asrafulhoque25.github.io/work/pexnet/): WordPress site for a local SEO agency
+- [Quecut case study](https://asrafulhoque25.github.io/work/quecut/): WordPress site for a graphic design agency
 
 ## Fiverr gigs
 
