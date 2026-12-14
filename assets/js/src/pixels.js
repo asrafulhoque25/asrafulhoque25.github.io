@@ -588,8 +588,29 @@ export function createPixels(canvas, opts = {}) {
   resize();
   window.addEventListener('resize', () => { resize(); if (reduce) render(); });
   window.addEventListener('load', measure);
-  // The pixels no longer follow the pointer: tmx/tmy stay off-screen (9), so there is
-  // no tilt towards the mouse and no push in the shader. The scroll motion is unchanged.
+  // The pixels react to the pointer (tilt and the round push in the shader) everywhere
+  // except over the hero banner, where they stay still.
+  if (!reduce) {
+    const hero = document.getElementById('home');
+    let cx = -1, cy = -1;
+    const overHero = () => {
+      if (!hero) return false;
+      const r = hero.getBoundingClientRect();
+      return cy >= r.top && cy <= r.bottom;
+    };
+    const aim = () => {
+      if (cx < 0 || overHero()) { tmx = tmy = 9; return; }
+      tmx = cx / W * 2 - 1; tmy = -(cy / H * 2 - 1);
+      px = tmx; py = tmy;
+    };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      cx = e.clientX; cy = e.clientY; aim();
+    }, { passive: true });
+    // the page can scroll under a still pointer, so check the hero again on scroll
+    window.addEventListener('scroll', aim, { passive: true });
+    document.addEventListener('pointerleave', () => { cx = cy = -1; tmx = tmy = 9; });
+  }
 
   function render() {
     const seg = segment(window.scrollY);
