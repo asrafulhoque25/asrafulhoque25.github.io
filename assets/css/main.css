@@ -670,8 +670,8 @@ html.is-scrolling body { pointer-events: none; }
 .px__badge-sep { width: 1px; height: 12px; background: rgba(255, 255, 255, .18); }
 .px__badge-loc { color: var(--mute); }
 .px__badge-loc time { color: var(--bone-2); margin-left: 4px; }
-/* Headline on the left, about 150px under the giant name */
-.px__tagline { position: absolute; left: var(--gutter); z-index: 6; top: calc(var(--nt) + var(--nf) * .86 + 150px); margin: 0;
+/* Headline on the left, about 100px under the giant name */
+.px__tagline { position: absolute; left: var(--gutter); z-index: 6; top: calc(var(--nt) + var(--nf) * .86 + 100px); margin: 0;
   font-size: clamp(32px, 3.1vw, 54px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; color: var(--bone); }
 /* soft dark wash behind the headline so it reads cleanly over the pixels */
 .px__tagline::before { content: ""; position: absolute; left: -60px; right: -80px; top: -50px; bottom: -50px; z-index: -1; pointer-events: none;
