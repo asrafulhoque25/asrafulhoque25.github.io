@@ -426,7 +426,7 @@
     tl.fromTo('.px__portrait', { yPercent: 0, scale: 1 }, { yPercent: -14, scale: 1.04, duration: 1 }, 0)
       .fromTo('.px__title', { yPercent: 0, scale: 1 }, { yPercent: -26, scale: .94, duration: 1 }, 0)
       .to('.hero__glow', { scale: 1.3, opacity: .5, duration: 1 }, 0)
-      .to('.px__bar', { opacity: 0, y: 40, duration: .45 }, .55);
+      .to(['.px__bar', '.px__intro'], { opacity: 0, y: 40, duration: .45 }, .55);
     $$('.px__echo').forEach(function (el, i) {
       tl.fromTo(el, { yPercent: 0, opacity: 0 }, { yPercent: (i + 1) * 34, opacity: .9 - i * .25, duration: .8 }, .05 + i * .06);
     });
@@ -464,7 +464,7 @@
     var tl = heroParallax();
     return function () {
       if (tl) { tl.scrollTrigger && tl.scrollTrigger.kill(true); tl.kill(); }
-      gsap.set(['.px__portrait', '.px__title', '.px__echo', '.ptile', '.ptile__face', '.px__bar', '.hero__glow'], { clearProps: 'transform,opacity,x,y,scale,rotation,yPercent' });
+      gsap.set(['.px__portrait', '.px__title', '.px__echo', '.ptile', '.ptile__face', '.px__bar', '.px__intro', '.hero__glow'], { clearProps: 'transform,opacity,x,y,scale,rotation,yPercent' });
       gsap.set('.ptile', { opacity: 1 });
     };
   });
