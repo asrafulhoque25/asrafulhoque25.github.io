@@ -314,7 +314,7 @@
   gsap.set(heroChars, { yPercent: 60, opacity: 0 });
   gsap.set('.px__portrait img', { yPercent: 30, opacity: 0 });
   gsap.set('.ptile', { opacity: 0 });
-  gsap.set(['.px__intro > *', '.px__actions > *', '.nav'], { opacity: 0, y: 24 });
+  gsap.set(['.px__intro > *', '.px__tagline', '.px__actions > *', '.nav'], { opacity: 0, y: 24 });
   var isDesk = window.matchMedia('(min-width: 901px)');
   if (!isDesk.matches) gsap.set('.ptile', { opacity: 1 });
 
@@ -404,7 +404,7 @@
       .to(heroChars, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .12, ease: 'expo.out' }, '-=.55')
       .to('.px__portrait img', { yPercent: 0, opacity: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, '-=1.1')
       .to('.ptile', { opacity: 1, duration: .8, stagger: { each: .06, from: 'random' }, ease: 'power2.out' }, '-=1.1')
-      .to(['.nav', '.px__intro > *', '.px__actions > *'], { opacity: 1, y: 0, stagger: .07, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }, '-=1');
+      .to(['.nav', '.px__tagline', '.px__intro > *', '.px__actions > *'], { opacity: 1, y: 0, stagger: .07, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }, '-=1');
   }
 
   /* ---------- scroll progress ---------- */
@@ -426,7 +426,7 @@
     tl.fromTo('.px__portrait', { yPercent: 0, scale: 1 }, { yPercent: -14, scale: 1.04, duration: 1 }, 0)
       .fromTo('.px__title', { yPercent: 0, scale: 1 }, { yPercent: -26, scale: .94, duration: 1 }, 0)
       .to('.hero__glow', { scale: 1.3, opacity: .5, duration: 1 }, 0)
-      .to(['.px__bar', '.px__intro'], { opacity: 0, y: 40, duration: .45 }, .55);
+      .to(['.px__bar', '.px__tagline'], { opacity: 0, y: 40, duration: .45 }, .55);
     $$('.px__echo').forEach(function (el, i) {
       tl.fromTo(el, { yPercent: 0, opacity: 0 }, { yPercent: (i + 1) * 34, opacity: .9 - i * .25, duration: .8 }, .05 + i * .06);
     });
@@ -464,7 +464,7 @@
     var tl = heroParallax();
     return function () {
       if (tl) { tl.scrollTrigger && tl.scrollTrigger.kill(true); tl.kill(); }
-      gsap.set(['.px__portrait', '.px__title', '.px__echo', '.ptile', '.ptile__face', '.px__bar', '.px__intro', '.hero__glow'], { clearProps: 'transform,opacity,x,y,scale,rotation,yPercent' });
+      gsap.set(['.px__portrait', '.px__title', '.px__echo', '.ptile', '.ptile__face', '.px__bar', '.px__tagline', '.hero__glow'], { clearProps: 'transform,opacity,x,y,scale,rotation,yPercent' });
       gsap.set('.ptile', { opacity: 1 });
     };
   });
