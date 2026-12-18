@@ -16,6 +16,7 @@ import {
   Vector3, Quaternion, VSMShadowMap, SRGBColorSpace, ACESFilmicToneMapping, PMREMGenerator, CanvasTexture,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -228,7 +229,7 @@ export function createSpiderHero(stage, opts = {}) {
      ========================================================= */
   let renderer = null, scene, camera, key, rimA, rimB, shadowPlane;
   const sp = {
-    x: 0, y: 0, h: 0, speed: 0, turnV: 0, alert: 0, walking: false, tx: 0, ty: 0, pauseUntil: 0,
+    x: 0, y: 0, h: 0, speed: 0, runUntil: 0, freezeUntil: 0, turnV: 0, alert: 0, walking: false, tx: 0, ty: 0, pauseUntil: 0,
     headYaw: 0, pitch: 0, roll: 0, z: 16, phase: 0,
   };
   const legs = [];
@@ -270,7 +271,7 @@ export function createSpiderHero(stage, opts = {}) {
     return t;
   }
 
-  function buildSpider() {
+  function buildStage() {
     renderer = new WebGLRenderer({ canvas: spCv, alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(dprGL);
     renderer.outputColorSpace = SRGBColorSpace;
@@ -306,6 +307,15 @@ export function createSpiderHero(stage, opts = {}) {
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
+    root = new Group();
+    tilt = new Group();
+    root.add(tilt);
+    scene.add(root);
+
+  }
+
+  // fallback: a spider built from spheres and tubes, used if the model cannot load
+  function buildProcedural() {
     const chitin = new MeshPhysicalMaterial({ color: 0x0e0a14, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, sheen: 0.3, sheenColor: 0x5b42c8, sheenRoughness: 0.6 });
     const abdMat = new MeshPhysicalMaterial({ map: abdomenTexture(), roughness: 0.5, clearcoat: 0.45, clearcoatRoughness: 0.35, sheen: 0.35, sheenColor: 0x5b42c8, sheenRoughness: 0.6 });
     // legs: matte, almost black, with a faint satin sheen like fine hairs
@@ -315,10 +325,6 @@ export function createSpiderHero(stage, opts = {}) {
     const sph = new SphereGeometry(1, 40, 28);
     const sphLo = new SphereGeometry(1, 16, 12);
 
-    root = new Group();
-    tilt = new Group();
-    root.add(tilt);
-    scene.add(root);
 
     // cephalothorax
     const ceph = new Mesh(sph, chitin);
@@ -386,6 +392,7 @@ export function createSpiderHero(stage, opts = {}) {
           meshes: [new Mesh(cyl(3.7, 2.6), legA), new Mesh(cyl(2.6, 1.7), legB), new Mesh(cyl(1.6, 0.6), legA)],
           joints: [new Mesh(sphLo, legB), new Mesh(sphLo, legA)],
         };
+        leg.solve = () => solveLeg(leg);
         leg.joints[0].scale.setScalar(2.8);
         leg.joints[1].scale.setScalar(1.6);
         for (const m of [...leg.meshes, ...leg.joints]) { m.castShadow = true; scene.add(m); }
@@ -396,6 +403,160 @@ export function createSpiderHero(stage, opts = {}) {
     for (const l of legs) {
       l.nb = legs.filter((o) => o !== l && ((o.side === l.side && Math.abs(o.p - l.p) === 1) || (o.side !== l.side && o.p === l.p)));
     }
+  }
+
+
+  /* ---------- the Black Widow model (CC0, by wokjow on Blend Swap) ---------- */
+  // Foot stance and sizes come from the Blender file (z up, front is -Y, units = Blender units).
+  const MODEL = {
+    k: 38, // px per Blender unit at S = 1
+    legs: {
+      Armature001: { side: -1, p: 0, foot: [0.9945, -3.1621] },
+      Armature002: { side: -1, p: 1, foot: [1.8381, -1.2764] },
+      Armature003: { side: -1, p: 2, foot: [1.7223, 0.381] },
+      Armature004: { side: -1, p: 3, foot: [0.9945, 3.3379] },
+      Armature005: { side: 1, p: 0, foot: [-1.0055, -3.1621] },
+      Armature006: { side: 1, p: 1, foot: [-1.8519, -1.2765] },
+      Armature007: { side: 1, p: 2, foot: [-1.7219, 0.381] },
+      Armature008: { side: 1, p: 3, foot: [-1.0055, 3.3379] },
+    },
+    chain: ['Bone004', 'Bone002', 'Bone006', 'Bone001', 'Bone005'], // femur, patella, tibia, metatarsus, tarsus
+  };
+  // the loader makes duplicate names unique (Bone004_1, Bone004_2...), so drop that suffix
+  const norm = (n) => (n || '').replace(/_\d+$/, '').replace(/[^a-z0-9]/gi, '');
+  let wrap = null;
+
+  function buildModel(gltf) {
+    const model = gltf.scene;
+    wrap = new Group();
+    wrap.rotation.z = Math.PI; // Blender front (-Y) becomes our forward (+Y)
+    wrap.scale.setScalar(MODEL.k);
+    wrap.add(model);
+    tilt.add(wrap);
+
+    const black = new MeshPhysicalMaterial({ color: 0x040305, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.12, sheen: 0.35, sheenColor: 0x6e58ff, sheenRoughness: 0.5 });
+    const hairy = new MeshPhysicalMaterial({ color: 0x050407, roughness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.4, sheen: 0.8, sheenColor: 0x7a66ff, sheenRoughness: 0.6 });
+    const eye = new MeshPhysicalMaterial({ color: 0x010102, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.02 });
+    const fang = new MeshPhysicalMaterial({ color: 0x2a0808, roughness: 0.3, clearcoat: 0.8 });
+    let abdMesh = null;
+    model.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true;
+      o.frustumCulled = false;
+      const swap = (m) => {
+        const n = (m && m.name) || '';
+        if (n === 'chitin abdomen' || n === 'chitin_abdomen') {
+          abdMesh = o;
+          return new MeshPhysicalMaterial({ map: m.map, color: 0xffffff, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.2, sheenColor: 0x6e58ff });
+        }
+        if (n === 'eyes') return eye;
+        if (n.indexOf('fang') === 0) return fang;
+        if (n.indexOf('peach') === 0 || n.indexOf('black leg') === 0) return hairy;
+        return black;
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material);
+    });
+
+    // the abdomen sways from its front end
+    if (abdMesh) {
+      abdomen = new Group();
+      abdomen.position.set(0, 0.35, 0.5);
+      model.add(abdomen);
+      abdomen.attach(abdMesh);
+    }
+    spinTip = new Group();
+    spinTip.position.set(0, 2.75, 0.45);
+    (abdomen || model).attach(spinTip);
+
+    // find the 8 leg chains
+    const arms = {};
+    model.traverse((o) => { const n = norm(o.name); if (MODEL.legs[n] && !arms[n]) arms[n] = o; });
+    wrap.updateMatrixWorld(true);
+    const v = new Vector3(), w = new Vector3();
+    for (const name of Object.keys(MODEL.legs)) {
+      const arm = arms[name];
+      if (!arm) throw new Error('leg ' + name + ' missing');
+      const info = MODEL.legs[name];
+      const bones = MODEL.chain.map((bn) => { let f = null; arm.traverse((o) => { if (!f && o.isBone && norm(o.name) === bn) f = o; }); return f; });
+      if (bones.some((b) => !b)) throw new Error('bones missing in ' + name);
+      // bone lengths in model units, measured head to head in the rest pose
+      const head = (b) => wrap.worldToLocal(b.getWorldPosition(new Vector3()));
+      const h = bones.map(head);
+      const lenFem = h[0].distanceTo(h[1]) + h[1].distanceTo(h[2]);
+      const lenTib = h[2].distanceTo(h[3]);
+      const lenMet = h[3].distanceTo(h[4]);
+      const lenTar = lenMet * 0.529;
+      const leg = {
+        p: info.p, side: info.side, bones, rest: { x: -info.foot[0] * MODEL.k, y: -info.foot[1] * MODEL.k },
+        restQ: bones.map((b) => b.quaternion.clone()),
+        restDir: bones.map((b, i) => {
+          // the bone axis in its parent's space (glTF bones from Blender point along +Y)
+          v.set(0, 1, 0).applyQuaternion(b.quaternion);
+          return v.clone();
+        }),
+        lenFem, lenTib, lenMet, lenTar,
+        foot: new Vector3(), from: new Vector3(), to: new Vector3(), t: 1, stepping: false,
+      };
+      leg.solve = () => solveModelLeg(leg);
+      legs.push(leg);
+      // sanity: the +Y axis should run towards the next joint
+      w.subVectors(h[1], h[0]).normalize();
+      leg.axisOk = true;
+    }
+    for (const l of legs) {
+      l.nb = legs.filter((o) => o !== l && ((o.side === l.side && Math.abs(o.p - l.p) === 1) || (o.side !== l.side && o.p === l.p)));
+    }
+  }
+
+  const qa = new Quaternion(), tl = new Vector3(), dd = new Vector3(), mid = new Vector3();
+  function aimBone(bone, restQ, restDir, target) {
+    const parent = bone.parent;
+    tl.copy(target);
+    parent.worldToLocal(tl);
+    dd.subVectors(tl, bone.position).normalize();
+    qa.setFromUnitVectors(restDir, dd);
+    bone.quaternion.copy(qa).multiply(restQ);
+    bone.updateMatrixWorld(true);
+  }
+
+  function solveModelLeg(l) {
+    const sc = MODEL.k * S;
+    const [fem, pat, tib, met, tar] = l.bones;
+    for (let i = 0; i < 5; i++) l.bones[i].quaternion.copy(l.restQ[i]);
+    fem.parent.updateMatrixWorld(true);
+    fem.getWorldPosition(hipW);
+    footW.set(wx(l.foot.x), wy(l.foot.y), l.foot.z);
+    dir.set(footW.x - hipW.x, footW.y - hipW.y, 0);
+    const hd = dir.length() || 1;
+    dir.multiplyScalar(1 / hd);
+    // metatarsus + tarsus come down steeply onto the web
+    const Lm = (l.lenMet + l.lenTar) * sc, beta = 1.05;
+    ankle.set(footW.x - dir.x * Lm * Math.cos(beta), footW.y - dir.y * Lm * Math.cos(beta), footW.z + Lm * Math.sin(beta));
+    // 2-bone IK hip -> ankle; the knee rises high above the body
+    const L1 = l.lenFem * sc, L2 = l.lenTib * sc;
+    tmpB.subVectors(ankle, hipW);
+    let d = tmpB.length();
+    d = clamp(d, Math.abs(L1 - L2) + 0.01, (L1 + L2) * 0.999);
+    tmpB.normalize();
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+    const fwdX = Math.cos(sp.h), fwdY = -Math.sin(sp.h);
+    const outX = fwdY * l.side, outY = -fwdX * l.side;
+    const kf = [0.35, 0.5, -0.5, -0.35][l.p];
+    let px = -dir.y, py = dir.x;
+    if (px * (fwdX * kf + outX * 0.6) + py * (fwdY * kf + outY * 0.6) < 0) { px = -px; py = -py; }
+    pole.set(px * 0.35, py * 0.35, 1);
+    pole.addScaledVector(tmpB, -pole.dot(tmpB)).normalize();
+    knee.copy(hipW).addScaledVector(tmpB, a).addScaledVector(pole, h);
+    ankle.copy(hipW).addScaledVector(tmpB, d);
+    aimBone(fem, l.restQ[0], l.restDir[0], knee);
+    aimBone(pat, l.restQ[1], l.restDir[1], knee);
+    aimBone(tib, l.restQ[2], l.restDir[2], ankle);
+    // a slight curve through the metatarsus, then the tarsus onto the foot
+    mid.lerpVectors(ankle, footW, l.lenMet / (l.lenMet + l.lenTar));
+    mid.z += Lm * 0.05;
+    aimBone(met, l.restQ[3], l.restDir[3], mid);
+    aimBone(tar, l.restQ[4], l.restDir[4], footW);
   }
 
   // screen (px, y down) <-> world (px, origin at centre, y up)
@@ -477,7 +638,7 @@ export function createSpiderHero(stage, opts = {}) {
     const wantAlert = active && dm < alertR ? 1 : 0;
     sp.alert += (wantAlert - sp.alert) * Math.min(1, dt * 5);
 
-    let targetH = sp.h, targetSpeed = 0, turnRate = 2.4;
+    let targetH = sp.h, targetSpeed = 0, turnRate = 3.2;
     if (wantAlert) {
       sp.walking = false;
       targetH = Math.atan2(tmy, tmx);
@@ -487,7 +648,9 @@ export function createSpiderHero(stage, opts = {}) {
     } else if (sp.walking) {
       const ddx = sp.tx - sp.x, ddy = sp.ty - sp.y, dd = Math.hypot(ddx, ddy);
       targetH = Math.atan2(ddy, ddx);
-      targetSpeed = Math.abs(angDiff(sp.h, targetH)) > 0.6 ? 12 * S : 92 * S;
+      // real spiders move in quick dashes with short freezes in between
+      if (now > sp.runUntil) { sp.freezeUntil = now + rand(140, 420); sp.runUntil = sp.freezeUntil + rand(450, 1100); }
+      targetSpeed = now < sp.freezeUntil ? 0 : Math.abs(angDiff(sp.h, targetH)) > 0.6 ? 14 * S : 165 * S;
       if (dd < 60 * S) targetSpeed *= dd / (60 * S);
       if (dd < 8 * S) { sp.walking = false; sp.pauseUntil = now + rand(1800, 4800); }
     } else {
@@ -501,7 +664,7 @@ export function createSpiderHero(stage, opts = {}) {
     const dh = clamp(angDiff(sp.h, targetH), -turnRate * dt, turnRate * dt);
     sp.h += dh;
     sp.turnV = lerp(sp.turnV, dh / Math.max(dt, 1e-3), Math.min(1, dt * 6));
-    sp.speed += (targetSpeed - sp.speed) * Math.min(1, dt * 4);
+    sp.speed += (targetSpeed - sp.speed) * Math.min(1, dt * 9);
     sp.x += Math.cos(sp.h) * sp.speed * dt;
     sp.y += Math.sin(sp.h) * sp.speed * dt;
     sp.x = clamp(sp.x, 40 * S, W - 40 * S);
@@ -510,7 +673,7 @@ export function createSpiderHero(stage, opts = {}) {
     // body height, bob while walking, breathing at rest, crouch when alert
     const moving = Math.abs(sp.speed) > 6 * S;
     sp.phase += Math.abs(sp.speed) * dt * 0.11 / S;
-    sp.z = (17 + (moving ? Math.sin(sp.phase * 2) * 1.6 : 0) + Math.sin(t * 1.7) * 0.5 - sp.alert * 3) * S;
+    sp.z = ((moving ? Math.sin(sp.phase * 2) * 0.7 : 0) + Math.sin(t * 1.7) * 0.4 - sp.alert * 2) * S + (wrap ? 0 : 17 * S);
 
     // look and lean towards the mouse
     const rel = active ? angDiff(sp.h, Math.atan2(tmy, tmx)) : Math.sin(t * 0.45) * 0.25;
@@ -526,13 +689,13 @@ export function createSpiderHero(stage, opts = {}) {
     root.rotation.set(0, 0, -sp.h - Math.PI / 2);
     root.scale.setScalar(S);
     tilt.rotation.set(sp.pitch, sp.roll, 0);
-    headGrp.rotation.set(0, 0, -sp.headYaw * 0.8);
-    abdomen.rotation.set(-0.06 - sp.alert * 0.14 + Math.sin(t * 1.7) * 0.02, 0, Math.sin(t * 0.9) * 0.05 + clamp(sp.turnV * 0.1, -0.2, 0.2));
+    if (headGrp) headGrp.rotation.set(0, 0, -sp.headYaw * 0.8);
+    if (abdomen) abdomen.rotation.set(-0.06 - sp.alert * 0.14 + Math.sin(t * 1.7) * 0.02, 0, Math.sin(t * 0.9) * 0.05 + clamp(sp.turnV * 0.1, -0.2, 0.2));
     root.updateMatrixWorld(true);
 
     // legs
-    const stepDist = (moving ? 30 : 11) * S;
-    const stepDur = moving ? 0.15 : 0.22;
+    const stepDist = (moving ? 22 : 10) * S;
+    const stepDur = moving ? 0.095 : 0.18;
     for (const l of legs) {
       const raised = l.p === 0 && sp.alert > 0.35;
       restFoot(l, sp.x + Math.cos(sp.h) * sp.speed * 0.12, sp.y + Math.sin(sp.h) * sp.speed * 0.12, sp.h, desired);
@@ -553,7 +716,7 @@ export function createSpiderHero(stage, opts = {}) {
         const e = ease(l.t);
         l.foot.x = lerp(l.from.x, l.to.x, e);
         l.foot.y = lerp(l.from.y, l.to.y, e);
-        l.foot.z = lerp(l.from.z, 0, e) + Math.sin(Math.PI * l.t) * 13 * S;
+        l.foot.z = lerp(l.from.z, 0, e) + Math.sin(Math.PI * l.t) * (wrap ? 8 : 13) * S;
         if (l.t >= 1) {
           l.stepping = false; l.foot.z = 0;
           // each footfall tugs the silk a little
@@ -568,7 +731,7 @@ export function createSpiderHero(stage, opts = {}) {
         }
       }
     }
-    for (const l of legs) solveLeg(l);
+    for (const l of legs) l.solve();
 
     // lights follow the spider
     key.position.set(root.position.x - 260, root.position.y + 320, 430);
@@ -616,11 +779,11 @@ export function createSpiderHero(stage, opts = {}) {
       acc += dt;
       while (acc > 1 / 120) { simWeb(1 / 120); acc -= 1 / 120; }
     }
-    if (renderer) {
+    if (renderer && ready) {
       updateSpider(dt, now);
       renderer.render(scene, camera);
     }
-    drawWeb(renderer ? spinneretScreen() : null);
+    drawWeb(renderer && ready ? spinneretScreen() : null);
   }
   function start() {
     // with reduced motion the scene is drawn once and stays still
@@ -648,12 +811,22 @@ export function createSpiderHero(stage, opts = {}) {
   function onLeave() { mouse.inside = false; mouse.px = mouse.py = -9999; }
 
   /* ---------- init ---------- */
-  try { buildSpider(); } catch (e) { renderer = null; spCv.remove(); }
+  let ready = false;
+  try { buildStage(); } catch (e) { renderer = null; spCv.remove(); }
   resize();
   sp.x = web.hx - 40 * S; sp.y = web.hy + 30 * S; sp.h = -Math.PI / 2 - 0.4;
-  if (renderer) {
+  function placeFeet() {
     for (const l of legs) { restFoot(l, sp.x, sp.y, sp.h, desired); l.foot.set(desired.x, desired.y, 0); }
     sp.pauseUntil = performance.now() + 2500;
+    ready = true;
+  }
+  if (renderer) {
+    const fallback = () => { legs.length = 0; try { buildProcedural(); placeFeet(); } catch (e) { /* web only */ } };
+    if (opts.model) {
+      new GLTFLoader().load(opts.model, (g) => {
+        try { buildModel(g); placeFeet(); } catch (e) { console.warn('[spider] model', e); if (wrap) tilt.remove(wrap); wrap = null; fallback(); }
+      }, undefined, (e) => { console.warn('[spider] load', e); fallback(); });
+    } else fallback();
   }
 
   window.addEventListener('pointermove', onMove, { passive: true });
@@ -667,6 +840,8 @@ export function createSpiderHero(stage, opts = {}) {
 
   stage.classList.add('has-spider');
   return {
+    // test hook: park the spider somewhere and stop it wandering
+    _park(x, y, h) { sp.x = x; sp.y = y; sp.h = h; sp.speed = 0; sp.walking = false; sp.pauseUntil = Infinity; placeFeet(); },
     show() { stage.classList.add('sw-in'); },
     destroy() { stop(); io.disconnect(); window.removeEventListener('pointermove', onMove); webCv.remove(); spCv.remove(); if (renderer) renderer.dispose(); },
   };
