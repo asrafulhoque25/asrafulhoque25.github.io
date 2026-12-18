@@ -116,13 +116,11 @@ ul, ol { list-style: none; }
 .mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 
 /* ---------- grain + progress + cursor ---------- */
-/* film grain over the whole site, every page (monochrome so it reads on dark and light sections) */
+/* static film grain over the whole site, every page (monochrome so it reads on dark and light sections) */
 body::after {
-  content: ""; position: fixed; inset: -50%; z-index: 400; pointer-events: none; opacity: .18;
+  content: ""; position: fixed; inset: 0; z-index: 400; pointer-events: none; opacity: .18;
   background: url("../images/grain.png") 0 0 / 220px 220px repeat;
-  animation: grain 1.2s steps(6) infinite; will-change: transform;
 }
-@keyframes grain { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} }
 
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 101; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
@@ -568,7 +566,6 @@ html.is-scrolling body { pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  body::after { animation: none; }
 }
 
 /* =========================================================
