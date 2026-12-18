@@ -110,7 +110,7 @@ import { createSpiderHero } from './spider.js';
   const stage = document.querySelector('#home .px__stage');
   if (heroMode === 'spider' && stage) {
     try {
-      api.spider = createSpiderHero(stage, { small, reduce });
+      api.spider = createSpiderHero(stage, { small, reduce, model: 'assets/models/black-widow.glb?v=1' });
       if (window.__ahIntroDone || !document.querySelector('.loader')) api.spider.show();
       else window.addEventListener('ah:intro-done', () => api.spider.show(), { once: true });
     } catch (e) { api.spider = null; }
