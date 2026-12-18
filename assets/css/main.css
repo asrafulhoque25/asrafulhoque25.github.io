@@ -116,10 +116,11 @@ ul, ol { list-style: none; }
 .mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 
 /* ---------- grain + progress + cursor ---------- */
-.grain {
-  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
+/* film grain over the whole site, every page (monochrome so it reads on dark and light sections) */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 400; pointer-events: none; opacity: .18;
+  background: url("../images/grain.png") 0 0 / 220px 220px repeat;
+  animation: grain 1.2s steps(6) infinite; will-change: transform;
 }
 @keyframes grain { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} }
 
@@ -567,7 +568,7 @@ html.is-scrolling body { pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .grain { display: none; }
+  body::after { animation: none; }
 }
 
 /* =========================================================
