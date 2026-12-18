@@ -8,6 +8,7 @@ import { createPixels, DEFAULTS } from './pixels.js';
 import { createPixelsPanel } from './pixels-panel.js';
 import { createMemories } from './memories.js';
 import { createHeroName } from './hero-name.js';
+import { createSpiderHero } from './spider.js';
 
 (function () {
   const doc = document.documentElement;
@@ -43,6 +44,15 @@ import { createHeroName } from './hero-name.js';
     { el: '#contact', shape: 'at', s: 0.72, sx: 0.34, sy: -0.24, ry: -12, op: 0.8 },
     { el: '.footer', shape: 'rocket', s: 0.4, sx: 0.03, sy: 0.19, op: 0.95, at: '.footer__mid', m: { s: 0.3, at: '.footer__rocket', op: 0.85 } },
   ];
+  // Hero look: "spider" (interactive web + 3D spider) or "pixels" (the pixel wave).
+  // Switch with <html data-hero="..."> or ?hero=pixels in the address bar.
+  const heroMode = new URLSearchParams(location.search).get('hero') || doc.dataset.hero || 'pixels';
+  doc.dataset.hero = heroMode;
+  if (heroMode === 'spider') {
+    // no pixel wave behind the banner; the pixels fade in from the next section
+    KEYS[0].op = 0;
+    if (KEYS[0].m) KEYS[0].m.op = 0;
+  }
   const canvas = document.querySelector('.pixels');
   if (gl && canvas) {
     try {
@@ -94,6 +104,16 @@ import { createHeroName } from './hero-name.js';
       } catch (e) { api.memories = null; }
     }
     mem.classList.add(api.memories ? 'mem--3d' : 'mem--flat');
+  }
+
+  /* ---------- hero: spider and web ---------- */
+  const stage = document.querySelector('#home .px__stage');
+  if (heroMode === 'spider' && stage) {
+    try {
+      api.spider = createSpiderHero(stage, { small, reduce });
+      if (window.__ahIntroDone || !document.querySelector('.loader')) api.spider.show();
+      else window.addEventListener('ah:intro-done', () => api.spider.show(), { once: true });
+    } catch (e) { api.spider = null; }
   }
 
   /* ---------- hero name: grid distortion on hover ---------- */
