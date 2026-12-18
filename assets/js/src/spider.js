@@ -28,6 +28,16 @@ const ease = (t) => t * t * (3 - 2 * t);
 export function createSpiderHero(stage, opts = {}) {
   const reduce = !!opts.reduce;
   const small = !!opts.small;
+  // the same spider and web can live in other places (e.g. the "Is this you?" card)
+  const cfg = {
+    hub: opts.hub || (small ? [0.5, 0.16] : [0.76, 0.42]),
+    radials: opts.radials || (small ? 16 : 26),
+    size: opts.size || 0,
+    region: opts.region || null, // [x0, x1, y0, y1] as fractions, where it wanders
+    silk: opts.silk || 'rgba(150, 168, 255, 0.13)',
+    drops: opts.drops != null ? opts.drops : (small ? 40 : 90),
+    reach: opts.reach || 0, // web radius as a fraction of the width (0 = fill the stage)
+  };
 
   /* ---------- canvases ---------- */
   const webCv = document.createElement('canvas');
@@ -38,8 +48,8 @@ export function createSpiderHero(stage, opts = {}) {
   spCv.setAttribute('aria-hidden', 'true');
   stage.insertBefore(webCv, stage.firstChild);
   // the spider walks over the name but behind the tool tiles and the portrait
-  const tiles = stage.querySelector('.px__tiles');
-  stage.insertBefore(spCv, tiles || null);
+  const before = 'spiderBefore' in opts ? opts.spiderBefore : stage.querySelector('.px__tiles');
+  stage.insertBefore(spCv, before || null);
   const ctx = webCv.getContext('2d');
 
   let W = 1, H = 1, S = 1;
@@ -55,11 +65,11 @@ export function createSpiderHero(stage, opts = {}) {
   const web = { hx: 0, hy: 0, N: 0, K: 0, rx: null, ry: null, dx: null, dy: null, vx: null, vy: null, drops: [], segs: null };
 
   function buildWeb() {
-    web.hx = W * (small ? 0.5 : 0.76);
-    web.hy = H * (small ? 0.16 : 0.42);
-    const N = small ? 16 : 26;
+    web.hx = W * cfg.hub[0];
+    web.hy = H * cfg.hub[1];
+    const N = cfg.radials;
     const corners = [[0, 0], [W, 0], [0, H], [W, H]];
-    const maxR = Math.max(...corners.map(([x, y]) => Math.hypot(x - web.hx, y - web.hy))) + 60;
+    const maxR = cfg.reach ? cfg.reach * W : Math.max(...corners.map(([x, y]) => Math.hypot(x - web.hx, y - web.hy))) + 60;
     const radii = [];
     let r = 20 * S;
     while (r < maxR) { radii.push(r); r += (15 + r * 0.1) * S; }
@@ -87,9 +97,21 @@ export function createSpiderHero(stage, opts = {}) {
       for (let k = 1; k < K; k++) segs.push(i * K + k, ((i + 1) % N) * K + k, 1);
     }
     web.segs = new Int32Array(segs);
+    // a small web is held by anchor threads running from its outer ring to the frame
+    web.anchors = null;
+    if (cfg.reach) {
+      web.anchors = [];
+      for (let i = 0; i < N; i++) {
+        const c = Math.cos(angles[i]), sn = Math.sin(angles[i]);
+        const tx = c > 0 ? (W - web.hx) / c : c < 0 ? -web.hx / c : Infinity;
+        const ty = sn > 0 ? (H - web.hy) / sn : sn < 0 ? -web.hy / sn : Infinity;
+        const t = Math.min(tx, ty);
+        if (t > maxR * 1.02 && i % 2 === 0) web.anchors.push(i, web.hx + c * t, web.hy + sn * t);
+      }
+    }
     // dew drops on random ring strands
     web.drops = [];
-    const nd = small ? 40 : 90;
+    const nd = cfg.drops;
     for (let d = 0; d < nd; d++) {
       web.drops.push({ i: (Math.random() * N) | 0, k: 1 + ((Math.random() * (K - 1)) | 0), t: Math.random(), r: rand(0.8, 2.2) * S });
     }
@@ -135,21 +157,37 @@ export function createSpiderHero(stage, opts = {}) {
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
 
-    // base silk
-    ctx.beginPath();
-    for (let s = 0; s < segs.length; s += 3) {
-      const a = segs[s], b = segs[s + 1];
-      const ax = rx[a] + dx[a], ay = ry[a] + dy[a], bx = rx[b] + dx[b], by = ry[b] + dy[b];
-      ctx.moveTo(ax, ay);
-      if (segs[s + 2]) {
-        // spiral strands sag slightly towards the hub
-        const mx = (ax + bx) / 2, my = (ay + by) / 2;
-        ctx.quadraticCurveTo(mx + (hx - mx) * 0.05, my + (hy - my) * 0.05, bx, by);
-      } else ctx.lineTo(bx, by);
-    }
-    ctx.strokeStyle = 'rgba(150, 168, 255, 0.13)';
+    // base silk; a small web fades out towards its outer rings
+    ctx.strokeStyle = cfg.silk;
     ctx.lineWidth = 0.8;
-    ctx.stroke();
+    const bands = cfg.reach ? 3 : 1;
+    for (let band = 0; band < bands; band++) {
+      ctx.globalAlpha = bands > 1 ? [1, 0.7, 0.42][band] : 1;
+      ctx.beginPath();
+      for (let s = 0; s < segs.length; s += 3) {
+        const a = segs[s], b = segs[s + 1];
+        if (bands > 1 && Math.min(2, ((a % K) / K * 3) | 0) !== band) continue;
+        const ax = rx[a] + dx[a], ay = ry[a] + dy[a], bx = rx[b] + dx[b], by = ry[b] + dy[b];
+        ctx.moveTo(ax, ay);
+        if (segs[s + 2]) {
+          // spiral strands sag slightly towards the hub
+          const mx = (ax + bx) / 2, my = (ay + by) / 2;
+          ctx.quadraticCurveTo(mx + (hx - mx) * 0.05, my + (hy - my) * 0.05, bx, by);
+        } else ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+    }
+    if (web.anchors) {
+      ctx.globalAlpha = 0.38;
+      ctx.beginPath();
+      for (let q = 0; q < web.anchors.length; q += 3) {
+        const j = web.anchors[q] * K + K - 1;
+        ctx.moveTo(rx[j] + dx[j], ry[j] + dy[j]);
+        ctx.lineTo(web.anchors[q + 1], web.anchors[q + 2]);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
 
     // glow near the cursor and on strands that are vibrating
     const G = 250 * S, G2 = G * G;
@@ -618,8 +656,16 @@ export function createSpiderHero(stage, opts = {}) {
   function pickWanderTarget() {
     const marginX = W * 0.08;
     for (let tries = 0; tries < 12; tries++) {
-      const x = rand(marginX, W - marginX);
-      const y = small ? rand(H * 0.03, H * 0.3) : rand(H * 0.14, H * 0.88);
+      let x, y;
+      if (cfg.region) {
+        x = rand(cfg.region[0] * W, cfg.region[1] * W);
+        y = rand(cfg.region[2] * H, cfg.region[3] * H);
+        if (Math.hypot(x - sp.x, y - sp.y) < 50 * S) continue;
+        sp.tx = x; sp.ty = y; sp.walking = true;
+        return;
+      }
+      x = rand(marginX, W - marginX);
+      y = small ? rand(H * 0.03, H * 0.3) : rand(H * 0.14, H * 0.88);
       // keep away from the portrait in the middle on wide screens
       if (!small && Math.abs(x - W / 2) < W * 0.17) continue;
       if (Math.hypot(x - sp.x, y - sp.y) < 140 * S) continue;
@@ -751,10 +797,10 @@ export function createSpiderHero(stage, opts = {}) {
      Size, loop, pointer
      ========================================================= */
   function resize() {
-    const r = stage.getBoundingClientRect();
-    W = Math.max(1, Math.round(r.width));
-    H = Math.max(1, Math.round(r.height));
-    S = clamp(Math.min(W / 1440, 1.25), small ? 0.62 : 0.72, 1.25);
+    // layout size (not the bounding box, which grows when the element is rotated)
+    W = Math.max(1, stage.offsetWidth);
+    H = Math.max(1, stage.offsetHeight);
+    S = cfg.size || clamp(Math.min(W / 1440, 1.25), small ? 0.62 : 0.72, 1.25);
     webCv.width = Math.round(W * dprWeb);
     webCv.height = Math.round(H * dprWeb);
     buildWeb();

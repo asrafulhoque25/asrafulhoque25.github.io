@@ -116,6 +116,20 @@ import { createSpiderHero } from './spider.js';
     } catch (e) { api.spider = null; }
   }
 
+  /* ---------- "Is this you?" card: a smaller web and spider in its corner ---------- */
+  const note = document.querySelector('.note');
+  if (note && gl) {
+    try {
+      api.noteSpider = createSpiderHero(note, {
+        small, reduce, model: 'assets/models/black-widow.glb?v=1', spiderBefore: null,
+        hub: [0.87, 0.075], radials: 34, reach: small ? 0.66 : 0.56, size: small ? 0.34 : 0.44, region: [0.74, 0.96, 0.03, 0.2],
+        silk: 'rgba(255, 255, 255, 0.2)', drops: 30,
+      });
+      api.noteSpider.show();
+      note.classList.add('note--spider');
+    } catch (e) { api.noteSpider = null; }
+  }
+
   /* ---------- hero name: grid distortion on hover ---------- */
   const h1 = document.querySelector('.px__title');
   if (gl && h1 && !reduce) {
