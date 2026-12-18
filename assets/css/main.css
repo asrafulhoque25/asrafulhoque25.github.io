@@ -116,11 +116,8 @@ ul, ol { list-style: none; }
 .mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 
 /* ---------- grain + progress + cursor ---------- */
-/* static film grain over the whole site, every page (monochrome so it reads on dark and light sections) */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 400; pointer-events: none; opacity: .18;
-  background: url("../images/grain.png") 0 0 / 220px 220px repeat;
-}
+/* film grain lives in the backgrounds (body + solid panels), never on top of text,
+   so small type stays sharp. grain-bg.png is the grain tile with its strength baked in. */
 
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 101; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
@@ -214,7 +211,7 @@ body::after {
 .menu-open .nav__burger span:last-child { top: 21px; transform: rotate(-45deg); }
 
 .menu {
-  position: fixed; inset: 0; z-index: 99; background: var(--ink-2);
+  position: fixed; inset: 0; z-index: 99; background: url("../images/grain-bg.png") 0 0 / 220px 220px, var(--ink-2);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 110px var(--gutter) 36px; clip-path: inset(0 0 100% 0); visibility: hidden;
 }
@@ -273,7 +270,7 @@ html:not(.js) .rotator__word + .rotator__word { transform: translateY(110%); }
 
 
 /* ---------- marquee ---------- */
-.marquee { position: relative; overflow: hidden; border-block: 1px solid var(--line); padding: 26px 0; background: var(--ink); transform: rotate(-1.5deg) scale(1.03); margin: 12px 0; }
+.marquee { position: relative; overflow: hidden; border-block: 1px solid var(--line); padding: 26px 0; background: url("../images/grain-bg.png") 0 0 / 220px 220px, var(--ink); transform: rotate(-1.5deg) scale(1.03); margin: 12px 0; }
 .marquee__track { display: flex; width: max-content; }
 .marquee__item { display: flex; align-items: center; gap: 40px; padding-right: 40px; font-size: clamp(32px, 5vw, 72px); font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
 .marquee__item span:nth-child(4n+3) { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--accent); }
@@ -747,7 +744,7 @@ html.is-scrolling body { pointer-events: none; }
 /* =========================================================
    Is this you? (light section with a notepad card)
    ========================================================= */
-.isyou { position: relative; background: var(--bone); color: var(--ink); border-radius: clamp(24px, 3vw, 48px); margin: clamp(48px, 6vw, 96px) clamp(8px, 1.5vw, 24px); }
+.isyou { position: relative; background: url("../images/grain-bg.png") 0 0 / 220px 220px, var(--bone); color: var(--ink); border-radius: clamp(24px, 3vw, 48px); margin: clamp(48px, 6vw, 96px) clamp(8px, 1.5vw, 24px); }
 .isyou__inner { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 8vw, 128px) var(--gutter); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
 .isyou__title { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 8.5vw, 150px); line-height: .9; letter-spacing: .005em; color: var(--ink); margin-bottom: 24px; }
 .isyou__copy > p { font-size: clamp(17px, 1.4vw, 20px); color: #3d3a35; max-width: 470px; margin-bottom: 26px; }
@@ -774,6 +771,7 @@ html.is-scrolling body { pointer-events: none; }
   position: relative; border-radius: 26px; overflow: hidden; rotate: 1.2deg; isolation: isolate;
   /* the site's primary blue, deepened towards violet */
   background:
+    url("../images/grain-bg.png") 0 0 / 220px 220px,
     radial-gradient(120% 80% at 100% 0%, rgba(124, 92, 255, .55), transparent 60%),
     linear-gradient(160deg, #3f5cf5 0%, #2f45d9 45%, #2236b8 100%);
   color: #fff;
@@ -819,7 +817,7 @@ html.is-scrolling body { pointer-events: none; }
 .toss {
   position: relative; overflow: hidden; margin: clamp(48px, 6vw, 96px) clamp(8px, 1.5vw, 24px); border-radius: clamp(24px, 3vw, 48px);
   min-height: min(980px, 100svh); padding: clamp(64px, 7vw, 110px) var(--gutter) 0;
-  background: radial-gradient(120% 90% at 100% 0%, #7d93ff 0%, #4d6bff 42%, #2a3fb8 100%);
+  background: url("../images/grain-bg.png") 0 0 / 220px 220px, radial-gradient(120% 90% at 100% 0%, #7d93ff 0%, #4d6bff 42%, #2a3fb8 100%);
   color: var(--ink); text-align: center;
 }
 @media (max-width: 900px) { .toss { min-height: 960px; } }
@@ -1036,7 +1034,7 @@ html.is-scrolling body { pointer-events: none; }
 :root { --grid: rgba(244, 242, 238, .075); }
 html.is-light { --grid: rgba(11, 11, 11, .09); }
 html { transition: --ink .8s ease, --ink-2 .8s ease, --ink-3 .8s ease, --bone .8s ease, --bone-2 .8s ease, --mute .8s ease, --line .8s ease, --line-2 .8s ease, --grid .8s ease; }
-body { background-image: radial-gradient(circle at 1px 1px, var(--grid) 1.1px, transparent 1.6px); background-size: 28px 28px; }
+body { background-image: url("../images/grain-bg.png"), radial-gradient(circle at 1px 1px, var(--grid) 1.1px, transparent 1.6px); background-size: 220px 220px, 28px 28px; }
 .pixels { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; pointer-events: none; }
 main, .footer { position: relative; z-index: 1; }
 
