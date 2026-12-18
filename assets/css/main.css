@@ -773,25 +773,43 @@ html.is-scrolling body { pointer-events: none; }
 .isyou__fix .link:hover { color: var(--accent); }
 
 .note {
-  position: relative; border-radius: 26px; overflow: hidden; rotate: 1.2deg;
-  background: #fff6c9;
-  box-shadow: 0 40px 70px -30px rgba(40, 30, 10, .45), 0 2px 0 rgba(0, 0, 0, .04);
-  transition: rotate .6s var(--ease);
+  position: relative; border-radius: 26px; overflow: hidden; rotate: 1.2deg; isolation: isolate;
+  /* the site's primary blue, deepened towards violet */
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(124, 92, 255, .55), transparent 60%),
+    linear-gradient(160deg, #3f5cf5 0%, #2f45d9 45%, #2236b8 100%);
+  color: #fff;
+  box-shadow: 0 40px 80px -34px rgba(34, 54, 184, .7), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+  transition: rotate .6s var(--ease), box-shadow .6s var(--ease);
 }
-.note:hover { rotate: 0deg; }
-.note::before { content: ""; position: absolute; top: 0; bottom: 0; left: 88px; width: 1.5px; background: rgba(230, 90, 90, .55); }
-.note__top { height: 58px; background: #ffd84d; border-bottom: 2px dashed rgba(26, 19, 6, .35); }
-.note__list { padding: 6px 0 18px; }
+.note:hover { rotate: 0deg; box-shadow: 0 50px 90px -34px rgba(34, 54, 184, .8), 0 0 0 1px rgba(255, 255, 255, .14) inset; }
+/* fine dot grain like paper */
+.note::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
+  background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.3px); background-size: 18px 18px; }
+/* margin line */
+.note::before { content: ""; position: absolute; top: 0; bottom: 0; left: 88px; width: 1.5px; background: rgba(255, 216, 77, .55); z-index: 1; }
+.note__top { position: relative; height: 58px; background: rgba(10, 16, 70, .28); border-bottom: 2px dashed rgba(255, 255, 255, .28); display: flex; align-items: center; padding-left: 112px; }
+.note__tab { font-family: "Caveat", cursive; font-weight: 600; font-size: 26px; line-height: 1; color: #ffd84d; rotate: -2deg; }
+.note__list { position: relative; z-index: 2; padding: 6px 0 18px; }
 .note__list li { padding-right: 26px; }
-.note__list li { display: flex; align-items: center; gap: 44px; min-height: 4.6em; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid #eadfa8; padding-left: 24px; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.35; color: #1a1306; }
-.note__x { flex: none; width: 36px; height: 36px; color: #e0403a; }
+.note__list li { display: flex; align-items: center; gap: 44px; min-height: 4.6em; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, .14); padding-left: 24px; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.35; color: #fff; transition: background .3s; }
+.note__list li:last-child { border-bottom: 0; }
+.note__list li:hover { background: rgba(255, 255, 255, .06); }
+.note__x { flex: none; width: 36px; height: 36px; color: #ff8a80; }
 .note__x svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.note__x circle { stroke-width: 1.5; opacity: .55; }
+.note__x circle { stroke-width: 1.5; opacity: .6; }
+/* corner spider web (drawn by note-web.js) and the little spider on its silk */
+.note__web { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.note__spider { position: absolute; top: 0; right: 70px; z-index: 3; width: 34px; pointer-events: none; transform-origin: 50% 0; rotate: var(--sway, 0deg); }
+.note__silk { display: block; width: 1px; height: var(--len, 30px); margin: 0 auto; background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .75)); }
+.note__spider svg { display: block; width: 34px; height: auto; margin-top: -6px; filter: drop-shadow(0 6px 6px rgba(5, 8, 40, .45)); }
 .note__list li:hover .note__x { transform: rotate(90deg) scale(1.08); transition: transform .4s var(--ease); }
 
 @media (max-width: 900px) {
   .isyou__inner { grid-template-columns: 1fr; }
   .note::before { left: 62px; }
+  .note__top { padding-left: 84px; }
+  .note__spider { right: 40px; }
   .note__x { width: 30px; height: 30px; }
   .pill { font-size: 14px; padding: .55em 1em; }
   .note__list li { gap: 26px; padding-left: 14px; }
