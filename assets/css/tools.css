@@ -49,27 +49,27 @@
 /* form controls (the contact form in main.css also uses .field, with floating labels: undo that here) */
 .tool .field span { position: static; transform: none !important; pointer-events: auto; transition: none; }
 .tool .field .label { color: var(--bone-2); }
-.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
-.field label, .field .label { font-size: 13px; font-weight: 600; color: var(--bone-2); display: flex; justify-content: space-between; gap: 10px; }
+.tool .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.tool .field label, .tool .field .label { font-size: 13px; font-weight: 600; color: var(--bone-2); display: flex; justify-content: space-between; gap: 10px; }
 .tool .field .fcount { font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
 .tool .field .fcount.is-warn { color: #ffb547; }
 .tool .field .fcount.is-bad { color: #ff6b6b; }
 .tool .field .fcount.is-ok { color: #3ddc97; }
-.field input[type="text"], .field input[type="url"], .field input[type="tel"], .field input[type="email"], .field input[type="password"], .field input[type="number"], .field textarea, .field select {
+.tool .field input[type="text"], .tool .field input[type="url"], .tool .field input[type="tel"], .tool .field input[type="email"], .tool .field input[type="password"], .tool .field input[type="number"], .tool .field textarea, .tool .field select {
   width: 100%; background: var(--ink); color: var(--bone); border: 1px solid var(--line-2); border-radius: 12px;
   padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.45; transition: border-color .2s;
 }
-.field textarea { resize: vertical; min-height: 92px; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+.tool .field textarea { resize: vertical; min-height: 92px; }
+.tool .field input:focus, .tool .field textarea:focus, .tool .field select:focus { outline: none; border-color: var(--accent); }
 .tool .field input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 12px 0; padding: 0; border: 0; border-radius: 999px; background: var(--line-2); cursor: pointer; }
 .tool .field input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bone); }
 .tool .field input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bone); }
 .tool .field input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.field input[type="color"] { -webkit-appearance: none; appearance: none; width: 100%; height: 46px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--ink); padding: 5px; cursor: pointer; }
-.field input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-.field input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
-.field input[type="color"]::-moz-color-swatch { border: none; border-radius: 8px; }
-.field small { color: var(--mute); font-size: 12px; }
+.tool .field input[type="color"] { -webkit-appearance: none; appearance: none; width: 100%; height: 46px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--ink); padding: 5px; cursor: pointer; }
+.tool .field input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.tool .field input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+.tool .field input[type="color"]::-moz-color-swatch { border: none; border-radius: 8px; }
+.tool .field small { color: var(--mute); font-size: 12px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
 
@@ -130,7 +130,7 @@
 .issues td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; color: var(--bone-2); }
 .issues td:first-child, .issues td:nth-child(2) { white-space: nowrap; }
 .issues code { font-family: var(--f-code); font-size: .9em; background: var(--ink-3); padding: 1px 5px; border-radius: 5px; color: var(--bone); word-break: break-all; }
-.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tool .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 
 /* code output */
 .codeout { position: relative; }
