@@ -60,3 +60,13 @@
 - [Medium](https://medium.com/@asrafulhoqueemon25)
 - [DEV Community](https://dev.to/asraful_hoque)
 - [Pinterest](https://www.pinterest.com/asrafulhoqueemon/)
+
+## Free tools
+
+Browser-based tools by Md Asraful Hoque. Free, no sign-up, nothing is uploaded.
+
+- [All free tools](https://asrafulhoque25.github.io/tools/)
+- [Shopify Product CSV Checker](https://asrafulhoque25.github.io/tools/shopify-csv-checker/): Find the mistakes in a product CSV before Shopify imports it: prices, handles, variants, image links and Excel damage.
+- [Meta Tag & Google Preview Tool](https://asrafulhoque25.github.io/tools/meta-tag-preview/): See how your page title and description look in Google and on social media, then copy ready-made meta tags.
+- [QR Code Generator](https://asrafulhoque25.github.io/tools/qr-code-generator/): Make QR codes for a link, WhatsApp chat, Wi-Fi network, email or phone number. Download PNG or SVG.
+- [Image Compressor & WebP Converter](https://asrafulhoque25.github.io/tools/image-compressor/): Shrink JPG, PNG and WebP images and convert them to WebP for faster websites and Shopify stores. Batch and zip download.
