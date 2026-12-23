@@ -9,6 +9,7 @@ import { createPixelsPanel } from './pixels-panel.js';
 import { createMemories } from './memories.js';
 import { createHeroName } from './hero-name.js';
 import { createSpiderHero } from './spider.js';
+import { initCardSpider } from './card-spider.js';
 
 (function () {
   const doc = document.documentElement;
@@ -16,10 +17,20 @@ import { createSpiderHero } from './spider.js';
   const small = window.matchMedia('(max-width: 900px)').matches;
   const api = window.ahScene = window.ahScene || {};
 
+  // WebGL only when a real GPU draws it. Software renderers (SwiftShader, llvmpipe) make every
+  // frame cost the CPU, which freezes low-end devices and wrecks lab speed tests, so they get the
+  // plain page instead.
   function hasWebGL() {
     try {
       const c = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+      const g = window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'));
+      if (!g) return false;
+      const dbg = g.getExtension('WEBGL_debug_renderer_info');
+      const name = String(dbg ? g.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER));
+      const lose = g.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      // ?gl=force keeps the 3D on anyway (for testing)
+      return /[?&]gl=force/.test(location.search) || !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
     } catch (e) { return false; }
   }
   const gl = hasWebGL();
@@ -108,17 +119,23 @@ import { createSpiderHero } from './spider.js';
 
   /* ---------- hero: spider and web ---------- */
   const stage = document.querySelector('#home .px__stage');
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  const afterIntro = (f) => { if (window.__ahIntroDone || !document.querySelector('.loader')) f(); else window.addEventListener('ah:intro-done', f, { once: true }); };
   if (heroMode === 'spider' && stage) {
-    try {
-      api.spider = createSpiderHero(stage, { small, reduce, model: 'assets/models/black-widow.glb?v=1' });
-      if (window.__ahIntroDone || !document.querySelector('.loader')) api.spider.show();
-      else window.addEventListener('ah:intro-done', () => api.spider.show(), { once: true });
-    } catch (e) { api.spider = null; }
+    const makeHero = () => {
+      try {
+        api.spider = createSpiderHero(stage, { small, reduce, noGL: !gl, model: 'assets/models/black-widow.glb?v=1' });
+        afterIntro(() => api.spider.show());
+      } catch (e) { api.spider = null; }
+    };
+    // on phones the spider (and its 0.4 MB model) waits until the page has appeared
+    if (small) afterIntro(() => idle(makeHero, { timeout: 1500 }));
+    else makeHero();
   }
 
   /* ---------- "Is this you?" card: a smaller web and spider in its corner ---------- */
   const note = document.querySelector('.note');
-  if (note && gl) {
+  const makeNote = () => {
     try {
       api.noteSpider = createSpiderHero(note, {
         small, reduce, model: 'assets/models/black-widow.glb?v=1', spiderBefore: null,
@@ -128,6 +145,16 @@ import { createSpiderHero } from './spider.js';
       api.noteSpider.show();
       note.classList.add('note--spider');
     } catch (e) { api.noteSpider = null; }
+  };
+  // the card sits far down the page: build its scene only when it comes near the screen
+  if (note && gl) {
+    const nio = new IntersectionObserver((en) => { if (en[0].isIntersecting) { nio.disconnect(); makeNote(); } }, { rootMargin: '600px 0px' });
+    nio.observe(note);
+  }
+
+  /* ---------- every card: web + spider on hover (mouse only) ---------- */
+  if (gl && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    try { initCardSpider(); } catch (e) { /* cards stay plain */ }
   }
 
   /* ---------- hero name: grid distortion on hover ---------- */

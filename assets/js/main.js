@@ -353,10 +353,11 @@
     var im = $('.px__portrait img');
     if (!im || im.complete) return res();
     im.addEventListener('load', res); im.addEventListener('error', res);
-    setTimeout(res, 4000);
+    setTimeout(res, 2500);
   });
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  var sceneReady = new Promise(function (res) { onScene(res); setTimeout(res, 4000); });
+  // the 3D layer fades in by itself when it's ready, so the boot never waits long for it
+  var sceneReady = new Promise(function (res) { onScene(res); setTimeout(res, 1200); });
 
   var typed = { n: 0 };
   var CMD = 'npm run portfolio';
@@ -368,12 +369,12 @@
   // Each step waits for the one before it; the counter and bar end with the last step.
   var bootTl = gsap.timeline({ paused: true });
   bootTl
-    .to(typed, { n: CMD.length, duration: .6, ease: 'none', onUpdate: draw })
-    .add(function () { shown = STEP1; draw(); }, '+=.2')
-    .add(function () { shown = STEP1 + STEP2; draw(); }, '+=.35')
-    .to(counter, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: function () { num.textContent = Math.round(counter.v); } }, 0)
-    .to('.loader__bar', { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, 0)
-    .to({}, { duration: .2 });
+    .to(typed, { n: CMD.length, duration: .35, ease: 'none', onUpdate: draw })
+    .add(function () { shown = STEP1; draw(); }, '+=.1')
+    .add(function () { shown = STEP1 + STEP2; draw(); }, '+=.15')
+    .to(counter, { v: 100, duration: .75, ease: 'power2.inOut', onUpdate: function () { num.textContent = Math.round(counter.v); } }, 0)
+    .to('.loader__bar', { scaleX: 1, duration: .75, ease: 'power2.inOut' }, 0)
+    .to({}, { duration: .1 });
   var bootDone = new Promise(function (r) { bootTl.eventCallback('onComplete', r); });
   // Start on the next frame, so a slow first paint can't swallow the start of the typing.
   requestAnimationFrame(function () { requestAnimationFrame(function () { bootTl.play(0); }); });
@@ -398,9 +399,9 @@
       }
     });
     // hold on "ready" long enough to read it, then close the terminal
-    tl.to('.term', { opacity: 0, y: -14, scale: .97, duration: .45, delay: .6, ease: 'power2.in' })
+    tl.to('.term', { opacity: 0, y: -14, scale: .97, duration: .35, delay: .3, ease: 'power2.in' })
       .add(function () { onScene(function (s) { if (s.pixels) s.pixels.intro(2.4); }); }, '-=.15')
-      .to(loader, { opacity: 0, duration: .7, ease: 'power2.out' }, '-=.1')
+      .to(loader, { opacity: 0, duration: .5, ease: 'power2.out' }, '-=.1')
       .to(heroChars, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .12, ease: 'expo.out' }, '-=.55')
       .to('.px__portrait img', { yPercent: 0, opacity: 1, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, '-=1.1')
       .to('.ptile', { opacity: 1, duration: .8, stagger: { each: .06, from: 'random' }, ease: 'power2.out' }, '-=1.1')

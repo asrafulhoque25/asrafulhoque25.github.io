@@ -70,3 +70,9 @@ Browser-based tools by Md Asraful Hoque. Free, no sign-up, nothing is uploaded.
 - [Meta Tag & Google Preview Tool](https://asrafulhoque25.github.io/tools/meta-tag-preview/): See how your page title and description look in Google and on social media, then copy ready-made meta tags.
 - [QR Code Generator](https://asrafulhoque25.github.io/tools/qr-code-generator/): Make QR codes for a link, WhatsApp chat, Wi-Fi network, email or phone number. Download PNG or SVG.
 - [Image Compressor & WebP Converter](https://asrafulhoque25.github.io/tools/image-compressor/): Shrink JPG, PNG and WebP images and convert them to WebP for faster websites and Shopify stores. Batch and zip download.
+- [Profit Margin Calculator](https://asrafulhoque25.github.io/tools/profit-margin-calculator/): Work out profit per order, margin, markup and break-even ROAS after product, shipping, fees and ads.
+- [Schema Markup Generator](https://asrafulhoque25.github.io/tools/schema-markup-generator/): Create JSON-LD for a local business, product, FAQ or organization, with checks, ready to paste.
+- [Robots.txt Generator](https://asrafulhoque25.github.io/tools/robots-txt-generator/): Build a correct robots.txt: block private paths, add your sitemap and choose which AI crawlers to block.
+- [Color Contrast Checker](https://asrafulhoque25.github.io/tools/color-contrast-checker/): Check text and background colours against WCAG AA and AAA, and get a passing shade in one click.
+- [Word Counter](https://asrafulhoque25.github.io/tools/word-counter/): Count words and characters, see reading time and readability, and spot your most-used keywords.
+- [Password Generator](https://asrafulhoque25.github.io/tools/password-generator/): Create strong, random passwords on your device with the length and characters you choose.
