@@ -1,7 +1,8 @@
 /* "Schedule a meeting" card, opened from the hero "Let's talk" button.
-   Visitors pick a 30-minute slot in their own time zone; the request is emailed
-   through FormSubmit (the same inbox as the contact form) and confirmed by email
-   with a Google Meet link. Without JavaScript the button still goes to #contact. */
+   Visitors pick a 30-minute slot in their own time zone; "Schedule Meeting" opens
+   WhatsApp with the request written out (no server, so nothing can hang), and the
+   meeting is confirmed with a Google Meet link. Without JavaScript the button still
+   goes to #contact. */
 (function () {
   'use strict';
 
@@ -16,7 +17,6 @@
     days: 14,           // number of bookable days shown
     inbox: 'asrafulhoqueemon25@gmail.com',
     whatsapp: '8801303119622',
-    timeout: 20,        // seconds to wait for the mail service before offering WhatsApp / email
     host: 'Md Asraful Hoque'
   };
   var DHAKA = 'Asia/Dhaka';
@@ -95,6 +95,7 @@
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 2.5 4.5 13.5h7l-1 8 9-11h-7l1-8Z"/></svg>',
     headset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/></svg>',
     award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2.8 2.2 1.6 2.7-.1.8 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.8 2.6-2.7-.1L12 19.4l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.8-2.6 2.7.1Z"/><path d="m9.3 11.2 1.9 1.9 3.6-3.6"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 4.8 16.6A8.5 8.5 0 1 1 8 19.4Z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l1-1.6-2-1-.9.8a4.2 4.2 0 0 1-2-2l.8-.9-1-2L9 8.8Z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
   };
@@ -123,7 +124,7 @@
                 '<input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">' +
               '</div>' +
               '<p class="meet__local" aria-live="polite"></p>' +
-              '<div class="meet__foot"><button type="submit" class="meet__go"><span>Schedule Meeting</span></button></div>' +
+              '<div class="meet__foot"><button type="submit" class="meet__go"><span>Schedule Meeting</span></button><p class="meet__how">Sends your request to my WhatsApp, ready to go.</p></div>' +
             '</div>' +
           '</div>' +
           '<p class="meet__safe">' + I.lock + '<span>Secure &amp; Private</span></p>' +
@@ -241,71 +242,51 @@
       return;
     }
     if (f.elements._honey.value) return;
-    var theirs = fullLabel(t, tz) + ' (' + tz + ')';
-    var dhaka = fullLabel(t, DHAKA) + ' (Asia/Dhaka)';
-    var data = new FormData();
-    data.append('_subject', 'Meeting request: ' + name + ' - ' + dhaka);
-    data.append('_template', 'table');
-    data.append('_captcha', 'false');
-    data.append('name', name);
-    data.append('email', email);
-    data.append('requested_time_visitor', theirs);
-    data.append('requested_time_dhaka', dhaka);
-    data.append('length', CFG.length + ' min, Google Meet');
-    data.append('topic', topic || 'Not given');
-    data.append('page', location.href);
-    els.go.textContent = 'Sending...';
-    var goBtn = f.querySelector('.meet__go');
-    goBtn.disabled = true;
-    st.className = 'meet__status meet__status--info';
-    st.textContent = '';
-    // the mail service is sometimes slow: say so, and give up after CFG.timeout seconds
-    var ctl = window.AbortController ? new AbortController() : null;
-    var slow = setTimeout(function () { st.textContent = 'Still sending, this can take a few seconds...'; }, 5000);
-    var stop = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.timeout * 1000);
-    var msg = 'Hi Asraful, I would like a ' + CFG.length + '-minute Google Meet call.\n\nName: ' + name + '\nEmail: ' + email +
-      '\nTime: ' + theirs + '\nYour time: ' + dhaka + (topic ? '\nTopic: ' + topic : '');
-    fetch('https://formsubmit.co/ajax/' + CFG.inbox, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        if (!res || !(res.success === true || res.success === 'true')) throw new Error((res && res.message) || 'fail');
-        done(t, tz, name, topic);
-      })
-      .catch(function () {
-        st.className = 'meet__status err';
-        st.innerHTML = 'The request didn\'t go through. Send it in one tap instead:' +
-          '<span class="meet__fallback">' +
-            '<a class="meet__ghost" href="https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
-            '<a class="meet__ghost" href="mailto:' + CFG.inbox + '?subject=' + encodeURIComponent('Meeting request from ' + name) + '&body=' + encodeURIComponent(msg) + '">Send by email</a>' +
-          '</span>';
-      })
-      .finally(function () {
-        clearTimeout(slow); clearTimeout(stop);
-        els.go.textContent = 'Schedule Meeting';
-        goBtn.disabled = false;
-      });
+    // the request goes straight to my WhatsApp, written out and ready to send
+    var lines = [
+      'Hi Asraful! I\'d like to schedule a ' + CFG.length + '-minute Google Meet call.',
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Time: ' + fullLabel(t, tz) + ' (' + tz.replace(/_/g, ' ') + ')'
+    ];
+    if (tz !== DHAKA) lines.push('Your time (Dhaka): ' + fullLabel(t, DHAKA));
+    if (topic) lines.push('Topic: ' + topic);
+    var msg = lines.join('\n');
+    var wa = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg);
+    var mail = 'mailto:' + CFG.inbox + '?subject=' + encodeURIComponent('Meeting request from ' + name) + '&body=' + encodeURIComponent(msg);
+    // open WhatsApp in the same click, so the browser doesn't block it
+    var win = null;
+    try { win = window.open(wa, '_blank'); if (win) win.opener = null; } catch (err) { win = null; }
+    done(t, tz, name, topic, wa, mail, !!win);
   }
 
-  function done(t, tz, name, topic) {
-    var details = 'Requested meeting with ' + CFG.host + '. The Google Meet link will come by email once the time is confirmed.' + (topic ? '\n\nTopic: ' + topic : '');
+  function done(t, tz, name, topic, wa, mail, opened) {
+    var details = 'Meeting with ' + CFG.host + '. The Google Meet link will come by email once the time is confirmed.' + (topic ? '\n\nTopic: ' + topic : '');
     var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Meeting with ' + CFG.host + ' (Google Meet)') +
       '&dates=' + calDates(t) + '&details=' + encodeURIComponent(details);
     var icsUrl = URL.createObjectURL(new Blob([ics(t, details)], { type: 'text/calendar' }));
     els.status.textContent = '';
     els.body.innerHTML =
       '<div class="meet__done">' +
-        '<span class="meet__ok" aria-hidden="true">' + I.check + '</span>' +
-        '<h3>Request sent, ' + esc(name.split(' ')[0]) + '!</h3>' +
-        '<p>I\'ll confirm by email with a Google Meet link, usually within a few hours.</p>' +
+        '<span class="meet__ok meet__ok--wa" aria-hidden="true">' + I.wa + '</span>' +
+        '<h3>' + (opened ? 'Almost done, ' : 'One more tap, ') + esc(name.split(' ')[0]) + '!</h3>' +
+        '<p>' + (opened ? 'WhatsApp has opened with your request written out. Just press <b>Send</b> there.' : 'Open WhatsApp and press <b>Send</b>. Your request is already written out.') +
+          ' I\'ll reply with a Google Meet link.</p>' +
         '<p class="meet__when"><b>' + esc(fullLabel(t, tz)) + '</b><span>' + esc(tz.replace(/_/g, ' ')) + (tz === DHAKA ? '' : ' · ' + esc(fullLabel(t, DHAKA)) + ' in Dhaka') + '</span></p>' +
         '<div class="meet__acts">' +
-          '<a class="meet__go meet__go--sm" href="' + gcal + '" target="_blank" rel="noopener"><span>Add to Google Calendar</span>' + I.arrow + '</a>' +
-          '<a class="meet__ghost" href="' + icsUrl + '" download="meeting-asraful-hoque.ics">Download .ics</a>' +
+          '<a class="meet__go meet__go--sm meet__go--wa" href="' + wa + '" target="_blank" rel="noopener">' + I.wa + '<span>' + (opened ? 'Open WhatsApp again' : 'Open WhatsApp') + '</span></a>' +
+          '<div class="meet__two-acts">' +
+            '<a class="meet__ghost" href="' + gcal + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
+            '<a class="meet__ghost" href="' + icsUrl + '" download="meeting-asraful-hoque.ics">Download .ics</a>' +
+          '</div>' +
         '</div>' +
+        '<p class="meet__nowa">No WhatsApp? <a href="' + mail + '">Send the request by email</a>.</p>' +
         '<button type="button" class="meet__ghost meet__ghost--plain" data-close>Close</button>' +
       '</div>';
-    els.body.querySelector('.meet__done h3').setAttribute('tabindex', '-1');
-    els.body.querySelector('.meet__done h3').focus();
+    var h3 = els.body.querySelector('.meet__done h3');
+    h3.setAttribute('tabindex', '-1');
+    h3.focus();
   }
 
   /* ---------- open and close ---------- */

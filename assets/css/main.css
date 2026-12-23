@@ -1528,3 +1528,12 @@ html.meet-open { overflow: hidden; }
 .meet__status--info { color: #9fa6d4; }
 .meet__fallback { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
 .meet__fallback .meet__ghost { height: 42px; font-size: 14px; color: #fff; text-decoration: none; }
+.meet__how { margin-top: 10px; text-align: center; font-size: 13px; color: #9fa6d4; }
+.meet__ok--wa { background: rgba(37, 211, 102, .14); color: #25d366; border-color: rgba(37, 211, 102, .35); }
+.meet__go--wa { background: linear-gradient(180deg, #2bd46e, #1fae57); box-shadow: 0 12px 30px -12px rgba(37, 211, 102, .8), 0 1px 0 rgba(255, 255, 255, .25) inset; }
+.meet__go--wa svg { width: 20px; height: 20px; }
+.meet__two-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meet__two-acts .meet__ghost { padding: 0 10px; font-size: 14px; }
+.meet__nowa { margin-top: 12px !important; font-size: 13px !important; color: #8d93b8 !important; }
+.meet__nowa a { color: #c9cdee; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 400px) { .meet__two-acts { grid-template-columns: 1fr; } }
