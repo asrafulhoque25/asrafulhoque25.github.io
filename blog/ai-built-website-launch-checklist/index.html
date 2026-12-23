@@ -139,11 +139,11 @@
 <h2>6. Give every page a real title and description</h2>
 <p>Search engines read the title and meta description of each page. AI-built sites often ship with "Vite + React" or the same title on every page. Write a unique title (around 60 characters) and description (around 150 characters) for each important page, and add an Open Graph image so links look good when shared.</p>
 <h2>7. Make sure Google can see the content</h2>
-<p>Many AI tools generate a single-page React app that shows an empty page until JavaScript runs. Google can render JavaScript, but slowly and not always. For pages that need to rank, use server-side rendering or pre-rendering (Next.js, Astro or a pre-render step), and add a <code>sitemap.xml</code> and <code>robots.txt</code>.</p>
+<p>Many AI tools generate a single-page React app that shows an empty page until JavaScript runs. Google can render JavaScript, but slowly and not always. For pages that need to rank, use server-side rendering or pre-rendering (Next.js, Astro or a pre-render step), and add a <code>sitemap.xml</code> and <code>robots.txt</code> (my free <a href="/tools/robots-txt-generator/">robots.txt generator</a> writes one for you).</p>
 <h2>8. Fix broken links and empty states</h2>
 <p>Click every link in the header, footer and buttons. AI tools leave <code>href="#"</code> placeholders behind. Also check what happens with no data: an empty cart, a search with no results, a 404 page. These screens are often missing or show raw error text.</p>
 <h2>9. Check accessibility basics</h2>
-<p>Every image needs alt text, every form field needs a label, and text needs enough contrast against its background. Try moving through the page with only the Tab key. These fixes take minutes and help both real users and search engines.</p>
+<p>Every image needs alt text, every form field needs a label, and text needs enough contrast against its background (check it with the <a href="/tools/color-contrast-checker/">colour contrast checker</a>). Try moving through the page with only the Tab key. These fixes take minutes and help both real users and search engines.</p>
 <h2>10. Connect your own domain with HTTPS</h2>
 <p>A <code>.lovable.app</code> or <code>.vercel.app</code> address doesn't build trust. Connect your own domain, make sure it loads on HTTPS, and redirect the <code>www</code> and non-<code>www</code> versions to one address.</p>
 <h2>11. Add analytics and error tracking</h2>

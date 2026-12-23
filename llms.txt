@@ -76,3 +76,8 @@ Browser-based tools by Md Asraful Hoque. Free, no sign-up, nothing is uploaded.
 - [Color Contrast Checker](https://asrafulhoque25.github.io/tools/color-contrast-checker/): Check text and background colours against WCAG AA and AAA, and get a passing shade in one click.
 - [Word Counter](https://asrafulhoque25.github.io/tools/word-counter/): Count words and characters, see reading time and readability, and spot your most-used keywords.
 - [Password Generator](https://asrafulhoque25.github.io/tools/password-generator/): Create strong, random passwords on your device with the length and characters you choose.
+- [WhatsApp Link Generator](https://asrafulhoque25.github.io/tools/whatsapp-link-generator/): Make a wa.me click-to-chat link with a pre-filled message, plus a ready-made website button.
+- [UTM Link Builder](https://asrafulhoque25.github.io/tools/utm-link-builder/): Add UTM tags to your links so Google Analytics shows which ads, posts and emails bring sales.
+- [Favicon Generator](https://asrafulhoque25.github.io/tools/favicon-generator/): Turn your logo into favicon.ico, Apple and Android icons, a web manifest and the HTML tags.
+- [JSON Formatter & Validator](https://asrafulhoque25.github.io/tools/json-formatter/): Format, validate and minify JSON, with the exact line and column of any error.
+- [Case Converter & Slug Generator](https://asrafulhoque25.github.io/tools/case-converter/): Convert text to Title Case, sentence case, UPPERCASE, camelCase or a clean URL slug.
