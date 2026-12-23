@@ -3,7 +3,7 @@
    Thousands of small square pixels sit behind the site. As you
    scroll they rebuild themselves into what a web designer and
    developer makes: a browser window, </>, { }, a laptop and a
-   phone, a project folder, a git branch, a Shopify bag, a rocket for launch.
+   phone, a project folder, a wrench and screwdriver, a git branch, a Shopify bag, a rocket for launch.
    ========================================================= */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute,
@@ -82,6 +82,51 @@ export const SHAPES = {
     c.lineWidth = 12;
     line(c, [[106, 186], [150, 142]]);
     line(c, [[118, 142], [150, 142], [150, 174]]);
+  },
+  // a wrench crossed with a screwdriver: the free tools
+  tools(c) {
+    const wrench = () => {
+      // one outline: ring end on the left, handle, open jaw on the right
+      const a = Math.asin(11 / 30), b = Math.asin(11 / 24);
+      c.beginPath();
+      c.moveTo(-78 + 24 * Math.cos(b), -11);
+      c.lineTo(74 - 30 * Math.cos(a), -11);
+      c.arc(74, 0, 30, Math.PI + a, -a, false);
+      c.lineTo(80, -11);
+      c.arc(74, 0, 11, -Math.PI / 2, Math.PI / 2, true);
+      c.lineTo(74 + 30 * Math.cos(a), 11);
+      c.arc(74, 0, 30, a, Math.PI - a, false);
+      c.lineTo(-78 + 24 * Math.cos(b), 11);
+      c.arc(-78, 0, 24, b, Math.PI * 2 - b, false);
+      c.closePath();
+    };
+    const driver = () => {
+      c.beginPath();
+      // handle
+      c.moveTo(-86, -19); c.lineTo(-30, -19); c.arcTo(-20, -19, -20, -9, 10); c.lineTo(-20, 9); c.arcTo(-20, 19, -30, 19, 10);
+      c.lineTo(-86, 19); c.arcTo(-104, 19, -104, 1, 18); c.lineTo(-104, -1); c.arcTo(-104, -19, -86, -19, 18);
+      c.closePath();
+    };
+    const shaft = () => { c.beginPath(); c.moveTo(-20, 0); c.lineTo(78, 0); };
+    const tip = () => { c.beginPath(); c.moveTo(74, -8); c.lineTo(98, -3); c.lineTo(98, 3); c.lineTo(74, 8); c.closePath(); };
+
+    c.save(); c.translate(128, 128); c.rotate(-Math.PI / 4);
+    c.lineWidth = 9; wrench(); c.stroke();
+    ring(c, -78, 0, 10);
+    c.restore();
+
+    c.save(); c.translate(128, 128); c.rotate(-Math.PI * 3 / 4);
+    // clear a gap around the screwdriver so it sits on top of the wrench
+    c.globalCompositeOperation = 'destination-out';
+    c.lineWidth = 30; driver(); c.stroke(); c.fill();
+    c.lineWidth = 34; shaft(); c.stroke();
+    c.lineWidth = 22; tip(); c.stroke(); c.fill();
+    c.globalCompositeOperation = 'source-over';
+    c.lineWidth = 9; driver(); c.stroke();
+    c.lineWidth = 6; line(c, [[-88, -6], [-40, -6]]); line(c, [[-88, 6], [-40, 6]]);
+    c.lineWidth = 12; shaft(); c.stroke();
+    c.lineWidth = 4; tip(); c.stroke(); c.fill();
+    c.restore();
   },
   // a git branch that merges back
   branch(c) {

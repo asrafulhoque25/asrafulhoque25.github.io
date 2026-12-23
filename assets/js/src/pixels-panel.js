@@ -4,7 +4,7 @@
    ========================================================= */
 import { SHAPE_NAMES } from './pixels.js';
 
-const LABELS = { browser: 'browser', code: '</>', braces: '{ }', devices: 'devices', branch: 'git branch', terminal: 'terminal', bag: 'shop bag', design: 'figma frame', question: '?', at: '@', rocket: 'rocket', grid: 'grid' };
+const LABELS = { browser: 'browser', code: '</>', braces: '{ }', devices: 'devices', branch: 'git branch', terminal: 'terminal', bag: 'shop bag', tools: 'tools', design: 'figma frame', question: '?', at: '@', rocket: 'rocket', grid: 'grid' };
 
 const ROWS = [
   { key: 'shape', type: 'select', options: ['auto'].concat(SHAPE_NAMES) },
