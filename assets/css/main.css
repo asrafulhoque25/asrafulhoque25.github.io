@@ -1537,3 +1537,11 @@ html.meet-open { overflow: hidden; }
 .meet__nowa { margin-top: 12px !important; font-size: 13px !important; color: #8d93b8 !important; }
 .meet__nowa a { color: #c9cdee; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 400px) { .meet__two-acts { grid-template-columns: 1fr; } }
+
+/* footer: phone number with a walking spider (assets/js/digi.js) */
+.digi { position: relative; display: block; flex: 1 1 420px; max-width: 600px; height: 170px; margin-left: auto; cursor: pointer; }
+.digi canvas { display: block; width: 100%; height: 100%; }
+.digi:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+@media (max-width: 900px) {
+  .digi { grid-column: 1 / -1; grid-row: 3; width: 100%; max-width: none; height: 150px; margin: 4px 0 0; }
+}
