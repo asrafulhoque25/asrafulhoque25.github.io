@@ -15,6 +15,8 @@
     noticeHours: 3,     // earliest slot is at least this far ahead
     days: 14,           // number of bookable days shown
     inbox: 'asrafulhoqueemon25@gmail.com',
+    whatsapp: '8801303119622',
+    timeout: 20,        // seconds to wait for the mail service before offering WhatsApp / email
     host: 'Md Asraful Hoque'
   };
   var DHAKA = 'Asia/Dhaka';
@@ -253,20 +255,35 @@
     data.append('topic', topic || 'Not given');
     data.append('page', location.href);
     els.go.textContent = 'Sending...';
-    f.querySelector('.meet__go').disabled = true;
-    fetch('https://formsubmit.co/ajax/' + CFG.inbox, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+    var goBtn = f.querySelector('.meet__go');
+    goBtn.disabled = true;
+    st.className = 'meet__status meet__status--info';
+    st.textContent = '';
+    // the mail service is sometimes slow: say so, and give up after CFG.timeout seconds
+    var ctl = window.AbortController ? new AbortController() : null;
+    var slow = setTimeout(function () { st.textContent = 'Still sending, this can take a few seconds...'; }, 5000);
+    var stop = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.timeout * 1000);
+    var msg = 'Hi Asraful, I would like a ' + CFG.length + '-minute Google Meet call.\n\nName: ' + name + '\nEmail: ' + email +
+      '\nTime: ' + theirs + '\nYour time: ' + dhaka + (topic ? '\nTopic: ' + topic : '');
+    fetch('https://formsubmit.co/ajax/' + CFG.inbox, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res || !(res.success === true || res.success === 'true')) throw new Error('fail');
+        if (!res || !(res.success === true || res.success === 'true')) throw new Error((res && res.message) || 'fail');
         done(t, tz, name, topic);
       })
       .catch(function () {
-        st.classList.add('err');
-        var subject = encodeURIComponent('Meeting request from ' + name);
-        var body = encodeURIComponent('Hi Asraful,\n\nI would like a ' + CFG.length + '-minute Google Meet call.\n\nTime: ' + theirs + '\nYour time: ' + dhaka + (topic ? '\nTopic: ' + topic : '') + '\n\n' + name + '\n' + email);
-        st.innerHTML = 'Couldn\'t send right now. <a href="mailto:' + CFG.inbox + '?subject=' + subject + '&body=' + body + '">Email the request instead</a>.';
+        st.className = 'meet__status err';
+        st.innerHTML = 'The request didn\'t go through. Send it in one tap instead:' +
+          '<span class="meet__fallback">' +
+            '<a class="meet__ghost" href="https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
+            '<a class="meet__ghost" href="mailto:' + CFG.inbox + '?subject=' + encodeURIComponent('Meeting request from ' + name) + '&body=' + encodeURIComponent(msg) + '">Send by email</a>' +
+          '</span>';
       })
-      .finally(function () { els.go.textContent = 'Schedule Meeting'; f.querySelector('.meet__go').disabled = false; });
+      .finally(function () {
+        clearTimeout(slow); clearTimeout(stop);
+        els.go.textContent = 'Schedule Meeting';
+        goBtn.disabled = false;
+      });
   }
 
   function done(t, tz, name, topic) {
