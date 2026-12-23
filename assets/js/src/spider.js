@@ -151,6 +151,14 @@ export function createSpiderHero(stage, opts = {}) {
   }
 
   let glowAmt = 0;
+  // 0..1 while the web is being spun after enter(); 1 = complete
+  let weave = 1, weaveStart = 0;
+  function segOn(s) {
+    if (weave >= 1) return true;
+    const f = (web.segs[s] % web.K) / web.K;
+    // radials shoot out from the hub first, then the rings are laid from the centre outwards
+    return web.segs[s + 2] ? f < (weave - 0.3) / 0.7 : f < weave / 0.45;
+  }
   function drawWeb(spinneret) {
     const { rx, ry, dx, dy, vx, vy, segs, hx, hy, K } = web;
     ctx.setTransform(dprWeb, 0, 0, dprWeb, 0, 0);
@@ -167,6 +175,7 @@ export function createSpiderHero(stage, opts = {}) {
       for (let s = 0; s < segs.length; s += 3) {
         const a = segs[s], b = segs[s + 1];
         if (bands > 1 && Math.min(2, ((a % K) / K * 3) | 0) !== band) continue;
+        if (!segOn(s)) continue;
         const ax = rx[a] + dx[a], ay = ry[a] + dy[a], bx = rx[b] + dx[b], by = ry[b] + dy[b];
         ctx.moveTo(ax, ay);
         if (segs[s + 2]) {
@@ -177,7 +186,7 @@ export function createSpiderHero(stage, opts = {}) {
       }
       ctx.stroke();
     }
-    if (web.anchors) {
+    if (web.anchors && weave > 0.85) {
       ctx.globalAlpha = 0.38;
       ctx.beginPath();
       for (let q = 0; q < web.anchors.length; q += 3) {
@@ -194,6 +203,7 @@ export function createSpiderHero(stage, opts = {}) {
     const mx0 = mouse.x, my0 = mouse.y;
     ctx.globalCompositeOperation = 'lighter';
     for (let s = 0; s < segs.length; s += 3) {
+      if (!segOn(s)) continue;
       const a = segs[s], b = segs[s + 1];
       const ax = rx[a] + dx[a], ay = ry[a] + dy[a], bx = rx[b] + dx[b], by = ry[b] + dy[b];
       const mx = (ax + bx) / 2, my = (ay + by) / 2;
@@ -228,7 +238,7 @@ export function createSpiderHero(stage, opts = {}) {
     }
 
     // dew drops
-    for (const d of web.drops) {
+    if (weave > 0.9) for (const d of web.drops) {
       const a = d.i * K + d.k, b = ((d.i + 1) % web.N) * K + d.k;
       const x = lerp(rx[a] + dx[a], rx[b] + dx[b], d.t), y = lerp(ry[a] + dy[a], ry[b] + dy[b], d.t);
       let g = 0;
@@ -821,6 +831,7 @@ export function createSpiderHero(stage, opts = {}) {
     last = now;
     const active = mouse.inside && now < mouse.until;
     glowAmt += ((active ? 1 : 0) - glowAmt) * Math.min(1, dt * 4);
+    if (weaveStart) { weave = Math.min(1, (now - weaveStart) / 950); if (weave >= 1) weaveStart = 0; }
     if (!reduce) {
       acc += dt;
       while (acc > 1 / 120) { simWeb(1 / 120); acc -= 1 / 120; }
@@ -858,7 +869,7 @@ export function createSpiderHero(stage, opts = {}) {
 
   /* ---------- init ---------- */
   let ready = false;
-  try { buildStage(); } catch (e) { renderer = null; spCv.remove(); }
+  try { if (opts.noGL) throw new Error('noGL'); buildStage(); } catch (e) { renderer = null; spCv.remove(); }
   resize();
   sp.x = web.hx - 40 * S; sp.y = web.hy + 30 * S; sp.h = -Math.PI / 2 - 0.4;
   function placeFeet() {
@@ -866,6 +877,7 @@ export function createSpiderHero(stage, opts = {}) {
     sp.pauseUntil = performance.now() + 2500;
     ready = true;
   }
+  function settleFeet() { for (const l of legs) { restFoot(l, sp.x, sp.y, sp.h, desired); l.foot.set(desired.x, desired.y, 0); } }
   if (renderer) {
     const fallback = () => { legs.length = 0; try { buildProcedural(); placeFeet(); } catch (e) { /* web only */ } };
     if (opts.model) {
@@ -889,6 +901,16 @@ export function createSpiderHero(stage, opts = {}) {
     // test hook: park the spider somewhere and stop it wandering
     _park(x, y, h) { sp.x = x; sp.y = y; sp.h = h; sp.speed = 0; sp.walking = false; sp.pauseUntil = Infinity; placeFeet(); },
     show() { stage.classList.add('sw-in'); },
+    hide() { stage.classList.remove('sw-in'); },
+    resize() { resize(); },
+    // spin the web again and bring the spider in from the hub (used by the card hover)
+    enter() {
+      weave = 0; weaveStart = performance.now();
+      mouse.inside = false; mouse.px = mouse.py = -9999;
+      sp.x = clamp(web.hx - 12 * S, 40 * S, W - 40 * S); sp.y = 40 * S; sp.h = Math.PI * 0.75;
+      sp.speed = 0; sp.walking = false; sp.alert = 0; sp.pauseUntil = performance.now() + 350;
+      if (ready) settleFeet();
+    },
     destroy() { stop(); io.disconnect(); window.removeEventListener('pointermove', onMove); webCv.remove(); spCv.remove(); if (renderer) renderer.dispose(); },
   };
 }

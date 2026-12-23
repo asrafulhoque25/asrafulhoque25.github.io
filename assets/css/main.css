@@ -1403,3 +1403,11 @@ html[data-hero="spider"] .px__stage::before {
     radial-gradient(60% 60% at 50% 50%, rgba(10, 12, 30, .0), rgba(6, 6, 12, .55) 100%);
 }
 html[data-hero="spider"] .hero__glow { background: radial-gradient(circle, rgba(124, 92, 255, .16) 0%, rgba(77, 107, 255, .05) 35%, transparent 65%); }
+
+/* ---------- card hover: web + spider in the top-right corner (card-spider.js) ---------- */
+.post-card, .tool-card, .tk__card { position: relative; }
+.cspider { position: absolute; top: 0; right: 0; width: 300px; height: 230px; max-width: 100%; max-height: 100%; z-index: 4; pointer-events: none; overflow: hidden; border-top-right-radius: inherit; }
+body > .cspider { right: auto; left: -9999px; }
+.cspider .sw__web { transition: opacity .35s ease; }
+.cspider .sw__spider { transform: translateY(-22px); transition: opacity .35s ease .12s, transform .7s var(--ease) .12s; }
+.cspider.sw-in .sw__web, .cspider.sw-in .sw__spider { opacity: 1; transform: none; }
