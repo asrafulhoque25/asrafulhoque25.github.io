@@ -1525,3 +1525,6 @@ html.meet-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .meet[open] .meet__card, .meet[open] .meet__badge, .meet[open] .meet__perks, .meet.is-closing .meet__card, .meet.is-closing .meet__perks { animation: none; }
 }
+.meet__status--info { color: #9fa6d4; }
+.meet__fallback { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.meet__fallback .meet__ghost { height: 42px; font-size: 14px; color: #fff; text-decoration: none; }

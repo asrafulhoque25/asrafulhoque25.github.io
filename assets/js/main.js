@@ -253,8 +253,11 @@
       data.append('services', services || 'Not specified');
       status.className = 'form__status'; status.textContent = 'Sending...';
       btn.textContent = 'Sending...';
+      // give up after 20 s so a slow mail service never leaves the button stuck on "Sending..."
+      var ctl = window.AbortController ? new AbortController() : null;
+      var stop = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
       fetch('https://formsubmit.co/ajax/asrafulhoqueemon25@gmail.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: data
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: ctl ? ctl.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (res && (res.success === true || res.success === 'true')) {
           status.classList.add('ok'); status.textContent = 'Thanks! Your message is in. I\'ll reply within 24 hours.';
@@ -265,7 +268,7 @@
         var subject = encodeURIComponent('Project inquiry from ' + (data.get('name') || 'portfolio'));
         var bodyTxt = encodeURIComponent((data.get('message') || '') + '\n\nBudget: ' + (data.get('budget') || '') + '\nServices: ' + services + '\nPhone: ' + (data.get('phone') || '') + '\nFrom: ' + (data.get('email') || ''));
         status.innerHTML = 'Couldn\'t send right now. <a class="link" href="mailto:asrafulhoqueemon25@gmail.com?subject=' + subject + '&body=' + bodyTxt + '">Email me directly instead</a>.';
-      }).finally(function () { btn.textContent = 'Send message'; });
+      }).finally(function () { clearTimeout(stop); btn.textContent = 'Send message'; });
     });
   }
 
