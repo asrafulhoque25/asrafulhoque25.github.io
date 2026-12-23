@@ -1411,3 +1411,7 @@ body > .cspider { right: auto; left: -9999px; }
 .cspider .sw__web { transition: opacity .35s ease; }
 .cspider .sw__spider { transform: translateY(-22px); transition: opacity .35s ease .12s, transform .7s var(--ease) .12s; }
 .cspider.sw-in .sw__web, .cspider.sw-in .sw__spider { opacity: 1; transform: none; }
+
+/* hero banner: text and portrait can't be selected or dragged (links and buttons still work) */
+.hero--px .px__stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hero--px .px__stage img { -webkit-user-drag: none; }
