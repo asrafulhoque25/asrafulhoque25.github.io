@@ -260,7 +260,7 @@
         method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: ctl ? ctl.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (res && (res.success === true || res.success === 'true')) {
-          status.classList.add('ok'); status.textContent = 'Thanks! Your message is in. I\'ll reply within 24 hours.';
+          status.classList.add('ok'); status.textContent = 'Thanks! Your message is in. I\'ll reply within 1–2 hours.';
           form.reset();
         } else { throw new Error('fail'); }
       }).catch(function () {

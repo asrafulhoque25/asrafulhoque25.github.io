@@ -1,4 +1,5 @@
-/* Hero "Let's talk" opens the Cal.com booking popup: a 30-minute intro call on
+/* Every "Let's talk" button marked data-cal-open (hero, navbar on all pages,
+   About "Book a call") opens the Cal.com booking popup: a 30-minute intro call on
    Google Meet (cal.com/asrafulhoque/intro). Cal.com emails both sides and adds the
    event to the Google Calendar of asrafulhoqueemon25@gmail.com.
    The Cal.com script is only fetched when someone points at, focuses or clicks the
