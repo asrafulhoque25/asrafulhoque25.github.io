@@ -37,6 +37,7 @@
 
 ## Articles
 
+- [15 Free Online Tools for Shopify, SEO and Web Developers (No Sign-up)](https://asrafulhoque25.github.io/blog/free-web-tools/)
 - [Shopify Speed Optimization: 10 Fixes for a Slow Shopify Store](https://asrafulhoque25.github.io/blog/shopify-speed-optimization/)
 - [Shopify Product CSV Import: Bulk Upload Products Without Mistakes](https://asrafulhoque25.github.io/blog/shopify-product-csv-import/)
 - [Built with Lovable, Bolt or Cursor? 12 Checks Before Your Website Goes Live](https://asrafulhoque25.github.io/blog/ai-built-website-launch-checklist/)
