@@ -509,6 +509,24 @@ export function createPixels(canvas, opts = {}) {
   document.body.appendChild(hit);
   hit.addEventListener('click', () => launch());
 
+  // The home page's custom cursor turns into a round "Launch" label over the rocket.
+  // Other pages don't have that cursor, so the rocket brings its own label that
+  // follows the pointer (mouse and trackpad only).
+  let tag = null;
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tag = document.createElement('div');
+    tag.className = 'rocket-tag';
+    tag.setAttribute('aria-hidden', 'true');
+    tag.textContent = 'Launch';
+    document.body.appendChild(tag);
+    const needed = () => !document.documentElement.classList.contains('has-cursor');
+    const follow = (e) => { tag.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; };
+    hit.addEventListener('pointerenter', (e) => { if (!needed()) return; follow(e); tag.classList.add('is-on'); });
+    hit.addEventListener('pointermove', (e) => { if (needed()) follow(e); });
+    hit.addEventListener('pointerleave', () => tag.classList.remove('is-on'));
+    hit.addEventListener('click', () => tag.classList.remove('is-on'));
+  }
+
   // The rocket takes the page with it: as it lifts off, the page scrolls to the top in
   // step with the flight. While it rides, the scene stays on the rocket; at the top its
   // pixels gather into the shape of the section there.
@@ -525,7 +543,11 @@ export function createPixels(canvas, opts = {}) {
   }
   const corner = new Vector3();
   function placeHit(showing) {
-    if (!showing || launchT > 0 || reduce) { if (!hit.hidden) hit.hidden = true; return; }
+    if (!showing || launchT > 0 || reduce) {
+      if (!hit.hidden) hit.hidden = true;
+      if (tag) tag.classList.remove('is-on');
+      return;
+    }
     group.updateMatrixWorld();
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     [[ROCKET.x0, ROCKET.y0], [ROCKET.x1, ROCKET.y0], [ROCKET.x0, ROCKET.y1], [ROCKET.x1, ROCKET.y1]].forEach((c) => {
