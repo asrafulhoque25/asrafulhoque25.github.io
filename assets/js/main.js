@@ -601,170 +601,43 @@
   var mm = gsap.matchMedia();
 
 
-  /* ---------- recent projects: zigzag rows on a spider-silk thread ----------
-     No pinning: the page scrolls normally. A thread runs through the gutters
-     between each mockup and its text, is spun down to the point you have
-     scrolled to, and a small spider rides its tip. The thread sways a little
-     and wobbles when the pointer crosses it. */
+  /* ---------- recent projects: zigzag rows ----------
+     The page scrolls normally (no pinning). The real black widow and her
+     silk come from scene.min.js (spider-trail.js); this only draws a still
+     silk line as a fallback for reduced motion or when 3D cannot run. */
   function initZigzag() {
     var zz = $('[data-zz]');
     if (!zz) return;
     var rows = $$('.zrow', zz);
-    var svg = $('.zz__silk', zz);
-    var base = $('.zz__base', svg), thread = $('.zz__thread', svg), nodesG = $('.zz__nodes', svg), spider = $('.zz__spider', svg);
+    var silk = $('.zz__silk', zz);
+    var base = silk && $('.zz__base', silk);
     var endEl = $('.zz__end', zz);
-    var NS = 'http://www.w3.org/2000/svg';
-    var SAMPLES = 28;
-    var pts = [], seg = [], vel = [], nodes = [], lineX = [], lineY = [], lineL = [];
-    var zzTop = 0, H = 0, total = 0, tipY = -1e9, shownY = -1e9, visible = false, raf = 0, last = 0;
-    var px = -1e4, py = -1e4, pdx = 0;
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    function narrow() { return window.innerWidth <= 900; }
-    function smooth(t) { return t * t * (3 - 2 * t); }
-
     function layout() {
+      if (!base || zz.classList.contains('has-strail')) return;
       var r = zz.getBoundingClientRect();
-      var sy = window.scrollY || window.pageYOffset;
-      zzTop = r.top + sy;
-      H = r.height;
-      svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + H);
-      var rail = 6;
-      pts = [{ x: narrow() ? rail : r.width / 2, y: narrow() ? -24 : -Math.min(120, r.width * 0.08), c: '' }];
+      var narrow = window.innerWidth <= 900, rail = 6;
+      silk.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      var pts = [{ x: narrow ? rail : r.width / 2, y: narrow ? -30 : -Math.min(140, r.width * 0.09) }];
       rows.forEach(function (row) {
         var m = $('.zrow__media', row).getBoundingClientRect();
         var info = $('.zrow__info', row).getBoundingClientRect();
-        var c = row.style.getPropertyValue('--c');
-        if (narrow()) { pts.push({ x: rail, y: m.top - r.top + 22, c: c }); return; }
+        if (narrow) { pts.push({ x: rail, y: m.top - r.top + 24 }); return; }
         var flip = row.classList.contains('zrow--flip');
-        var x = flip ? (info.right + m.left) / 2 : (m.right + info.left) / 2;
-        pts.push({ x: x - r.left, y: m.top - r.top + m.height / 2, c: c });
+        pts.push({ x: (flip ? (info.right + m.left) / 2 : (m.right + info.left) / 2) - r.left, y: m.top - r.top + m.height / 2 });
       });
       var e = endEl.getBoundingClientRect();
-      pts.push({ x: narrow() ? rail : e.left - r.left + e.width / 2, y: e.top - r.top - 26, c: '' });
-      seg = pts.map(function (_, i) { return seg[i] || 0; });
-      vel = pts.map(function (_, i) { return vel[i] || 0; });
-
-      nodesG.textContent = '';
-      nodes = pts.slice(1, -1).map(function (p) {
-        var g = document.createElementNS(NS, 'g');
-        var ring = document.createElementNS(NS, 'circle');
-        ring.setAttribute('class', 'zz__ring'); ring.setAttribute('r', 5); ring.setAttribute('cx', p.x); ring.setAttribute('cy', p.y);
-        var dot = document.createElementNS(NS, 'circle');
-        dot.setAttribute('class', 'zz__node'); dot.setAttribute('r', 4.5); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
-        g.style.setProperty('--c', p.c);
-        g.appendChild(ring); g.appendChild(dot); nodesG.appendChild(g);
-        return { y: p.y, dot: dot, ring: ring, on: false };
-      });
-      build(performance.now());
-      if (reduce) { shownY = H + 1e4; place(); }
-    }
-
-    // Sample the curve into a polyline so the tip can be found from a y value
-    function build(t) {
-      lineX = []; lineY = []; lineL = [];
-      var acc = 0, d = '';
+      pts.push({ x: narrow ? rail : e.left - r.left + e.width / 2, y: e.top - r.top - 34 });
+      var d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
       for (var i = 0; i < pts.length - 1; i++) {
-        var a = pts[i], b = pts[i + 1];
-        var dy = b.y - a.y;
-        var sway = reduce ? 0 : Math.sin(t * 0.0011 + i * 1.3) * (narrow() ? 3 : 7);
-        var bend = sway + seg[i];
-        var c1x = a.x + bend, c1y = a.y + dy * 0.55;
-        var c2x = b.x + bend, c2y = b.y - dy * 0.55;
-        for (var k = i === 0 ? 0 : 1; k <= SAMPLES; k++) {
-          var u = k / SAMPLES, iu = 1 - u;
-          var x = iu * iu * iu * a.x + 3 * iu * iu * u * c1x + 3 * iu * u * u * c2x + u * u * u * b.x;
-          var y = iu * iu * iu * a.y + 3 * iu * iu * u * c1y + 3 * iu * u * u * c2y + u * u * u * b.y;
-          if (lineX.length) acc += Math.hypot(x - lineX[lineX.length - 1], y - lineY[lineY.length - 1]);
-          lineX.push(x); lineY.push(y); lineL.push(acc);
-          d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-        }
+        var p = pts[i], q = pts[i + 1], h = q.y - p.y;
+        d += 'C' + p.x.toFixed(1) + ' ' + (p.y + h * 0.55).toFixed(1) + ' ' + q.x.toFixed(1) + ' ' + (q.y - h * 0.55).toFixed(1) + ' ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1);
       }
-      total = acc;
       base.setAttribute('d', d);
-      thread.setAttribute('d', d);
     }
-
-    // Draw the thread down to shownY and put the spider on its tip
-    function place() {
-      var n = lineY.length;
-      if (!n) return;
-      var yTarget = Math.max(lineY[0], Math.min(lineY[n - 1], shownY));
-      var lo = 0, hi = n - 1;
-      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (lineY[mid] < yTarget) lo = mid; else hi = mid; }
-      var f = lineY[hi] === lineY[lo] ? 0 : (yTarget - lineY[lo]) / (lineY[hi] - lineY[lo]);
-      var x = lineX[lo] + (lineX[hi] - lineX[lo]) * f;
-      var y = lineY[lo] + (lineY[hi] - lineY[lo]) * f;
-      var len = lineL[lo] + (lineL[hi] - lineL[lo]) * f;
-      thread.style.strokeDasharray = len.toFixed(1) + ' ' + (total + 10).toFixed(1);
-      var tx = lineX[hi] - lineX[lo], ty = lineY[hi] - lineY[lo];
-      var ang = Math.atan2(-tx, ty) * 180 / Math.PI;
-      spider.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') translate(0 11) scale(1.3)');
-      nodes.forEach(function (nd) {
-        var on = y >= nd.y - 2;
-        if (on !== nd.on) {
-          nd.on = on;
-          nd.dot.classList.toggle('is-on', on);
-          nd.ring.classList.remove('is-on');
-          if (on && !reduce) { void nd.ring.getBoundingClientRect(); nd.ring.classList.add('is-on'); }
-        }
-      });
-    }
-
-    function frame(now) {
-      raf = 0;
-      if (!visible) return;
-      var dt = Math.min(48, now - (last || now)); last = now;
-      var sy = window.scrollY || window.pageYOffset;
-      tipY = sy + window.innerHeight * (narrow() ? 0.7 : 0.62) - zzTop;
-      var prev = shownY;
-      shownY = shownY < -1e8 ? tipY : shownY + (tipY - shownY) * (1 - Math.pow(0.86, dt / 16));
-      spider.classList.toggle('is-moving', Math.abs(shownY - prev) > 0.6);
-
-      // Pointer crossing a strand makes it wobble (a damped spring per segment)
-      if (finePointer && Math.abs(pdx) > 0.1) {
-        var ly = py - zzTop;
-        for (var i = 0; i < pts.length - 1; i++) {
-          var a = pts[i], b = pts[i + 1];
-          if (ly < a.y || ly > b.y) continue;
-          var s2 = smooth((ly - a.y) / (b.y - a.y));
-          var cx = a.x + (b.x - a.x) * s2;
-          if (Math.abs(px - zz.getBoundingClientRect().left - cx) < 46) vel[i] += pdx * 0.35;
-        }
-      }
-      pdx *= 0.5;
-      var k = dt / 16;
-      for (var j = 0; j < seg.length; j++) {
-        vel[j] += -seg[j] * 0.045 * k;
-        vel[j] *= Math.pow(0.9, k);
-        seg[j] += vel[j] * k;
-        seg[j] = Math.max(-60, Math.min(60, seg[j]));
-      }
-      build(now);
-      place();
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) start();
-      }, { rootMargin: '200px 0px' }).observe(zz);
-    } else { visible = true; start(); }
-
-    if (finePointer && !reduce) {
-      window.addEventListener('pointermove', function (e) {
-        if (!visible) return;
-        pdx = e.clientX - (px > -1e3 ? px : e.clientX);
-        px = e.clientX; py = e.clientY + (window.scrollY || window.pageYOffset);
-      }, { passive: true });
-    }
-
     var rt = 0;
-    function relayout() { clearTimeout(rt); rt = setTimeout(layout, 120); }
-    window.addEventListener('resize', relayout);
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
     window.addEventListener('load', layout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     if (hasGSAP) ScrollTrigger.addEventListener('refresh', layout);

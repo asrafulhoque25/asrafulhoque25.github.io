@@ -37,6 +37,8 @@ export function createSpiderHero(stage, opts = {}) {
     silk: opts.silk || 'rgba(150, 168, 255, 0.13)',
     drops: opts.drops != null ? opts.drops : (small ? 40 : 90),
     reach: opts.reach || 0, // web radius as a fraction of the width (0 = fill the stage)
+    // no orb web: the caller draws its own silk (onDraw) and drives the spider (drive)
+    noWeb: !!opts.noWeb,
   };
 
   /* ---------- canvases ---------- */
@@ -67,6 +69,12 @@ export function createSpiderHero(stage, opts = {}) {
   function buildWeb() {
     web.hx = W * cfg.hub[0];
     web.hy = H * cfg.hub[1];
+    if (cfg.noWeb) {
+      web.N = 0; web.K = 0;
+      web.rx = web.ry = web.dx = web.dy = web.vx = web.vy = new Float32Array(0);
+      web.segs = new Int32Array(0); web.anchors = null; web.drops = [];
+      return;
+    }
     const N = cfg.radials;
     const corners = [[0, 0], [W, 0], [0, H], [W, H]];
     const maxR = cfg.reach ? cfg.reach * W : Math.max(...corners.map(([x, y]) => Math.hypot(x - web.hx, y - web.hy))) + 60;
@@ -164,6 +172,10 @@ export function createSpiderHero(stage, opts = {}) {
     ctx.setTransform(dprWeb, 0, 0, dprWeb, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
+    if (cfg.noWeb) {
+      if (opts.onDraw) opts.onDraw(ctx, { W, H, S, glow: glowAmt, mouse, spinneret });
+      return;
+    }
 
     // base silk; a small web fades out towards its outer rings
     ctx.strokeStyle = cfg.silk;
@@ -695,6 +707,24 @@ export function createSpiderHero(stage, opts = {}) {
     sp.alert += (wantAlert - sp.alert) * Math.min(1, dt * 5);
 
     let targetH = sp.h, targetSpeed = 0, turnRate = 3.2;
+    if (opts.drive) {
+      // an outside controller moves the spider (e.g. along a path as the page scrolls)
+      const d = opts.drive(dt, now);
+      if (d.shiftX || d.shiftY) {
+        // the page moved under the spider: planted feet move with it
+        for (const l of legs) {
+          l.foot.x += d.shiftX || 0; l.foot.y += d.shiftY || 0;
+          l.from.x += d.shiftX || 0; l.from.y += d.shiftY || 0;
+          l.to.x += d.shiftX || 0; l.to.y += d.shiftY || 0;
+        }
+      }
+      sp.alert += (0 - sp.alert) * Math.min(1, dt * 5);
+      const dhD = clamp(angDiff(sp.h, d.h), -6 * dt, 6 * dt);
+      sp.h += dhD;
+      sp.turnV = lerp(sp.turnV, dhD / Math.max(dt, 1e-3), Math.min(1, dt * 6));
+      sp.speed = d.speed;
+      sp.x = d.x; sp.y = d.y;
+    } else {
     if (wantAlert) {
       sp.walking = false;
       targetH = Math.atan2(tmy, tmx);
@@ -725,6 +755,7 @@ export function createSpiderHero(stage, opts = {}) {
     sp.y += Math.sin(sp.h) * sp.speed * dt;
     sp.x = clamp(sp.x, 40 * S, W - 40 * S);
     sp.y = clamp(sp.y, 40 * S, H - 40 * S);
+    }
 
     // body height, bob while walking, breathing at rest, crouch when alert
     const moving = Math.abs(sp.speed) > 6 * S;
@@ -777,6 +808,7 @@ export function createSpiderHero(stage, opts = {}) {
           l.stepping = false; l.foot.z = 0;
           // each footfall tugs the silk a little
           if (!reduce) impulse(l.foot.x, l.foot.y, rand(-1, 1) * 60, rand(-1, 1) * 60, 70 * S, 0.5);
+          if (opts.onStep) opts.onStep(l.foot.x, l.foot.y);
         }
       } else {
         const off = Math.hypot(desired.x - l.foot.x, desired.y - l.foot.y);
@@ -892,9 +924,12 @@ export function createSpiderHero(stage, opts = {}) {
   window.addEventListener('blur', onLeave);
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
-  const io = new IntersectionObserver((en) => { en[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: 0 });
-  io.observe(stage);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (stage.getBoundingClientRect().bottom > 0) start(); });
+  // manual: the caller decides when the loop runs (run / halt below)
+  const io = opts.manual ? null : new IntersectionObserver((en) => { en[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: 0 });
+  if (io) {
+    io.observe(stage);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (stage.getBoundingClientRect().bottom > 0) start(); });
+  }
 
   stage.classList.add('has-spider');
   return {
@@ -911,6 +946,11 @@ export function createSpiderHero(stage, opts = {}) {
       sp.speed = 0; sp.walking = false; sp.alert = 0; sp.pauseUntil = performance.now() + 350;
       if (ready) settleFeet();
     },
-    destroy() { stop(); io.disconnect(); window.removeEventListener('pointermove', onMove); webCv.remove(); spCv.remove(); if (renderer) renderer.dispose(); },
+    run() { start(); },
+    halt() { stop(); },
+    isReady() { return ready; },
+    // plant all feet around the spider where it stands now (after a jump)
+    settle(x, y, h) { sp.x = x; sp.y = y; sp.h = h; sp.speed = 0; if (ready) settleFeet(); },
+    destroy() { stop(); if (io) io.disconnect(); window.removeEventListener('pointermove', onMove); webCv.remove(); spCv.remove(); if (renderer) renderer.dispose(); },
   };
 }
