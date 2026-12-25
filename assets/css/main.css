@@ -35,6 +35,8 @@
   --max: 1440px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --radius: 22px;
+  /* Card glass: a shade lighter and cooler than the page, so cards stand apart from the section */
+  --card: rgba(28, 31, 43, .8);
 }
 
 /* Registered so the whole page can fade between black and white */
@@ -46,11 +48,13 @@
 @property --mute { syntax: "<color>"; inherits: true; initial-value: #8a8884; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: rgba(244, 242, 238, .12); }
 @property --line-2 { syntax: "<color>"; inherits: true; initial-value: rgba(244, 242, 238, .22); }
-html { transition: --ink .8s ease, --ink-2 .8s ease, --ink-3 .8s ease, --bone .8s ease, --bone-2 .8s ease, --mute .8s ease, --line .8s ease, --line-2 .8s ease; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: rgba(28, 31, 43, .8); }
+html { transition: --ink .8s ease, --ink-2 .8s ease, --ink-3 .8s ease, --bone .8s ease, --bone-2 .8s ease, --mute .8s ease, --line .8s ease, --line-2 .8s ease, --card .8s ease; }
 html.is-light {
   --ink: #f2f0ec; --ink-2: #e8e5df; --ink-3: #dcd8d0;
   --bone: #0b0b0b; --bone-2: #3a3936; --mute: #6c6a65;
   --line: rgba(11, 11, 11, .12); --line-2: rgba(11, 11, 11, .24);
+  --card: rgba(255, 255, 255, .66);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1210,10 +1214,10 @@ div.gx__line code { grid-column: 2 / 4; }
 /* glass cards: grain surface, a little see-through, so the big pixel shapes behind
    them show softly through the frosted glass instead of crossing the text */
 .has-pixels :is(.svc, .tk__card, .plan:not(.plan--hot), .form, .gitlog, .tool-card, .tool-ask, .tool-cta, .tool, .lab-card, .lab-how__grid li, .lab-cta, .post-card, .cs-card, .cs-facts, .cs-stat, .profiles a, .author) {
-  background-color: color-mix(in srgb, var(--ink) 68%, transparent);
-  backdrop-filter: blur(9px) saturate(130%); -webkit-backdrop-filter: blur(9px) saturate(130%);
+  background-color: var(--card);
+  backdrop-filter: blur(10px) saturate(135%); -webkit-backdrop-filter: blur(10px) saturate(135%);
 }
-.has-pixels :is(.tool-card, .tool-ask):hover { background-color: color-mix(in srgb, var(--ink) 58%, transparent); }
+.has-pixels :is(.tool-card, .tool-ask):hover { background-color: color-mix(in srgb, var(--card) 88%, #4d6bff 12%); }
 
 /* Heading block beside the filters: same spacing as the other section headings */
 .section__head--row > div:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -1221,7 +1225,7 @@ div.gx__line code { grid-column: 2 / 4; }
 /* The git log card stays a dark terminal in both themes, so its text stays light */
 .gitlog {
   --ink: #0a0a0a; --bone: #f4f2ee; --bone-2: #c9c7c2; --mute: #8a8884;
-  --line: rgba(244, 242, 238, .12); --line-2: rgba(244, 242, 238, .22);
+  --line: rgba(244, 242, 238, .12); --line-2: rgba(244, 242, 238, .22); --card: rgba(28, 31, 43, .8);
   color: var(--bone);
 }
 html.is-light .gitlog { background: rgba(14, 16, 22, .9); }
