@@ -1206,10 +1206,14 @@ div.gx__line code { grid-column: 2 / 4; }
 .gallery__head .hand-note { margin-top: clamp(18px, 1.8vw, 26px); }
 .gl3d .mem:not(.mem--flat) .gallery__head { display: flex; gap: clamp(26px, 2.6vw, 38px); }
 .mem--flat .gallery__head .gallery__note, html:not(.gl3d) .gallery__note { margin-top: 18px; }
-.gitlog { background: rgba(10, 12, 18, .72); }
 @media (max-width: 600px) { .hero__time { display: none; } }
-/* glass cards: the pixels behind them soften instead of crossing the text */
-.has-pixels .svc, .has-pixels .tk__card, .has-pixels .plan:not(.plan--hot) { background-color: color-mix(in srgb, var(--ink) 74%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+/* glass cards: grain surface, a little see-through, so the big pixel shapes behind
+   them show softly through the frosted glass instead of crossing the text */
+.has-pixels :is(.svc, .tk__card, .plan:not(.plan--hot), .form, .gitlog, .tool-card, .tool-ask, .tool-cta, .tool, .lab-card, .lab-how__grid li, .lab-cta, .post-card, .cs-card, .cs-facts, .cs-stat, .profiles a, .author) {
+  background-color: color-mix(in srgb, var(--ink) 68%, transparent);
+  backdrop-filter: blur(9px) saturate(130%); -webkit-backdrop-filter: blur(9px) saturate(130%);
+}
+.has-pixels :is(.tool-card, .tool-ask):hover { background-color: color-mix(in srgb, var(--ink) 58%, transparent); }
 
 /* Heading block beside the filters: same spacing as the other section headings */
 .section__head--row > div:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -1341,8 +1345,6 @@ html.px-ride .pixels { z-index: 140; }
 .rocket-tag.is-on { opacity: 1; scale: 1; }
 
 /* ---------- Phones: hero name line spacing, tidier footer, glass contact card ---------- */
-/* the contact form card is see-through like the other cards over the pixel scene */
-.has-pixels .form { background-color: color-mix(in srgb, var(--ink) 74%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
 
 /* the slot the pixel rocket parks in on phones (the pixel scene aims at it) */
 .footer__rocket { display: none; }
