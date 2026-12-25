@@ -29,6 +29,8 @@
 - [Huemly case study](https://asrafulhoque25.github.io/work/huemly/): custom Shopify theme for a homeware concept store, with a speed audit
 - [Elora case study](https://asrafulhoque25.github.io/work/elora/): Shopify Horizon store with custom sections for jewellery, with a speed audit
 - [Vith case study](https://asrafulhoque25.github.io/work/vith/): Shopify fashion store with 935 variants, with a catalog and speed audit
+- [Asraful Lab](https://asraful-lab.vercel.app/): playable 3D web experiments he builds with Three.js, React Three Fiber and Next.js
+- [Page Speed Racer](https://asraful-lab.vercel.app/racer): a free 3D browser game about website speed and Core Web Vitals (LCP, INP, CLS)
 
 ## Fiverr gigs
 
