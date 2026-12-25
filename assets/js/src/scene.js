@@ -10,6 +10,7 @@ import { createMemories } from './memories.js';
 import { createHeroName } from './hero-name.js';
 import { createSpiderHero } from './spider.js';
 import { initCardSpider } from './card-spider.js';
+import { initSpiderTrail } from './spider-trail.js';
 
 (function () {
   const doc = document.documentElement;
@@ -151,6 +152,18 @@ import { initCardSpider } from './card-spider.js';
   if (note && gl) {
     const nio = new IntersectionObserver((en) => { if (en[0].isIntersecting) { nio.disconnect(); makeNote(); } }, { rootMargin: '600px 0px' });
     nio.observe(note);
+  }
+
+  /* ---------- recent projects: the black widow lays a dragline down the page ---------- */
+  const zz = document.querySelector('[data-zz]');
+  if (zz && !reduce) {
+    // built when the section comes near, so the model is not fetched before it is needed
+    const zio = new IntersectionObserver((en) => {
+      if (!en[0].isIntersecting) return;
+      zio.disconnect();
+      try { api.trail = initSpiderTrail(zz, { small, gl, model: 'assets/models/black-widow.glb?v=1' }); } catch (e) { api.trail = null; }
+    }, { rootMargin: '900px 0px' });
+    zio.observe(zz);
   }
 
   /* ---------- every card: web + spider on hover (mouse only) ---------- */
