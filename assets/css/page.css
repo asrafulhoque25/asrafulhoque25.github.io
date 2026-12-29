@@ -26,6 +26,8 @@
 .phead { padding: 24px 0 48px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
 .phead h1 { font-family: var(--f-head); text-transform: uppercase; font-size: clamp(48px, 8vw, 120px); line-height: .92; letter-spacing: .005em; font-weight: 400; margin: 14px 0 22px; }
 .phead h1 em { font-style: normal; color: var(--accent); }
+/* Blog posts have long titles: a smaller, roomier headline so the post starts on the first screen */
+.phead:has(+ .prose) h1 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.02; letter-spacing: .015em; }
 .phead p.lead { font-size: clamp(18px, 2vw, 22px); color: var(--bone-2); max-width: 720px; }
 .meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 22px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
 .meta img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
