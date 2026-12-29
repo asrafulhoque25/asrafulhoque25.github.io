@@ -41,6 +41,7 @@
 
 ## Articles
 
+- [How to Fix Core Web Vitals: LCP, INP and CLS, Explained With a Racing Game](https://asrafulhoque25.github.io/blog/fix-core-web-vitals/): what each obstacle in Page Speed Racer means on a real site, and how to fix LCP, INP and CLS
 - [15 Free Online Tools for Shopify, SEO and Web Developers (No Sign-up)](https://asrafulhoque25.github.io/blog/free-web-tools/)
 - [Shopify Speed Optimization: 10 Fixes for a Slow Shopify Store](https://asrafulhoque25.github.io/blog/shopify-speed-optimization/)
 - [Shopify Product CSV Import: Bulk Upload Products Without Mistakes](https://asrafulhoque25.github.io/blog/shopify-product-csv-import/)
