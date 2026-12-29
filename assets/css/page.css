@@ -63,6 +63,12 @@
 /* code blocks (Liquid and CSV examples in posts) */
 .prose pre { background: var(--ink-3); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-size: 15px; line-height: 1.6; }
 .prose pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.prose .post-fig { margin-top: 2em; margin-bottom: 2em; }
+.prose .post-fig a { display: block; background: none; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.prose .post-fig img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.prose .post-fig a:hover img { transform: scale(1.02); }
+.prose .post-fig figcaption { margin-top: 10px; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .prose .post-fig img { transition: none; } }
 
 /* Profile link grid */
 .profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 48px; }
@@ -164,3 +170,9 @@
   .cs-note { margin-top: -40px; }
 }
 .cs-tiles--shop .cs-tile__img img { aspect-ratio: 941 / 436; object-fit: cover; object-position: top; }
+
+/* Lab: link from an experiment to its written guide */
+.lab-guide { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 16px; color: var(--bone-2); }
+.lab-guide span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.lab-guide a { color: var(--bone); background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; transition: color .2s; }
+.lab-guide a:hover { color: var(--accent); }

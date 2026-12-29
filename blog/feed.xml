@@ -7,6 +7,22 @@
     <description>Articles by full-stack web developer Md Asraful Hoque.</description>
     <language>en</language>
     <item>
+      <title>How to Fix Core Web Vitals: LCP, INP and CLS, Explained With a Racing Game</title>
+      <link>https://asrafulhoque25.github.io/blog/fix-core-web-vitals/</link>
+      <guid>https://asrafulhoque25.github.io/blog/fix-core-web-vitals/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Md Asraful Hoque</dc:creator>
+      <description>Every obstacle in my free browser game Page Speed Racer is a real speed problem. Here is what each one means on a real website, and how to fix LCP, INP and CLS.</description>
+    </item>
+    <item>
+      <title>15 Free Online Tools for Shopify, SEO and Web Developers (No Sign-up)</title>
+      <link>https://asrafulhoque25.github.io/blog/free-web-tools/</link>
+      <guid>https://asrafulhoque25.github.io/blog/free-web-tools/</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Md Asraful Hoque</dc:creator>
+      <description>Free browser tools I built for store owners, marketers and developers: Shopify CSV checker, image compressor, schema and meta tag tools, WhatsApp and UTM links, favicon and JSON tools. Nothing is uploaded.</description>
+    </item>
+    <item>
       <title>Shopify Speed Optimization: 10 Fixes for a Slow Shopify Store</title>
       <link>https://asrafulhoque25.github.io/blog/shopify-speed-optimization/</link>
       <guid>https://asrafulhoque25.github.io/blog/shopify-speed-optimization/</guid>
