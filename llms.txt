@@ -30,6 +30,7 @@
 - [Elora case study](https://asrafulhoque25.github.io/work/elora/): Shopify Horizon store with custom sections for jewellery, with a speed audit
 - [Vith case study](https://asrafulhoque25.github.io/work/vith/): Shopify fashion store with 935 variants, with a catalog and speed audit
 - [Lab](https://asrafulhoque25.github.io/lab/): his playable experiments and free tools, built with Three.js, React Three Fiber and Next.js and hosted at https://asraful-lab.vercel.app/
+- [Gravity Type](https://asraful-lab.vercel.app/gravity-type): a free browser toy: type a word and it falls as 3D letters you can drag and throw, built with Three.js and cannon-es physics
 - [Roast My Website](https://asraful-lab.vercel.app/roast): a free website checker that loads any page, runs real speed, SEO and accessibility checks, scores it out of 100 and roasts each problem
 - [Page Speed Racer](https://asraful-lab.vercel.app/racer): a free 3D browser game about website speed and Core Web Vitals (LCP, INP, CLS)
 - [Tyrvo](https://tyrvo-tyres.vercel.app/): a concept tyre store he designed and built with Three.js, with a 3D wheel configurator and an exploded tyre cut-away
