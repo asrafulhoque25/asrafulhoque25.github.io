@@ -44,6 +44,7 @@
 
 ## Articles
 
+- [Building 3D Websites With Three.js: A Tyre Configurator and an Eye Clinic](https://asrafulhoque25.github.io/blog/threejs-3d-websites/): how Tyrvo and Ocella were built with Three.js and Vite, with the speed and accessibility rules used for 3D pages
 - [How to Fix Core Web Vitals: LCP, INP and CLS, Explained With a Racing Game](https://asrafulhoque25.github.io/blog/fix-core-web-vitals/): what each obstacle in Page Speed Racer means on a real site, and how to fix LCP, INP and CLS
 - [15 Free Online Tools for Shopify, SEO and Web Developers (No Sign-up)](https://asrafulhoque25.github.io/blog/free-web-tools/)
 - [Shopify Speed Optimization: 10 Fixes for a Slow Shopify Store](https://asrafulhoque25.github.io/blog/shopify-speed-optimization/)

@@ -7,6 +7,14 @@
     <description>Articles by full-stack web developer Md Asraful Hoque.</description>
     <language>en</language>
     <item>
+      <title>Building 3D Websites With Three.js: A Tyre Configurator and an Eye Clinic</title>
+      <link>https://asrafulhoque25.github.io/blog/threejs-3d-websites/</link>
+      <guid>https://asrafulhoque25.github.io/blog/threejs-3d-websites/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Md Asraful Hoque</dc:creator>
+      <description>How I built two multi-page 3D websites with Three.js: a tyre store with a wheel configurator and an eye clinic with a 3D eye. What worked, sizes and speed rules.</description>
+    </item>
+    <item>
       <title>How to Fix Core Web Vitals: LCP, INP and CLS, Explained With a Racing Game</title>
       <link>https://asrafulhoque25.github.io/blog/fix-core-web-vitals/</link>
       <guid>https://asrafulhoque25.github.io/blog/fix-core-web-vitals/</guid>
