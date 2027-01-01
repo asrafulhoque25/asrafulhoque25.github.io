@@ -20,7 +20,7 @@ function niceStep(range, ticks) {
 }
 const clean = (v) => String(+v.toFixed(3));
 
-function drawFace(x, W, H, { max, a, b, k, title, accent }) {
+function drawFace(x, W, H, { max, a, b, k, title, accent, zones }) {
   const cx = W / 2;
   const cy = H / 2;
   const R = W / 2;
@@ -31,14 +31,18 @@ function drawFace(x, W, H, { max, a, b, k, title, accent }) {
   x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill();
   const ang = (f) => START - f * SWEEP; // canvas angles, y down
   const pt = (f, r) => [cx + Math.cos(ang(f)) * r, cy - Math.sin(ang(f)) * r];
-  // Warning arc in the last eighth
-  x.strokeStyle = accent;
-  x.globalAlpha = 0.35;
-  x.lineWidth = R * 0.05;
-  x.beginPath();
-  for (let i = 0; i <= 30; i++) { const [px, py] = pt(0.875 + (i / 30) * 0.125, R * 0.9); if (i) x.lineTo(px, py); else x.moveTo(px, py); }
-  x.stroke();
-  x.globalAlpha = 1;
+  // Coloured zones when given ([[from, to, colour], ...] in the main unit), else a warning arc in the last eighth
+  const arc = (f0, f1, color, alpha) => {
+    x.strokeStyle = color;
+    x.globalAlpha = alpha;
+    x.lineWidth = R * 0.05;
+    x.beginPath();
+    for (let i = 0; i <= 30; i++) { const [px, py] = pt(f0 + (i / 30) * (f1 - f0), R * 0.9); if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+    x.stroke();
+    x.globalAlpha = 1;
+  };
+  if (zones) zones.forEach(([z0, z1, color]) => { const f0 = Math.min(1, z0 / max); const f1 = Math.min(1, z1 / max); if (f1 > f0) arc(f0, f1, color, 0.55); });
+  else arc(0.875, 1, accent, 0.35);
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   const ring = (top, r0, r1, rl, color, size) => {
@@ -58,7 +62,7 @@ function drawFace(x, W, H, { max, a, b, k, title, accent }) {
     }
   };
   ring(max, R * 0.9, R * 0.78, R * 0.66, '#f4f2ee', Math.round(R * 0.11));
-  ring(max * k, R * 0.5, R * 0.44, R * 0.36, accent, Math.round(R * 0.07));
+  if (k) ring(max * k, R * 0.5, R * 0.44, R * 0.36, accent, Math.round(R * 0.07));
   x.fillStyle = '#f4f2ee';
   x.font = `800 ${Math.round(R * 0.1)}px Inter, system-ui, sans-serif`;
   x.fillText(a, cx, cy + R * 0.34);
@@ -181,7 +185,8 @@ export default function gaugeScene(canvas) {
   stage.start();
 
   return {
-    // value in the main unit; next: { a, b, k, title, accent, ranges }
+    // value in the main unit; next: { a, b, k, title, accent, ranges, zones, sub }
+    // k = 0 hides the inner ring; sub(value) sets the readout's second line
     set(value, text, next) {
       if (next) {
         cfg = { ...cfg, ...next };
@@ -198,7 +203,7 @@ export default function gaugeScene(canvas) {
       goal = frac * SWEEP;
       if (!reduceMotion && next === undefined) vel += 0.6;
       const d = v >= 100 ? 0 : v >= 10 ? 1 : 2;
-      redraw(readTex, (x, W, H) => drawReadout(x, W, H, { value: clean(+v.toFixed(d)), a: cfg.a, b2: `${clean(+(v * cfg.k).toFixed(d))} ${cfg.b}`, accent: cfg.accent }));
+      redraw(readTex, (x, W, H) => drawReadout(x, W, H, { value: clean(+v.toFixed(d)), a: cfg.a, b2: cfg.sub ? cfg.sub(v) : `${clean(+(v * cfg.k).toFixed(d))} ${cfg.b}`, accent: cfg.accent }));
       if (tag) { tag.innerHTML = text; tag.classList.toggle('is-on', true); }
     },
   };
