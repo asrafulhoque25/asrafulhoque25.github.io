@@ -119,3 +119,13 @@ Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except th
 - [PSI to Bar Converter](https://asrafulhoque25.github.io/tools/psi-to-bar/): Convert psi, bar and kPa for tyres, pumps and compressors, on a 3D pressure gauge.
 - [Sq Ft to Sq M Converter](https://asrafulhoque25.github.io/tools/sqft-to-sqm/): Convert square feet and square metres for flats and plots, with a 3D plot drawn to scale.
 - [Time Zone Converter](https://asrafulhoque25.github.io/tools/time-zone-converter/): Convert times between cities, find shared working hours, and see two 3D clocks.
+- [Hash Generator (MD5, SHA-256)](https://asrafulhoque25.github.io/tools/hash-generator/): MD5, SHA-1 and SHA-256/384/512 hashes of text or files, and a hash checker.
+- [HTML Entity Encoder and Decoder](https://asrafulhoque25.github.io/tools/html-entity-encoder/): Escape text for HTML and decode entities like &amp;amp; and &amp;copy; back to text.
+- [JWT Decoder](https://asrafulhoque25.github.io/tools/jwt-decoder/): Decode a JWT’s header and payload, see when it expires, and check an HS256 signature.
+- [Lorem Ipsum Generator (with Bangla)](https://asrafulhoque25.github.io/tools/lorem-ipsum-generator/): Placeholder text by paragraphs, sentences or words, in Latin, Bangla or English.
+- [Number Base Converter (Binary, Hex)](https://asrafulhoque25.github.io/tools/number-base-converter/): Convert between decimal, binary, hex, octal and any base, with a clickable bit view.
+- [Remove Duplicate Lines (Text Cleaner)](https://asrafulhoque25.github.io/tools/remove-duplicate-lines/): Remove duplicate and empty lines, trim spaces and sort any list.
+- [Roman Numeral Converter](https://asrafulhoque25.github.io/tools/roman-numeral-converter/): Numbers to Roman numerals and back, with the breakdown and dates in Roman numerals.
+- [Text Diff Checker (Compare Text)](https://asrafulhoque25.github.io/tools/text-diff-checker/): Compare two texts and see added, removed and changed words highlighted.
+- [URL Encoder and Decoder](https://asrafulhoque25.github.io/tools/url-encoder-decoder/): Encode and decode URLs and query parameters live, and split a link into its parts.
+- [UUID Generator (v4 and v7)](https://asrafulhoque25.github.io/tools/uuid-generator/): Make random v4 or time-ordered v7 UUIDs in bulk, and check a UUID’s version.
