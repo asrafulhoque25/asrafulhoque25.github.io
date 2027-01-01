@@ -129,3 +129,13 @@ Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except th
 - [Text Diff Checker (Compare Text)](https://asrafulhoque25.github.io/tools/text-diff-checker/): Compare two texts and see added, removed and changed words highlighted.
 - [URL Encoder and Decoder](https://asrafulhoque25.github.io/tools/url-encoder-decoder/): Encode and decode URLs and query parameters live, and split a link into its parts.
 - [UUID Generator (v4 and v7)](https://asrafulhoque25.github.io/tools/uuid-generator/): Make random v4 or time-ordered v7 UUIDs in bulk, and check a UUID’s version.
+- [CSS Box Shadow Generator](https://asrafulhoque25.github.io/tools/box-shadow-generator/): Make soft, hard, lifted or inset CSS box shadows and copy the CSS or Tailwind class.
+- [Colour Palette Generator](https://asrafulhoque25.github.io/tools/color-palette-generator/): Build a colour palette from one colour, and export CSS variables or Tailwind colours.
+- [Cron Expression Generator](https://asrafulhoque25.github.io/tools/cron-expression-generator/): Read cron expressions in plain English and see the next run times.
+- [CSS Gradient Generator](https://asrafulhoque25.github.io/tools/css-gradient-generator/): Make linear, radial and conic CSS gradients and copy the code.
+- [CSS Minifier and Beautifier](https://asrafulhoque25.github.io/tools/css-minifier/): Minify CSS for speed or beautify it to read, and see the saving.
+- [CSV to JSON Converter](https://asrafulhoque25.github.io/tools/csv-to-json/): Convert CSV to JSON and back, with quotes, delimiters and header rows handled.
+- [Markdown to HTML Converter](https://asrafulhoque25.github.io/tools/markdown-to-html/): Turn Markdown into HTML with a live preview, tables and code blocks.
+- [Morse Code Translator](https://asrafulhoque25.github.io/tools/morse-code-translator/): Translate text and Morse code both ways, and play it as sound and light.
+- [PX to REM Converter](https://asrafulhoque25.github.io/tools/px-to-rem-converter/): Convert px and rem both ways with any base font size.
+- [Regex Tester](https://asrafulhoque25.github.io/tools/regex-tester/): Test regular expressions live, with highlighted matches, groups and replace.
