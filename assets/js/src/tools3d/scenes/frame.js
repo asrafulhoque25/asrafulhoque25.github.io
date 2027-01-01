@@ -65,6 +65,10 @@ export default function frameScene(canvas) {
   let th = 1080;
   let fit = 'cover';
   let bg = '#ffffff';
+  let result = null; // a finished picture to show on the print (crop, watermark...)
+  let spin = 0; // turn still to play, in radians
+  let flipX = 1;
+  let flipY = 1;
   const cur = { w: 1, h: 1, gw: 1, gh: 1 };
   const goal = { w: 1, h: 1, gw: 1, gh: 1 };
   let pulse = 0;
@@ -74,7 +78,7 @@ export default function frameScene(canvas) {
     const k = Math.min(1, 1024 / Math.max(tw, th));
     const pw = Math.max(2, Math.round(tw * k));
     const ph = Math.max(2, Math.round(th * k));
-    const out = drawResized(src, ow, oh, pw, ph, { fit, bg: fit === 'contain' ? bg : null });
+    const out = result ? drawResized(result, result.width, result.height, pw, ph, { fit: 'stretch' }) : drawResized(src, ow, oh, pw, ph, { fit, bg: fit === 'contain' ? bg : null });
     previewCanvas.width = pw;
     previewCanvas.height = ph;
     previewCanvas.getContext('2d').drawImage(out, 0, 0);
@@ -121,9 +125,13 @@ export default function frameScene(canvas) {
     pulse = Math.max(0, pulse - dt * 1.4);
 
     const y = BASE + cur.h / 2;
-    print.scale.set(cur.w, cur.h, 1);
+    spin *= reduceMotion ? 0 : Math.exp(-dt * 5);
+    flipX += (1 - flipX) * (reduceMotion ? 1 : Math.min(1, dt * 5));
+    flipY += (1 - flipY) * (reduceMotion ? 1 : Math.min(1, dt * 5));
+    print.scale.set(cur.w * flipX, cur.h * flipY, 1);
     print.position.set(0, y, 0);
     print.rotation.x = -0.02;
+    print.rotation.z = spin;
 
     ghost.scale.set(cur.gw, cur.gh, 1);
     ghost.position.set(0, BASE + cur.gh / 2, -0.5);
@@ -172,6 +180,10 @@ export default function frameScene(canvas) {
       th = Math.max(1, Math.round(o.h || th));
       fit = o.fit || fit;
       bg = o.bg || bg;
+      if (o.result !== undefined) result = o.result;
+      if (o.turn) spin += (o.turn * Math.PI) / 180; // the print turns into its new position
+      if (o.flip === 'h') flipX = -1;
+      if (o.flip === 'v') flipY = -1;
       paint();
     },
   };
