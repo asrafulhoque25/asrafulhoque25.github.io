@@ -35,6 +35,7 @@
 - [Page Speed Racer](https://asraful-lab.vercel.app/racer): a free 3D browser game about website speed and Core Web Vitals (LCP, INP, CLS)
 - [Tyrvo](https://tyrvo-tyres.vercel.app/): a concept tyre store he designed and built with Three.js, with a 3D wheel configurator and an exploded tyre cut-away
 - [Ocella](https://ocella-eye-clinic.vercel.app/): a concept eye clinic site he designed and built with Three.js, with a 3D eye, a cut-away eye for treatments and a light-ray demo of how glasses work
+- [Vesper Quay](https://vesper-quay-homes.vercel.app/): a concept real estate website he designed and built with Three.js: a waterfront tower with a time-of-day control, a 3D home picker with floor plans and the view from each balcony, and a sun study for every home
 
 ## Fiverr gigs
 
