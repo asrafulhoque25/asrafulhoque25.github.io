@@ -24,7 +24,7 @@ def card(slug):
     return f'<a class="tool-card" href="/tools/{slug}/" data-cat="{cat}"><span class="tool-card__icon">{t["icon"]}</span><h2>{name}</h2><p>{t["card"]}</p><span class="tool-card__foot"><span class="tool-card__tag">{tag}</span><span class="tool-card__go">{ARROW}</span></span></a>'
 
 
-total = len(EXISTING) + len(tools)
+total = len({**EXISTING, **tools})  # older tools rebuilt in 3D are counted once
 hub = REPO / 'tools/index.html'
 s = hub.read_text()
 new = [slug for slug in tools if f'href="/tools/{slug}/"' not in s]
@@ -57,7 +57,11 @@ for p in (REPO / 'tools').glob('*/index.html'):
 sm = REPO / 'sitemap.xml'
 x = sm.read_text()
 add = ''.join(f'  <url>\n    <loc>{BASE}/tools/{slug}/</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n' for slug in tools if f'/tools/{slug}/' not in x)
-sm.write_text(x.replace('</urlset>', add + '</urlset>'))
+x = x.replace('</urlset>', add + '</urlset>')
+# Older tools rebuilt in 3D: bump their lastmod so search engines recrawl them
+for slug in set(tools) & set(EXISTING):
+    x = re.sub(rf'(<loc>{re.escape(BASE)}/tools/{slug}/</loc>\s*<lastmod>)[^<]*', rf'\g<1>{TODAY}', x)
+sm.write_text(x)
 
 ll = REPO / 'llms.txt'
 y = ll.read_text()

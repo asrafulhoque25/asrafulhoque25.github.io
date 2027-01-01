@@ -10,7 +10,7 @@ SITE = pathlib.Path(__file__).resolve().parents[5]
 BASE = 'https://asrafulhoque25.github.io'
 V = '20270102c'  # cache key for the CSS and JS of these pages
 
-src = (SITE / 'tools/word-counter/index.html').read_text()
+src = (pathlib.Path(__file__).parent / 'shell.html').read_text()  # frozen copy of an older page, for the site header and footer
 NAV = src[src.index('<body class="page">') + len('<body class="page">'):src.index('<main id="main"')]
 FOOT = src[src.index('</main>') + len('</main>'):src.index('<script src="/assets/js/vendor/lenis.min.js')]
 
