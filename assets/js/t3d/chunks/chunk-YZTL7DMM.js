@@ -1,0 +1,2 @@
+/* 3D tools for asrafulhoque25.github.io. Source: assets/js/src/tools3d/ (three.js and pdf-lib, MIT license) */
+import{a as c,j as i,k as s,l as d}from"./chunk-VUWIOIVH.js";function m({scene:f,push:a,...l}){let o=null,t=null,n=null,u=l.onChange;return n=d({...l,onChange:(e,r)=>{t={a:e,b:r},o&&a(o,e,r,n?n.dp:l.dp,!1),u&&u(e,r)}}),s(c("[data-stage]"),f,e=>{o=e,t&&a(e,t.a,t.b,n.dp,!0)}),i(),n}export{m as a};

@@ -8,7 +8,7 @@ import html, importlib, json, pathlib, sys
 # This file lives in assets/js/src/tools3d/_build/, five folders below the site root
 SITE = pathlib.Path(__file__).resolve().parents[5]
 BASE = 'https://asrafulhoque25.github.io'
-V = '20270102a'  # cache key for the CSS and JS of these pages
+V = '20270102c'  # cache key for the CSS and JS of these pages
 
 src = (SITE / 'tools/word-counter/index.html').read_text()
 NAV = src[src.index('<body class="page">') + len('<body class="page">'):src.index('<main id="main"')]
@@ -58,7 +58,7 @@ def converter_panel(t):
 
 def stage(t):
     return f'''
-        <div class="t3-stage" style="--glow:{t['glow']}">
+        <div class="t3-stage" style="--glow:{t['glow']}"{' data-quiet' if t.get('quiet') else ''}>
           <canvas data-stage role="img" aria-label="{e(t['stage_label'])}"></canvas>
           <span class="t3-stage__tag"></span>
           <span class="t3-stage__hint">{DRAG} Drag to turn</span>

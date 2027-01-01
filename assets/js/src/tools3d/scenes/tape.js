@@ -1,7 +1,7 @@
 // A tape measure. The tape runs out of the case to the length you type, with
 // centimetres along the top edge and inches along the bottom edge.
 import {
-  Group, Mesh, BoxGeometry, CylinderGeometry, PlaneGeometry, MeshPhysicalMaterial, MeshStandardMaterial, Vector3,
+  SphereGeometry, Group, Mesh, BoxGeometry, CylinderGeometry, PlaneGeometry, MeshPhysicalMaterial, MeshStandardMaterial, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { createStage, reduceMotion } from '../core/stage.js';
@@ -64,7 +64,7 @@ function drawTape(x, CW, CH, maxCm) {
 }
 
 export default function tapeScene(canvas) {
-  const stage = createStage(canvas, { distance: 14, target: [2.3, 0.3, 0.2], yaw: -0.12, pitch: 0.78, minPitch: 0.2, maxPitch: 1.3 });
+  const stage = createStage(canvas, { distance: 14, target: [1.8, 0.35, 0.3], yaw: -0.5, pitch: 0.6, minPitch: 0.2, maxPitch: 1.3 });
   const { pivot } = stage;
   if (stage.floor) { stage.floor.scale.set(12, 4, 1); stage.floor.position.set(2.8, -0.005, 0.2); }
 
@@ -89,6 +89,18 @@ export default function tapeScene(canvas) {
     ring.position.z = s * 0.43;
     caseG.add(ring);
   });
+  // The drum cover turns as the tape runs out: a slot and three rivets show the spin
+  const reel = new Group();
+  reel.position.z = 0.475;
+  caseG.add(reel);
+  const slot = new Mesh(new BoxGeometry(0.78, 0.07, 0.03), rubber);
+  reel.add(slot);
+  for (let k = 0; k < 3; k++) {
+    const a = (k / 3) * Math.PI * 2 + 0.5;
+    const rv = new Mesh(new SphereGeometry(0.05, 12, 8), rubber);
+    rv.position.set(Math.cos(a) * 0.4, Math.sin(a) * 0.4, 0);
+    reel.add(rv);
+  }
   const lock = new Mesh(new RoundedBoxGeometry(0.5, 0.16, 0.32, 3, 0.06), rubber);
   lock.position.set(0.25, 0.98, 0);
   caseG.add(lock);
@@ -136,8 +148,13 @@ export default function tapeScene(canvas) {
   }
 
   stage.onFrame((dt) => {
-    len += (goal - len) * (reduceMotion ? 1 : Math.min(1, dt * 4.5));
+    const before = len;
+    len += (goal - len) * (reduceMotion ? 1 : Math.min(1, dt * 3.2));
     show();
+    reel.rotation.z = -len * 1.9;
+    // The case kicks back a little while the tape shoots out
+    const speed = (len - before) / Math.max(dt, 1e-3);
+    caseG.position.x += ((-1.35 - Math.max(-0.12, Math.min(0.12, speed * 0.02))) - caseG.position.x) * Math.min(1, dt * 10);
     if (tag) {
       anchor.set(-0.4 + len - 0.1, 0.35, -W / 2);
       pivot.localToWorld(anchor);
@@ -146,7 +163,7 @@ export default function tapeScene(canvas) {
     }
   });
   // Far enough back that the case and the full tape fit across the stage
-  stage.onResize((w, h, aspect) => stage.frame({ distance: Math.max(9, 5.6 / (Math.tan((15 * Math.PI) / 180) * aspect)) }));
+  stage.onResize((w, h, aspect) => stage.frame({ distance: Math.max(9, 5 / (Math.tan((15 * Math.PI) / 180) * aspect)) }));
   stage.start();
 
   return {

@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'miles-to-km',
+    'name': 'Miles to Km Converter',
+    'title': 'Miles to Km Converter (Miles to Kilometres) with a 3D Road',
+    'desc': 'Convert miles to kilometres and kilometres to miles, with metres, yards, feet and how long the distance takes on foot, by bike or by car. A 3D car drives the distance.',
+    'eyebrow': 'Converter · Distance · No sign-up',
+    'h1': ('MILES', 'TO KM'),
+    'lead': 'Type miles or kilometres and the other box fills in. A car drives down the road to the same spot, past kilometre posts on one side and mile posts on the other.',
+    'badges': ['Walking and driving time', 'Convert a whole list', 'Works offline'],
+    'hero_icon': icon_conv('MI', 'KM'),
+    'glow': 'rgba(77, 107, 255, .3)',
+    'stage_label': 'A 3D road with kilometre posts on one side and mile posts on the other. A small car drives to the distance you type.',
+    'icon': icon_svg('<path d="M4 19 8 5"/><path d="m20 19-4-14"/><path d="M12 6v2M12 11v2M12 16v2"/>'),
+    'card': 'Convert miles and kilometres both ways, with travel times and a 3D car on a road.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Miles', 'a_unit': 'mi', 'b_label': 'Kilometres', 'b_unit': 'km', 'start': 10, 'dp': 2,
+        'presets': [(1, '1'), (3.1, '3.1'), (5, '5'), (10, '10'), (13.1, '13.1'), (26.2, '26.2'), (100, '100'), (500, '500')],
+        'formula': 'One mile is exactly 1.609344 km, so multiply miles by 1.609344. To go back, divide kilometres by 1.609344.',
+        'batch_hint': '1\n5\n26.2\n100',
+    },
+    'steps': [
+        (step_input('Distance', '26.2', 'mi'), 'Type a distance in either box, or pick a common one.'),
+        (step_pair('26.2', 'mi', '42.16', 'km'), 'The other box changes as you type, and the car drives to it.'),
+        (step_table([('Walking', '8 h 26 min'), ('By bike', '2 h 49 min'), ('At 60 km/h', '42 min')]), 'See how long it takes on foot, by bike and by car.'),
+    ],
+    'uses': [
+        ('“The race says 5K. How many miles is that?”', tile('5 km', '3.11 miles', '#ff4f7b'), 'Running races', 'A 5K is 3.11 miles, a 10K is 6.21 miles, a half marathon 13.1 miles and a marathon 26.2 miles (42.195 km).'),
+        ('“The road sign in the UK says 30 miles.”', tile('30 mi', '48.28 km', '#2f5bff'), 'Driving abroad', 'The UK and the US use miles on road signs. 30 miles is about 48 km, or roughly half an hour on a motorway.'),
+        ('“My car shows km, the map shows miles.”', tile('100 km', '62.14 mi', '#17c3a2'), 'Trip planning', 'Convert the map distance, then see how long it takes at 60 km/h to plan stops.'),
+    ],
+    'table': {
+        'title': 'Common distances in miles and kilometres',
+        'cols': ['Distance', 'Miles', 'Kilometres'],
+        'pick': True,
+        'rows': [
+            (1, 'One mile', '1 mi', '1.61 km'),
+            (3.10686, '5K run', '3.11 mi', '5 km'),
+            (6.21371, '10K run', '6.21 mi', '10 km'),
+            (13.1094, 'Half marathon', '13.11 mi', '21.1 km'),
+            (26.2188, 'Marathon', '26.22 mi', '42.195 km'),
+            (62.1371, '100 km', '62.14 mi', '100 km'),
+            (155.343, 'Dhaka to Chattogram by road (about)', 'about 155 mi', 'about 250 km'),
+            (238855, 'Earth to the Moon (average)', '238,855 mi', '384,400 km'),
+        ],
+        'note': 'Tap a row to put it in the converter. A nautical mile (used at sea and in the air) is 1.852 km, longer than a normal mile.',
+    },
+    'example': {
+        'title': 'How far is a marathon in kilometres?',
+        'paras': [
+            'A marathon is 26.2 miles. To turn miles into kilometres, multiply by 1.609344.',
+            '26.2 × 1.609344 = 42.16 km. The official distance is 42.195 km, which is 26.219 miles, so race organisers round it to 26.2.',
+        ],
+        'math': '<p><span>26.2 mi × 1.609344</span><b>42.16 km</b></p><p><span>Official marathon</span><b>42.195 km</b></p><p><span>42.195 ÷ 1.609344</span><b>26.22 mi</b></p>',
+    },
+    'mistakes': [
+        ('Using 1.6 for everything', '1.6 is fine in your head, but over long distances it adds up: 500 miles is 804.67 km, not 800.'),
+        ('Mixing up miles and nautical miles', 'Ships and planes use nautical miles of 1.852 km. A flight of 1,000 nautical miles is 1,852 km, not 1,609.'),
+        ('Dividing when you should multiply', 'A kilometre is shorter than a mile, so the number in km is always bigger. If it got smaller, you divided by mistake.'),
+    ],
+    'faq': [
+        ('How many km is 1 mile?', 'Exactly 1.609344 km. It has been defined this way since 1959.'),
+        ('How many miles is 1 km?', 'About 0.621 miles. Multiply kilometres by 0.621371 to get miles.'),
+        ('Is a 5K 3 miles?', 'Almost: 5 km is 3.107 miles.'),
+        ('Which countries use miles?', 'The United States and the United Kingdom use miles on road signs. Most other countries, including Bangladesh and India, use kilometres.'),
+        ('How long does it take to walk a mile?', 'At an easy walking pace of 5 km/h, about 19 minutes.'),
+        ('Does this work offline?', 'Yes. Once the page has loaded, it works without a connection.'),
+    ],
+    'related': ['kmh-to-mph', 'cm-to-inches', 'kml-to-mpg', 'time-zone-converter'],
+}

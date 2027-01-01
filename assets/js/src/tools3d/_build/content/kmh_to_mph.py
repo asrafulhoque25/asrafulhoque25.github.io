@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'kmh-to-mph',
+    'name': 'Km/h to Mph Converter',
+    'title': 'Km/h to Mph Converter (Kilometres per Hour to Miles per Hour) with a 3D Speedometer',
+    'desc': 'Convert km/h to mph and mph to km/h, with metres per second and knots. A 3D speedometer needle swings to the speed and its lights fill up.',
+    'eyebrow': 'Converter · Speed · No sign-up',
+    'h1': ('KM/H', 'TO MPH'),
+    'lead': 'Type a speed in km/h or mph and the other box fills in. The speedometer needle swings to it, with km/h round the outside and mph on the inner ring.',
+    'badges': ['m/s and knots', 'Convert a whole list', 'Works offline'],
+    'hero_icon': icon_conv('KMH', 'MPH'),
+    'glow': 'rgba(255, 79, 123, .28)',
+    'stage_label': 'A 3D speedometer. The needle and a ring of lights move to the speed you type, with km/h outside and mph inside.',
+    'icon': icon_svg('<path d="M12 14 16 9"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/>'),
+    'card': 'Convert speeds between km/h and mph, with m/s and knots, on a 3D speedometer.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Kilometres per hour', 'a_unit': 'km/h', 'b_label': 'Miles per hour', 'b_unit': 'mph', 'start': 100, 'dp': 1,
+        'presets': [(30, '30'), (50, '50'), (60, '60'), (80, '80'), (100, '100'), (120, '120'), (160, '160'), (300, '300')],
+        'formula': 'One mile is 1.609344 km, so divide km/h by 1.609344 to get mph, or multiply mph by 1.609344 to get km/h.',
+        'batch_hint': '50\n80\n120',
+    },
+    'steps': [
+        (step_input('Speed', '120', 'km/h'), 'Type a speed in either box, or pick a common one.'),
+        (step_pair('120', 'km/h', '74.6', 'mph'), 'The other box changes as you type, and the needle swings to it.'),
+        (step_table([('m/s', '33.33'), ('knots', '64.8'), ('100 km takes', '50 min')]), 'Read it in metres per second and knots too.'),
+    ],
+    'uses': [
+        ('“The US sign says 65. Is that fast?”', tile('65 mph', '104.6 km/h', '#ff4f7b'), 'Driving in the US or UK', 'Speed limits there are in mph. 65 mph is about 105 km/h, close to a highway limit elsewhere.'),
+        ('“The wind is 40 knots.”', tile('40 kn', '74.1 km/h', '#2f5bff'), 'Weather and storms', 'Weather reports often use knots. Switch the input to km/h and read knots in the list under the answer.'),
+        ('“How fast is my 100 m sprint?”', tile('10 m/s', '36 km/h', '#17c3a2'), 'Sports', 'Running 100 m in 10 seconds is 10 m/s, which is 36 km/h or 22.4 mph.'),
+    ],
+    'table': {
+        'title': 'Common speeds in km/h and mph',
+        'cols': ['Speed', 'km/h', 'mph'],
+        'pick': True,
+        'rows': [
+            (5, 'Walking', '5 km/h', '3.1 mph'),
+            (25, 'Cycling', '25 km/h', '15.5 mph'),
+            (50, 'City speed limit (many countries)', '50 km/h', '31.1 mph'),
+            (80, 'Country road limit (many countries)', '80 km/h', '49.7 mph'),
+            (112.654, '70 mph (UK motorway limit)', '112.7 km/h', '70 mph'),
+            (120, 'Highway limit (many countries)', '120 km/h', '74.6 mph'),
+            (300, 'High-speed train', '300 km/h', '186.4 mph'),
+            (900, 'Airliner at cruise', '900 km/h', '559.2 mph'),
+        ],
+        'note': 'Tap a row to put it in the converter. Speed limits change, so always follow the signs on the road.',
+    },
+    'example': {
+        'title': 'Turning 70 mph into km/h',
+        'paras': [
+            'The UK motorway limit is 70 mph. To turn mph into km/h, multiply by 1.609344.',
+            '70 × 1.609344 = 112.65 km/h. A quick way in your head: add 60% to the mph number. 70 + 42 = 112.',
+        ],
+        'math': '<p><span>70 mph × 1.609344</span><b>112.65 km/h</b></p><p><span>Quick way: 70 + 60%</span><b>about 112</b></p>',
+    },
+    'mistakes': [
+        ('Reading the wrong ring on a speedometer', 'Many car speedometers show both units. The big numbers are the main unit; the small inner numbers are the other.'),
+        ('Confusing knots and mph', 'A knot is one nautical mile per hour, 1.852 km/h. 30 knots is 55.6 km/h, not 48.'),
+        ('Dividing by 3.6 for mph', 'Dividing km/h by 3.6 gives metres per second, not mph. For mph, divide by 1.609.'),
+    ],
+    'faq': [
+        ('How many mph is 100 km/h?', '62.14 mph.'),
+        ('How many km/h is 60 mph?', '96.56 km/h.'),
+        ('How do I convert km/h to m/s?', 'Divide by 3.6. 72 km/h is 20 m/s.'),
+        ('What is a knot?', 'One nautical mile per hour: 1.852 km/h or 1.151 mph. Ships and planes use it.'),
+        ('Is mph or km/h bigger?', 'One mph is faster than one km/h: 1 mph is 1.609 km/h.'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['miles-to-km', 'kml-to-mpg', 'psi-to-bar', 'cm-to-inches'],
+}

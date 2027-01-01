@@ -24,7 +24,7 @@ TOOL = {
     'tag': 'Converter',
     'conv': {
         'a_label': 'US fluid ounces', 'a_unit': 'fl oz', 'b_label': 'Millilitres', 'b_unit': 'ml', 'start': 8,
-        'presets': [(1, '1'), (2, '2'), (4, '4'), (8, '8'), (12, '12'), (16, '16'), (16.9, '16.9'), (20, '20'), (32, '32')],
+        'presets': [(1, '1'), (2, '2'), (4, '4'), (8, '8'), (12, '12'), (16, '16'), (16.9, '16.9'), (32, '32')],
         'formula': 'One US fluid ounce is 29.5735 ml, so multiply by 29.5735.',
         'batch_hint': '8\n12\n16.9\n20',
         'extra': '<div class="t3-seg" role="group" aria-label="Which ounce"><button type="button" data-sys="us" aria-pressed="true">US fl oz</button><button type="button" data-sys="uk" aria-pressed="false">UK fl oz</button></div>',
