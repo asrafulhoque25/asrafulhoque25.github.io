@@ -90,7 +90,7 @@ export default function colorScene(canvas) {
 
   // The marker: a glowing ball in your colour, with lines down to the axes
   const markerMat = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, emissive: 0xffffff, emissiveIntensity: 0.5 });
-  const marker = new Mesh(new SphereGeometry(0.24, 32, 20), markerMat);
+  const marker = new Mesh(new SphereGeometry(0.3, 32, 20), markerMat);
   spin.add(marker);
   const halo = new Mesh(new PlaneGeometry(1.6, 1.6), new MeshBasicMaterial({
     map: canvasTex(128, 128, (x) => {
@@ -177,6 +177,9 @@ export default function colorScene(canvas) {
   return {
     set(r, g, b, text) {
       target[0] = r; target[1] = g; target[2] = b;
+      // The whole model area glows in the chosen colour
+      const hex = [r, g, b].map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+      canvas.parentElement.style.setProperty('--glow', `#${hex}66`);
       if (tag) { tag.innerHTML = text; tag.classList.add('is-on'); }
     },
     space(name) { goalT = name === 'hsl' ? 1 : 0; },

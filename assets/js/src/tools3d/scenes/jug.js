@@ -2,7 +2,7 @@
 // millilitre scale is on the left and the fluid-ounce scale on the right.
 // Over a litre, more jugs line up beside it.
 import {
-  Group, Mesh, LatheGeometry, TubeGeometry, CatmullRomCurve3, CircleGeometry, SphereGeometry, TorusGeometry,
+  CylinderGeometry, Group, Mesh, LatheGeometry, TubeGeometry, CatmullRomCurve3, CircleGeometry, SphereGeometry, TorusGeometry,
   MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, CanvasTexture, Vector2, Vector3, DoubleSide,
   SRGBColorSpace,
 } from 'three';
@@ -202,6 +202,21 @@ export default function jugScene(canvas) {
   }
   stage.onResize(layout);
 
+  // A stream of liquid pours in from above while the level rises
+  const stream = new Mesh(new CylinderGeometry(0.06, 0.045, 1, 18, 1, true), liquid);
+  stream.renderOrder = 2;
+  stream.visible = false;
+  pivot.add(stream);
+  const drops = [];
+  for (let i = 0; i < 8; i++) {
+    const d = new Mesh(new SphereGeometry(0.035 + (i % 3) * 0.01, 10, 8), surfaceMat);
+    d.visible = false;
+    pivot.add(d);
+    drops.push({ m: d, p: i / 8 });
+  }
+  let pour = 0;
+  const SPOUT = HIN + 1.45;
+
   const tag = canvas.parentElement.querySelector('.t3-stage__tag');
   const anchor = new Vector3();
   const spot = {};
@@ -215,7 +230,7 @@ export default function jugScene(canvas) {
       const s = j.g.scale.x + ((on ? 1 : 0.001) - j.g.scale.x) * Math.min(1, dt * 7);
       j.g.scale.setScalar(s);
       j.g.visible = s > 0.01;
-      if (Math.abs(j.goal - j.h) > 0.0008) setLevel(j, j.h + (j.goal - j.h) * Math.min(1, dt * 5));
+      if (Math.abs(j.goal - j.h) > 0.0008) setLevel(j, j.h + (j.goal - j.h) * Math.min(1, dt * 2.8));
       // The surface wobbles a little after a change
       j.wob *= Math.exp(-dt * 2.6);
       j.top.rotation.x = -Math.PI / 2 + Math.sin(t * 9) * 0.05 * j.wob;
@@ -228,6 +243,27 @@ export default function jugScene(canvas) {
         b.m.position.set(b.x + Math.sin(t * 6 + b.x * 9) * 0.02, yy, b.z);
       });
     });
+    // Pour into the jug that is filling; the surface splashes while it does
+    let filling = null;
+    jugs.forEach((j, i) => { if (i < count && j.goal - j.h > 0.012 && (!filling || j.goal - j.h > filling.goal - filling.h)) filling = j; });
+    pour += ((filling ? 1 : 0) - pour) * Math.min(1, dt * (filling ? 10 : 5));
+    const showPour = pour > 0.03;
+    stream.visible = showPour;
+    if (showPour) {
+      const j = filling || jugs[Math.max(0, count - 1)];
+      const sx = j.g.position.x - 0.18;
+      const bottom = Math.max(0.02, j.h);
+      stream.scale.set(pour, SPOUT - bottom, pour);
+      stream.position.set(sx, (SPOUT + bottom) / 2, 0.05);
+      if (filling) filling.wob = Math.max(filling.wob, 0.7);
+      drops.forEach((d) => {
+        d.p = (d.p + dt * 1.6) % 1;
+        d.m.visible = true;
+        d.m.position.set(sx + Math.sin(d.p * 20) * 0.03, SPOUT - (SPOUT - bottom) * d.p, 0.05 + Math.cos(d.p * 17) * 0.03);
+        d.m.scale.setScalar(pour);
+      });
+    } else drops.forEach((d) => { d.m.visible = false; });
+
     // The label sits at the liquid line of the last jug
     const last = jugs[count - 1];
     if (tag && last) {
