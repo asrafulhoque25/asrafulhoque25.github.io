@@ -48,7 +48,7 @@
 - [Building 3D Websites With Three.js: A Tyre Configurator and an Eye Clinic](https://asrafulhoque25.github.io/blog/threejs-3d-websites/): how Tyrvo and Ocella were built with Three.js and Vite, with the speed and accessibility rules used for 3D pages
 - [How to Fix Core Web Vitals: LCP, INP and CLS, Explained With a Racing Game](https://asrafulhoque25.github.io/blog/fix-core-web-vitals/): what each obstacle in Page Speed Racer means on a real site, and how to fix LCP, INP and CLS
 - [15 Free Online Tools for Shopify, SEO and Web Developers (No Sign-up)](https://asrafulhoque25.github.io/blog/free-web-tools/)
-- [Shopify Speed Optimization: 10 Fixes for a Slow Shopify Store](https://asrafulhoque25.github.io/blog/shopify-speed-optimization/)
+- [Shopify Speed Optimization: 10 Fixes for a Slow Store (2027)](https://asrafulhoque25.github.io/blog/shopify-speed-optimization/)
 - [Shopify Product CSV Import: Bulk Upload Products Without Mistakes](https://asrafulhoque25.github.io/blog/shopify-product-csv-import/)
 - [Built with Lovable, Bolt or Cursor? 12 Checks Before Your Website Goes Live](https://asrafulhoque25.github.io/blog/ai-built-website-launch-checklist/)
 - [Is Your Website Slow? 9 Fixes That Make It Load Fast](https://asrafulhoque25.github.io/blog/website-speed-fixes/)
@@ -78,10 +78,11 @@
 
 ## Free tools
 
-Browser-based tools by Md Asraful Hoque. Free, no sign-up, nothing is uploaded.
+Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except the Shopify Speed Checker, which reads a store's public pages through his Lab server.
 
 - [All free tools](https://asrafulhoque25.github.io/tools/)
 - [Website Cost Calculator](https://asrafulhoque25.github.io/tools/website-cost-calculator/): Pick Shopify, WordPress or Webflow, your pages or products and features, and see the price and delivery time.
+- [Shopify Speed Checker](https://asrafulhoque25.github.io/tools/shopify-speed-checker/): See which apps slow your store, which still use script tags before March 1, 2027, and whether your hero image loads first.
 - [Shopify Product CSV Checker](https://asrafulhoque25.github.io/tools/shopify-csv-checker/): Find the mistakes in a product CSV before Shopify imports it: prices, handles, variants, image links and Excel damage.
 - [Meta Tag & Google Preview Tool](https://asrafulhoque25.github.io/tools/meta-tag-preview/): See how your page title and description look in Google and on social media, then copy ready-made meta tags.
 - [QR Code Generator](https://asrafulhoque25.github.io/tools/qr-code-generator/): Make QR codes for a link, WhatsApp chat, Wi-Fi network, email or phone number. Download PNG or SVG.
