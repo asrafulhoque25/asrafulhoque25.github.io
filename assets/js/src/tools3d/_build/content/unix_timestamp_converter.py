@@ -43,6 +43,7 @@ TOOL = {
     'tag': 'Developer',
     'category': 'DeveloperApplication',
     'panel': panel,
+    'quiet': True,  # the clock ticks every second, so no flash on each change
     'steps': [
         ('<div class="m-input"><span>Timestamp</span><b>1798761600</b><span class="m-caret"></span></div>', 'Paste a timestamp. It works out by itself whether it is in seconds or milliseconds.'),
         (step_table([('UTC', 'Fri, 01 Jan 2027'), ('ISO 8601', '2027-01-01T00:00Z'), ('Relative', 'today')]), 'Read the date in UTC, ISO 8601, your time zone, or any zone you pick.'),

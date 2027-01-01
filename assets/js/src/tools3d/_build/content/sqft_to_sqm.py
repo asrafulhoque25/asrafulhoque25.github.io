@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'sqft-to-sqm',
+    'name': 'Sq Ft to Sq M Converter',
+    'title': 'Square Feet to Square Metres Converter (sq ft to m²) with a 3D Plot',
+    'desc': 'Convert square feet to square metres and back, with square yards, decimal, katha, acres and hectares. A 3D plot of land is drawn to scale next to a house and a person.',
+    'eyebrow': 'Converter · Area · No sign-up',
+    'h1': ('SQ FT', 'TO M²'),
+    'lead': 'Type square feet or square metres and the other box fills in. The 3D plot grows to that size, next to a house, a tree and a person for scale.',
+    'badges': ['Katha and decimal too', 'Flats and plots', 'Works offline'],
+    'hero_icon': icon_conv('FT²', 'M²'),
+    'glow': 'rgba(46, 143, 78, .3)',
+    'stage_label': 'A square plot of grass with a fence, drawn to scale beside a house, a tree and a person. It grows or shrinks to the area you type.',
+    'icon': icon_svg('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>'),
+    'card': 'Convert square feet and square metres for flats and plots, with a 3D plot drawn to scale.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Square feet', 'a_unit': 'sq ft', 'b_label': 'Square metres', 'b_unit': 'm²', 'start': 1200, 'dp': 2,
+        'presets': [(100, '100'), (500, '500'), (720, '720'), (1000, '1000'), (1200, '1200'), (1500, '1500'), (2000, '2000'), (43560, '43560')],
+        'formula': 'One square foot is 0.09290304 m², so multiply by 0.0929. One square metre is 10.7639 sq ft.',
+        'batch_hint': '850\n1200\n1650',
+    },
+    'steps': [
+        (step_input('Area', '1200', 'sq ft'), 'Type the area of a flat, room or plot.'),
+        (step_pair('1200', 'sq ft', '111.48', 'm²'), 'The other box changes as you type, and the plot grows to it.'),
+        (step_table([('sq yd', '133.3'), ('katha', '1.667'), ('decimal', '2.755')]), 'See square yards, katha and decimal too.'),
+    ],
+    'uses': [
+        ('“The flat is 1,250 sq ft. What is that in m²?”', tile('1,250 sq ft', '116.1 m²', '#2f5bff'), 'Buying a flat', 'Flats in Dhaka are sold by square feet. 1,250 sq ft is 116.1 m².'),
+        ('“The floor tiles are priced per m².”', tile('18 m²', '193.8 sq ft', '#17c3a2'), 'Flooring and paint', 'Type the room in m² to compare with a price per square foot.'),
+        ('“The plot is 3 katha. How many sq ft?”', tile('3 katha', '2,160 sq ft', '#2e8f4e'), 'Land', 'One katha is 720 sq ft, so 3 katha is 2,160 sq ft or 200.7 m². The land area converter covers more Bangladeshi units.'),
+    ],
+    'table': {
+        'title': 'Common areas in square feet and square metres',
+        'cols': ['What', 'sq ft', 'm²'],
+        'pick': True,
+        'rows': [
+            (100, 'A small bedroom', '100 sq ft', '9.29 m²'),
+            (435.6, 'One decimal (shotangsho)', '435.6 sq ft', '40.47 m²'),
+            (720, 'One katha', '720 sq ft', '66.89 m²'),
+            (1000, 'A small flat', '1,000 sq ft', '92.9 m²'),
+            (1500, 'A family flat', '1,500 sq ft', '139.35 m²'),
+            (14400, 'One bigha', '14,400 sq ft', '1,337.8 m²'),
+            (43560, 'One acre', '43,560 sq ft', '4,046.9 m²'),
+            (107639.1, 'One hectare', '107,639 sq ft', '10,000 m²'),
+        ],
+        'note': 'Tap a row to put it in the converter. To get the area of a room, multiply the length by the width in the same unit.',
+    },
+    'example': {
+        'title': 'Working out a room in square metres',
+        'paras': [
+            'A room is 12 ft by 14 ft. First find the area in square feet: 12 × 14 = 168 sq ft.',
+            'Then multiply by 0.0929: 168 × 0.0929 = 15.6 m². Or convert the sides first: 3.66 m × 4.27 m = 15.6 m². Same answer.',
+        ],
+        'math': '<p><span>12 ft × 14 ft</span><b>168 sq ft</b></p><p><span>168 × 0.0929</span><b>15.6 m²</b></p>',
+    },
+    'mistakes': [
+        ('Dividing by 3.28 instead of 10.76', 'A metre is 3.28 ft, but a square metre is 3.28 × 3.28 = 10.76 sq ft. Areas use the square of the length factor.'),
+        ('Comparing built-up and carpet area', 'Flat sizes often include walls and shared areas. The floor you can actually use can be 20–30% less.'),
+        ('Treating katha as the same everywhere', 'The usual katha is 720 sq ft, but older local measures vary. Check the deed.'),
+    ],
+    'faq': [
+        ('How many square feet in a square metre?', '10.7639 sq ft.'),
+        ('How many m² is 1,000 sq ft?', '92.9 m².'),
+        ('How many sq ft is one katha?', '720 sq ft in the standard used in Dhaka and most of Bangladesh.'),
+        ('How many sq ft in an acre?', '43,560 sq ft, or 4,046.86 m².'),
+        ('How do I find the area of an L-shaped room?', 'Split it into two rectangles, find each area, and add them.'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['land-area-converter', 'cm-to-inches', 'miles-to-km', 'liters-to-gallons'],
+}

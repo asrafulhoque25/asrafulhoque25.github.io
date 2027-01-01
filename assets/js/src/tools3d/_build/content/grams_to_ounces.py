@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'grams-to-ounces',
+    'name': 'Grams to Ounces Converter',
+    'title': 'Grams to Ounces Converter (g to oz) with Troy Ounces, Vori and a 3D Scale',
+    'desc': 'Convert grams to ounces and ounces to grams, with pounds and ounces, kilograms, troy ounces for gold and vori (tola). A 3D scale shows the weight in grams and ounces.',
+    'eyebrow': 'Converter · Weight · No sign-up',
+    'h1': ('GRAMS', 'TO OUNCES'),
+    'lead': 'Type grams or ounces and the other box fills in. Weights drop onto the 3D scale and the dial turns, with grams outside and ounces inside.',
+    'badges': ['Troy ounces and vori', 'Cooking and post', 'Works offline'],
+    'hero_icon': icon_conv('G', 'OZ'),
+    'glow': 'rgba(255, 176, 31, .26)',
+    'stage_label': 'A 3D scale in kitchen mode. Labelled weights drop onto it and the dial turns to the weight, with grams outside and ounces inside.',
+    'icon': icon_svg('<path d="M6 8h12l2 12H4Z"/><circle cx="12" cy="5" r="2"/>'),
+    'card': 'Convert grams and ounces, with troy ounces and vori for gold, on a 3D scale.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Grams', 'a_unit': 'g', 'b_label': 'Ounces', 'b_unit': 'oz', 'start': 250, 'dp': 2,
+        'presets': [(1, '1'), (10, '10'), (28.35, '28.35'), (100, '100'), (250, '250'), (454, '454'), (500, '500'), (1000, '1000')],
+        'formula': 'One ounce is exactly 28.349523125 grams, so divide grams by 28.3495. Gold uses troy ounces of 31.1035 g.',
+        'batch_hint': '100\n250\n500',
+    },
+    'steps': [
+        (step_input('Weight', '250', 'g'), 'Type grams or ounces, or pick a common weight.'),
+        (step_pair('250', 'g', '8.82', 'oz'), 'The other box changes as you type, and the weights drop onto the scale.'),
+        (step_table([('lb and oz', '0 lb 8.8 oz'), ('troy oz', '8.038'), ('vori', '21.43')]), 'Read pounds and ounces, troy ounces and vori too.'),
+    ],
+    'uses': [
+        ('“The US recipe says 8 oz of cheese.”', tile('8 oz', '226.8 g', '#ffb01f', '#1a1c24'), 'Cooking', 'Type 8 in the ounces box: 226.8 g. For a recipe, 225 g is close enough.'),
+        ('“The gold price is per troy ounce.”', tile('1 troy oz', '31.10 g', '#e6b422', '#1a1c24'), 'Gold and silver', 'Gold and silver are priced per troy ounce of 31.1035 g, heavier than a normal ounce. In Bangladesh gold is also sold by the vori (about 11.66 g).'),
+        ('“The parcel must be under 16 oz.”', tile('16 oz', '453.6 g', '#2f5bff'), 'Sending a parcel', '16 oz is one pound, 453.6 g. Weigh the parcel in grams and check it is under that.'),
+    ],
+    'table': {
+        'title': 'Common weights in grams and ounces',
+        'cols': ['What', 'Grams', 'Ounces'],
+        'pick': True,
+        'rows': [
+            (1, 'A paper clip (about)', '1 g', '0.035 oz'),
+            (11.6638, 'One vori (tola) of gold', '11.66 g', '0.41 oz'),
+            (28.349523125, 'One ounce', '28.35 g', '1 oz'),
+            (31.1034768, 'One troy ounce', '31.10 g', '1.097 oz'),
+            (100, 'A bar of chocolate', '100 g', '3.53 oz'),
+            (250, 'A block of butter (some)', '250 g', '8.82 oz'),
+            (453.59237, 'One pound', '453.59 g', '16 oz'),
+            (1000, 'A bag of sugar', '1,000 g', '35.27 oz'),
+        ],
+        'note': 'Tap a row to put it in the converter. Fluid ounces measure volume, not weight; use the oz to ml converter for those.',
+    },
+    'example': {
+        'title': 'How many grams is a quarter pound?',
+        'paras': [
+            'A quarter pound is 4 ounces. Multiply ounces by 28.3495 to get grams.',
+            '4 × 28.3495 = 113.4 g. That is why US butter sticks (a quarter pound each) are about 113 g.',
+        ],
+        'math': '<p><span>¼ lb = 4 oz</span><b>4 oz</b></p><p><span>4 × 28.3495</span><b>113.4 g</b></p>',
+    },
+    'mistakes': [
+        ('Mixing ounces and fluid ounces', 'An ounce (oz) is weight; a fluid ounce (fl oz) is volume. 1 fl oz of water weighs about 29.6 g, not 28.35.'),
+        ('Pricing gold in normal ounces', 'Gold uses troy ounces, 31.1 g, about 10% heavier than a normal ounce.'),
+        ('Assuming a vori is exactly 11.66 g everywhere', 'The vori (tola) is about 11.66 g, but shops may round it. Ask which value they use.'),
+    ],
+    'faq': [
+        ('How many grams in an ounce?', 'Exactly 28.349523125 g, usually rounded to 28.35 g.'),
+        ('How many ounces is 100 g?', '3.527 oz.'),
+        ('What is a troy ounce?', 'A unit for gold, silver and other precious metals: 31.1035 g.'),
+        ('How many grams is a vori?', 'About 11.66 g. The vori (or tola) is still used for gold in Bangladesh and India.'),
+        ('How many ounces in a pound?', '16 ounces, or 453.59 g.'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['kg-to-lbs', 'cups-to-grams', 'oz-to-ml', 'liters-to-gallons'],
+}

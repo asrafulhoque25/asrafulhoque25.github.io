@@ -17,7 +17,7 @@ TOOL = {
     'tag': 'Converter',
     'conv': {
         'a_label': 'Centimetres', 'a_unit': 'cm', 'b_label': 'Inches', 'b_unit': 'in', 'start': 30, 'dp': 2,
-        'presets': [(1, '1'), (2.54, '2.54'), (10, '10'), (15, '15'), (21, '21'), (30, '30'), (100, '100'), (170, '170'), (180, '180')],
+        'presets': [(1, '1'), (2.54, '2.54'), (10, '10'), (15, '15'), (30, '30'), (100, '100'), (170, '170'), (180, '180')],
         'formula': 'One inch is exactly 2.54 cm, so divide centimetres by 2.54.',
         'batch_hint': '10\n30\n170\n180',
         'extra': '<div class="t3-ftin"><span>Or feet and inches</span><label><input data-ft inputmode="decimal" placeholder="5" aria-label="Feet"><b>ft</b></label><label><input data-in inputmode="decimal" placeholder="9" aria-label="Inches"><b>in</b></label></div>',

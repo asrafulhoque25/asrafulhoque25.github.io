@@ -109,3 +109,13 @@ Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except th
 - [Kg to Lbs Converter](https://asrafulhoque25.github.io/tools/kg-to-lbs/): Convert kilograms and pounds both ways, with lb and oz, stones and a 3D scale.
 - [Cm to Inches Converter](https://asrafulhoque25.github.io/tools/cm-to-inches/): Convert centimetres and inches both ways, with feet and inches and a 3D tape measure.
 - [Celsius to Fahrenheit Converter](https://asrafulhoque25.github.io/tools/celsius-to-fahrenheit/): Convert Celsius and Fahrenheit both ways, with Kelvin and a 3D thermometer.
+- [Cups to Grams Converter (Baking)](https://asrafulhoque25.github.io/tools/cups-to-grams/): Convert cups to grams for flour, sugar, butter and more, with a 3D measuring jug.
+- [Grams to Ounces Converter](https://asrafulhoque25.github.io/tools/grams-to-ounces/): Convert grams and ounces, with troy ounces and vori for gold, on a 3D scale.
+- [Km/h to Mph Converter](https://asrafulhoque25.github.io/tools/kmh-to-mph/): Convert speeds between km/h and mph, with m/s and knots, on a 3D speedometer.
+- [Km/L to MPG Converter (Fuel Economy)](https://asrafulhoque25.github.io/tools/kml-to-mpg/): Convert km/L, mpg (US and UK) and L/100 km to compare cars, on a 3D gauge.
+- [Land Area Converter (Katha, Decimal, Bigha)](https://asrafulhoque25.github.io/tools/land-area-converter/): Convert katha, decimal, bigha, acre, sq ft and m² at once, with a 3D plot drawn to scale.
+- [Litres to Gallons Converter](https://asrafulhoque25.github.io/tools/liters-to-gallons/): Convert litres and gallons (US and UK) both ways, with a 3D tank that fills up.
+- [Miles to Km Converter](https://asrafulhoque25.github.io/tools/miles-to-km/): Convert miles and kilometres both ways, with travel times and a 3D car on a road.
+- [PSI to Bar Converter](https://asrafulhoque25.github.io/tools/psi-to-bar/): Convert psi, bar and kPa for tyres, pumps and compressors, on a 3D pressure gauge.
+- [Sq Ft to Sq M Converter](https://asrafulhoque25.github.io/tools/sqft-to-sqm/): Convert square feet and square metres for flats and plots, with a 3D plot drawn to scale.
+- [Time Zone Converter](https://asrafulhoque25.github.io/tools/time-zone-converter/): Convert times between cities, find shared working hours, and see two 3D clocks.

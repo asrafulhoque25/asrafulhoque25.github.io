@@ -67,7 +67,7 @@ function colourFor(c, out) {
 }
 
 export default function thermoScene(canvas) {
-  const stage = createStage(canvas, { distance: 12.5, target: [0, 2.6, 0], yaw: -0.38, pitch: 0.12, maxPitch: 0.6 });
+  const stage = createStage(canvas, { distance: 14, target: [0, 2.5, 0], yaw: -0.38, pitch: 0.12, maxPitch: 0.6 });
   const { pivot } = stage;
   if (stage.floor) { stage.floor.scale.set(4.2, 2.6, 1); stage.floor.position.y = -0.005; }
   const box = canvas.parentElement;
@@ -176,7 +176,7 @@ export default function thermoScene(canvas) {
       tag.style.transform = `translate(${spot.x}px, ${spot.y}px)`;
     }
   });
-  stage.onResize((w, h, aspect) => stage.frame({ distance: aspect < 0.75 ? 14 : 12.5 }));
+  stage.onResize((w, h, aspect) => stage.frame({ distance: aspect < 0.75 ? 15.5 : 14 }));
   stage.start();
 
   return {

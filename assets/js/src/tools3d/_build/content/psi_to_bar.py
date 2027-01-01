@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'psi-to-bar',
+    'name': 'PSI to Bar Converter',
+    'title': 'PSI to Bar Converter (Tyre Pressure) with kPa and a 3D Pressure Gauge',
+    'desc': 'Convert psi to bar and bar to psi, with kPa, atmospheres and kg/cm². Handy for tyre pressure. A 3D pressure gauge needle swings to the value.',
+    'eyebrow': 'Converter · Pressure · No sign-up',
+    'h1': ('PSI', 'TO BAR'),
+    'lead': 'Type a pressure in psi or bar and the other box fills in. The gauge needle swings to it, with psi round the outside and bar on the inner ring.',
+    'badges': ['kPa and kg/cm²', 'Tyre pressures', 'Works offline'],
+    'hero_icon': icon_conv('PSI', 'BAR'),
+    'glow': 'rgba(255, 176, 31, .28)',
+    'stage_label': 'A 3D pressure gauge. The needle and a ring of lights move to the pressure you type, with psi outside and bar inside.',
+    'icon': icon_svg('<circle cx="12" cy="13" r="8"/><path d="m12 13 3-3"/><path d="M12 2v3"/>'),
+    'card': 'Convert psi, bar and kPa for tyres, pumps and compressors, on a 3D pressure gauge.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Pounds per square inch', 'a_unit': 'psi', 'b_label': 'Bar', 'b_unit': 'bar', 'start': 32, 'dp': 2,
+        'presets': [(14.7, '14.7'), (30, '30'), (32, '32'), (35, '35'), (40, '40'), (45, '45'), (100, '100'), (150, '150')],
+        'formula': 'One bar is 14.5038 psi, so multiply psi by 0.0689476 to get bar, or multiply bar by 14.5038 to get psi.',
+        'batch_hint': '30\n32\n35',
+    },
+    'steps': [
+        (step_input('Pressure', '32', 'psi'), 'Type the pressure from your tyre sticker or gauge.'),
+        (step_pair('32', 'psi', '2.21', 'bar'), 'The other box changes as you type, and the needle swings to it.'),
+        (step_table([('kPa', '220.6'), ('kg/cm²', '2.25'), ('atm', '2.18')]), 'Read it in kPa and kg/cm² too, for pumps that use them.'),
+    ],
+    'uses': [
+        ('“The door sticker says 2.3 bar. My pump shows psi.”', tile('2.3 bar', '33.4 psi', '#ffb01f', '#1a1c24'), 'Car tyres', 'Type 2.3 in the bar box: 33.4 psi. Pump to 33 or 34 psi, with the tyres cold.'),
+        ('“The bike tyre says 80 psi.”', tile('80 psi', '5.52 bar', '#2f5bff'), 'Bicycle tyres', 'Road bike tyres run at much higher pressure than car tyres. 80 psi is 5.52 bar.'),
+        ('“The petrol pump air machine shows kg/cm².”', tile('2 kg/cm²', '28.4 psi', '#17c3a2'), 'Air machines in South Asia', 'Many air machines in Bangladesh and India show kg/cm², which is almost the same as bar (1 kg/cm² = 0.98 bar).'),
+    ],
+    'table': {
+        'title': 'Common pressures in psi and bar',
+        'cols': ['What', 'psi', 'bar'],
+        'pick': True,
+        'rows': [
+            (14.6959, 'Air at sea level', '14.7 psi', '1.01 bar'),
+            (29.0076, 'Small car tyre (typical)', '29 psi', '2.0 bar'),
+            (32.0, 'Car tyre (typical)', '32 psi', '2.21 bar'),
+            (36.2594, 'Car tyre, loaded (typical)', '36 psi', '2.5 bar'),
+            (50.0, 'Motorbike rear tyre (some)', '50 psi', '3.45 bar'),
+            (80.0, 'Road bike tyre', '80 psi', '5.52 bar'),
+            (116.03, 'Air compressor (typical)', '116 psi', '8 bar'),
+            (2900.75, 'Scuba tank (full)', '2,900 psi', '200 bar'),
+        ],
+        'note': 'Tap a row to put it in the converter. Always use the pressure on your vehicle’s door sticker or manual, not a general table.',
+    },
+    'example': {
+        'title': 'Checking a tyre against the sticker',
+        'paras': [
+            'The sticker inside the car door says 2.2 bar, and the gauge at the air machine shows psi.',
+            'Multiply 2.2 by 14.5038 to get 31.9 psi. Fill to 32 psi. Check the tyres cold, before you drive far, because warm air reads higher.',
+        ],
+        'math': '<p><span>2.2 bar × 14.5038</span><b>31.9 psi</b></p><p><span>Round to</span><b>32 psi</b></p>',
+    },
+    'mistakes': [
+        ('Checking hot tyres', 'After a drive the air is warmer and the pressure reads a few psi higher. Check before driving, or wait an hour.'),
+        ('Filling to the number on the tyre wall', 'The tyre wall shows the maximum pressure, not the right one. Use the door sticker or manual.'),
+        ('Mixing up gauge and absolute pressure', 'Tyre gauges show pressure above the air around you. 0 on the gauge is really 14.7 psi absolute.'),
+    ],
+    'faq': [
+        ('How many psi is 1 bar?', '14.5038 psi.'),
+        ('How many bar is 32 psi?', '2.21 bar.'),
+        ('What is kPa in psi?', '1 psi is 6.895 kPa. 220 kPa is 31.9 psi.'),
+        ('Is kg/cm² the same as bar?', 'Nearly: 1 kg/cm² is 0.981 bar, or 14.22 psi.'),
+        ('What pressure should my car tyres be?', 'Look at the sticker in the driver’s door frame or the manual. Most cars are between 30 and 36 psi (2.1 to 2.5 bar).'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['kmh-to-mph', 'kml-to-mpg', 'kg-to-lbs', 'miles-to-km'],
+}

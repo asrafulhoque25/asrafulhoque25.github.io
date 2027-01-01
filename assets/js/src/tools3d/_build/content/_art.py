@@ -81,3 +81,13 @@ def oven_svg(label):
 
 def weather_svg(label):
     return svg_box(f'<circle cx="74" cy="48" r="24" fill="#ffc400"/><g stroke="#ffc400" stroke-width="5" stroke-linecap="round"><path d="M74 12v-6M74 90v-6M110 48h6M32 48h6M99 23l4-4M45 77l4-4M99 73l4 4"/></g><path d="M26 112a22 22 0 0 1 8-42 30 30 0 0 1 56 8 17 17 0 0 1 0 34Z" fill="#f4f2ee"/>{_label(60, 102, label, 16)}')
+
+
+def tile(big, small, color='#4d6bff', ink='#ffffff'):
+    """A simple picture card: a coloured tile with a big value and a caption."""
+    return svg_box(f'<rect x="14" y="22" width="92" height="106" rx="16" fill="{color}"/>'
+                   + _label(60, 80, big, 24 if len(big) < 7 else 17, ink) + _label(60, 106, small, 11, ink, 700))
+
+
+def icon_svg(path):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>'

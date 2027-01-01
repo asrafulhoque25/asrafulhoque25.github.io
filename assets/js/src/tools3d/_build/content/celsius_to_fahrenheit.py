@@ -19,7 +19,7 @@ TOOL = {
     'tag': 'Converter',
     'conv': {
         'a_label': 'Celsius', 'a_unit': '°C', 'b_label': 'Fahrenheit', 'b_unit': '°F', 'start': 20, 'dp': 1,
-        'presets': [(-40, '−40'), (-18, '−18'), (0, '0'), (20, '20'), (37, '37'), (100, '100'), (180, '180'), (200, '200'), (220, '220')],
+        'presets': [(-40, '−40'), (-18, '−18'), (0, '0'), (20, '20'), (37, '37'), (100, '100'), (180, '180'), (220, '220')],
         'formula': 'Multiply Celsius by 9/5 (that is 1.8) and add 32. To go back, take away 32 and multiply by 5/9.',
         'batch_hint': '-18\n0\n37\n180',
     },

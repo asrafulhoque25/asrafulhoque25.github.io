@@ -4,18 +4,18 @@
    Loaded after main.css, page.css and tools.css.
    ========================================================= */
 
-.wrap.t3 { max-width: 1320px; }
+.wrap.t3 { max-width: 1240px; }
 .t3 { --t3-card: #121319; --t3-card-2: #181a22; --t3-line: rgba(244, 242, 238, .09); --t3-line-2: rgba(244, 242, 238, .16); }
 .t3 [hidden] { display: none !important; }
 
 /* ---------- head ---------- */
-.t3-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 18px 32px; margin: 18px 0 34px; }
-.t3-head__icon { align-self: center; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 30px; background: linear-gradient(150deg, rgba(77, 107, 255, .28), rgba(124, 92, 255, .08)); box-shadow: inset 0 0 0 1px rgba(142, 162, 255, .28), 0 30px 60px -30px rgba(77, 107, 255, .8); }
+.t3-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 18px 32px; margin: 14px 0 26px; }
+.t3-head__icon { align-self: center; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 26px; background: linear-gradient(150deg, rgba(77, 107, 255, .28), rgba(124, 92, 255, .08)); box-shadow: inset 0 0 0 1px rgba(142, 162, 255, .28), 0 30px 60px -30px rgba(77, 107, 255, .8); }
 .t3-conv { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 17px; letter-spacing: .02em; }
 .t3-conv b { display: grid; place-items: center; min-width: 38px; height: 34px; padding: 0 8px; border-radius: 10px; border: 2px solid rgba(244, 242, 238, .85); color: var(--bone); }
 .t3-conv b.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .t3-conv i { font-style: normal; color: var(--bone-2); }
-.t3-title { margin: 6px 0 12px; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 8vw, 118px); line-height: .9; letter-spacing: .005em; }
+.t3-title { margin: 6px 0 12px; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(42px, 6vw, 84px); line-height: .9; letter-spacing: .005em; }
 .t3-title em { font-style: normal; color: var(--accent); }
 .t3-head .lead { max-width: 640px; margin: 0; }
 .t3-badges { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: end; }
@@ -32,15 +32,14 @@
   .t3-conv b { min-width: 30px; height: 28px; }
 }
 
-/* ---------- the panel: tool on the left, 3D stage on the right ---------- */
-.t3-panel { position: relative; display: grid; grid-template-columns: minmax(0, 5.2fr) minmax(0, 6fr); gap: 0; border: 1px solid var(--t3-line); border-radius: 28px; background: url("../images/grain-bg.png") 0 0 / 220px 220px, var(--ink-2); overflow: clip; box-shadow: 0 50px 120px -60px rgba(77, 107, 255, .45); }
+/* ---------- the panel: the tool on the left, the 3D model on the right ----------
+   The model stays in view (below the fixed menu) while the tool scrolls, so you
+   always see it change as you type. On phones it sits just above the inputs. */
+.t3-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: start; gap: 0; border: 1px solid var(--t3-line); border-radius: 28px; background: url("../images/grain-bg.png") 0 0 / 220px 220px, var(--ink-2); overflow: clip; box-shadow: 0 50px 120px -60px rgba(77, 107, 255, .45); }
 .t3-calc, .t3-side { padding: clamp(20px, 2.6vw, 34px); min-width: 0; }
 .t3-private { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px clamp(20px, 2.6vw, 34px); border-top: 1px solid var(--t3-line); font-size: 13px; color: var(--mute); }
 .t3-private svg { width: 16px; height: 16px; flex: none; color: #3ddc97; }
-@media (max-width: 960px) {
-  .t3-panel { grid-template-columns: 1fr; }
-  .t3-stage { order: -1; }
-}
+
 
 /* inputs */
 .t3-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 10px; }
@@ -57,10 +56,14 @@
 .t3-swap:hover { transform: rotate(180deg); background: #6a84ff; }
 .t3-swap:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 480px) {
-  .t3-pair { grid-template-columns: 1fr; }
-  .t3-swap { justify-self: center; margin: 0; transform: rotate(90deg); }
-  .t3-swap:hover { transform: rotate(270deg); }
-  .t3-pair.is-swapped > .t3-field:first-child { order: 3; }
+  /* Both boxes stay side by side, so the number you type, the answer and the model are all on screen */
+  .t3-pair { gap: 6px; }
+  .t3-field__box { height: 60px; padding: 0 10px; border-radius: 14px; gap: 4px; }
+  .t3-field__box input { font-size: 22px; }
+  .t3-field__box b { font-size: 12px; }
+  .t3-field__label { font-size: 12px; }
+  .t3-swap { width: 36px; height: 36px; margin-bottom: 12px; }
+  .t3-swap svg { width: 16px; height: 16px; }
 }
 
 .t3-seg { display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 999px; background: #0b0c10; border: 1px solid var(--t3-line); }
@@ -110,7 +113,7 @@
 .t3-batch__out em { color: #ff8a8a; font-style: normal; font-weight: 500; }
 
 /* ---------- the 3D stage ---------- */
-.t3-stage { position: sticky; top: 0; align-self: start; height: min(700px, 100svh); min-height: 520px; border-left: 1px solid var(--t3-line); overflow: hidden; isolation: isolate;
+.t3-stage { position: sticky; top: 96px; height: clamp(420px, calc(100svh - 120px), 640px); border-left: 1px solid var(--t3-line); overflow: hidden; isolation: isolate;
   background:
     radial-gradient(ellipse 60% 55% at 50% 55%, var(--glow, rgba(77, 107, 255, .3)), transparent 70%),
     radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255, 255, 255, .05), transparent 70%),
@@ -138,7 +141,8 @@
 .t3-stage__info { position: absolute; right: 16px; top: 16px; z-index: 2; display: grid; gap: 2px; justify-items: end; padding: 10px 14px; border-radius: 14px; background: rgba(10, 11, 16, .6); border: 1px solid rgba(255, 255, 255, .1); font-size: 12px; color: var(--bone-2); pointer-events: none; font-variant-numeric: tabular-nums; }
 .t3-stage__info b { font-size: 18px; color: var(--bone); }
 @media (max-width: 960px) {
-  .t3-stage { position: relative; min-height: 380px; height: 62vw; max-height: 500px; border-left: 0; border-bottom: 1px solid var(--t3-line); }
+  .t3-panel { grid-template-columns: minmax(0, 1fr); }
+  .t3-stage { position: relative; top: auto; order: -1; height: clamp(260px, 66vw, 400px); border-left: 0; border-bottom: 1px solid var(--t3-line); }
 }
 
 /* ---------- sections ---------- */
@@ -429,12 +433,14 @@
 }
 .t3-mp:not(.has-files) .t3-mp-tools { display: none; }
 .t3-safe { font-size: 13px; color: var(--mute); }
-/* On narrow screens the value tag sits in the top-left corner of the stage */
-@media (max-width: 960px) {
-  .t3-stage__tag { left: 14px; top: 14px; transform: none !important; translate: 0 0 !important; align-items: flex-start; max-width: calc(100% - 28px); }
-  .t3-stage__tag::after { display: none; }
-  .t3-stage__tag b { font-size: 17px; }
-  .t3-stage__tag span { font-size: 13px; }
+/* The value tag always sits in the top-left corner of the stage, so it never goes off screen */
+.t3-stage__tag { left: 16px; top: 16px; transform: none !important; translate: 0 0 !important; align-items: flex-start; max-width: calc(100% - 32px); white-space: normal; }
+.t3-stage__tag::after { display: none; }
+@media (max-width: 600px) {
+  .t3-stage__tag { left: 10px; top: 10px; padding: 7px 10px; border-radius: 11px; }
+  .t3-stage__tag b { font-size: 16px; }
+  .t3-stage__tag span { font-size: 12px; }
+  .t3-stage__hint { left: 10px; bottom: 10px; }
 }
 @media (max-width: 480px) {
   .t3-now { grid-template-columns: 1fr; }
@@ -442,3 +448,44 @@
   .t3-shades button { height: 38px; }
   .t3-shades button span { font-size: 10px; }
 }
+
+/* When the value changes, the tag pops and the model area glows, so the link is easy to see */
+@media (min-width: 601px) { .t3-stage__tag b { font-size: 24px; } }
+.t3-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 55% 50% at 50% 55%, var(--glow, rgba(77, 107, 255, .35)), transparent 70%); }
+.t3-stage.is-bump::after { animation: t3-glow .9s var(--ease) both; }
+.t3-stage__tag.is-bump { animation: t3-pop .5s var(--ease) both; }
+@keyframes t3-glow { 0% { opacity: 0; } 25% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes t3-pop { 0% { scale: 1; } 35% { scale: 1.08; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .t3-stage.is-bump::after, .t3-stage__tag.is-bump { animation: none; } }
+/* Quick values sit in one even row (two rows on phones) */
+.t3-conv-wrap .t3-chips, [data-converter] .t3-chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+[data-converter] .t3-chips button { min-width: 0; padding: 9px 4px; }
+@media (max-width: 520px) { [data-converter] .t3-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .t3-ftin > span:first-child { flex-basis: 100%; } .t3-ftin label { flex: 1; } }
+
+/* ---------- land area and time zones ---------- */
+.t3-land-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+.t3-land-unit { height: 74px; border-radius: 18px; font-size: 16px; font-weight: 700; }
+.t3-land-quick { display: flex; flex-wrap: wrap; }
+.t3-units { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.t3-units li { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 0; border-radius: 14px; border: 1px solid var(--t3-line); background: #0d0e13; transition: border-color .2s; }
+.t3-units li.is-from { border-color: rgba(142, 162, 255, .5); background: rgba(77, 107, 255, .1); }
+.t3-units li > button:first-child { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 6px 12px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.t3-units b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.t3-units span { font-size: 12px; color: var(--mute); }
+.t3-units li:hover { border-color: var(--t3-line-2); }
+.t3-units--tz li { padding-right: 6px; }
+@media (max-width: 480px) { .t3-units { grid-template-columns: minmax(0, 1fr); } }
+.t3-tz-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+.t3-tz-row .t3-swap { margin-bottom: 2px; }
+.t3-tz-big { margin-top: 18px; }
+.t3-tz-big p { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--bone-2); }
+.t3-hours { display: grid; gap: 8px; }
+.t3-hours > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 10px; }
+.t3-hours span { font-size: 12px; font-weight: 700; color: var(--bone-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t3-hours p { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; margin: 0; }
+.t3-hours i { height: 26px; border-radius: 4px; background: #1a1c25; font: 700 9px/26px var(--f-display); font-style: normal; color: var(--mute); text-align: center; }
+.t3-hours i.is-work { background: rgba(77, 107, 255, .35); color: var(--bone); }
+.t3-hours i.is-both { background: #3ddc97; color: #0b0c10; }
+@media (max-width: 480px) { .t3-land-unit { height: 60px; border-radius: 14px; font-size: 14px; } }

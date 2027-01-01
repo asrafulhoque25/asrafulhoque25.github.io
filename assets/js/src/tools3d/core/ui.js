@@ -141,6 +141,21 @@ export function reveals() {
 
 /* ---------- the 3D scene loads once the stage is near the screen ---------- */
 
+// Each time the value tag changes, pop the tag and flash the model area
+function bumpOnChange(stageEl) {
+  const tag = stageEl.querySelector('.t3-stage__tag');
+  if (!tag || stageEl.hasAttribute('data-quiet')) return;
+  let timer = 0;
+  let last = tag.textContent;
+  new MutationObserver(() => {
+    if (tag.textContent === last) return;
+    last = tag.textContent;
+    [tag, stageEl].forEach((el) => { el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); });
+    clearTimeout(timer);
+    timer = setTimeout(() => [tag, stageEl].forEach((el) => el.classList.remove('is-bump')), 950);
+  }).observe(tag, { childList: true, characterData: true, subtree: true });
+}
+
 export function mountScene(canvas, load, onReady) {
   if (!canvas) return;
   if (!hasWebGL()) { noWebGL(canvas); return; }
@@ -154,6 +169,7 @@ export function mountScene(canvas, load, onReady) {
       canvas.parentElement.classList.remove('is-loading');
       canvas.parentElement.classList.add('is-ready');
       onReady(scene);
+      bumpOnChange(canvas.parentElement);
     }).catch((err) => {
       console.error(err);
       noWebGL(canvas, 'The 3D model could not load here. The tool works as normal.');

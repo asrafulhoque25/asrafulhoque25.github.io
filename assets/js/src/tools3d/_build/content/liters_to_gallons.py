@@ -1,0 +1,71 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'liters-to-gallons',
+    'name': 'Litres to Gallons Converter',
+    'title': 'Litres to Gallons Converter (US and UK Gallons) with a 3D Water Tank',
+    'desc': 'Convert litres to US gallons and gallons to litres, with UK gallons, millilitres, cups and cubic metres. A 3D water tank fills to the volume.',
+    'eyebrow': 'Converter · Volume · No sign-up',
+    'h1': ('LITRES', 'TO GALLONS'),
+    'lead': 'Type litres or gallons and the other box fills in. Water pours into the tank up to the same line, with litres on the left of the scale and US gallons on the right.',
+    'badges': ['US and UK gallons', 'Convert a whole list', 'Works offline'],
+    'hero_icon': icon_conv('L', 'GAL'),
+    'glow': 'rgba(28, 116, 255, .3)',
+    'stage_label': 'A clear 3D water tank on a stand. Water pours in up to the volume you type, with litres and US gallons on the scale.',
+    'icon': icon_svg('<path d="M6 3h12l-1 18H7Z"/><path d="M6.5 10h11"/>'),
+    'card': 'Convert litres and gallons (US and UK) both ways, with a 3D tank that fills up.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Litres', 'a_unit': 'L', 'b_label': 'US gallons', 'b_unit': 'gal', 'start': 20, 'dp': 2,
+        'presets': [(1, '1'), (3.785, '3.785'), (5, '5'), (10, '10'), (20, '20'), (50, '50'), (100, '100'), (1000, '1000')],
+        'formula': 'One US gallon is exactly 3.785411784 litres, so divide litres by 3.7854. A UK gallon is 4.54609 litres.',
+        'batch_hint': '5\n20\n200',
+    },
+    'steps': [
+        (step_input('Volume', '20', 'L'), 'Type litres or US gallons, or pick a common amount.'),
+        (step_pair('20', 'L', '5.28', 'US gal'), 'The other box changes as you type, and the tank fills to it.'),
+        (step_table([('UK gal', '4.4'), ('US cups', '84.5'), ('m³', '0.02')]), 'Read UK gallons, cups and cubic metres too.'),
+    ],
+    'uses': [
+        ('“The US recipe for a big batch says 2 gallons.”', tile('2 gal', '7.57 L', '#2f5bff'), 'Cooking in bulk', 'Two US gallons is 7.57 litres. Switch the input to gallons by typing in the right box.'),
+        ('“How big a water tank do we need?”', tile('1000 L', '264 US gal', '#17c3a2'), 'Water tanks', 'Roof tanks in Bangladesh are sold in litres: 500, 1,000 or 2,000 L. 1,000 L is 264 US gallons and 1 m³.'),
+        ('“The car takes 45 litres. How many gallons?”', tile('45 L', '11.9 US gal', '#ff4f7b'), 'Filling a car', '45 litres is 11.9 US gallons, or 9.9 UK gallons.'),
+    ],
+    'table': {
+        'title': 'Common volumes in litres and gallons',
+        'cols': ['What', 'Litres', 'US gallons', 'UK gallons'],
+        'pick': True,
+        'rows': [
+            (1, 'A big bottle of water', '1 L', '0.26', '0.22'),
+            (3.785411784, 'One US gallon', '3.79 L', '1', '0.83'),
+            (4.54609, 'One UK gallon', '4.55 L', '1.2', '1'),
+            (19, 'Office water jar', '19 L', '5.02', '4.18'),
+            (45, 'Small car fuel tank', '45 L', '11.89', '9.9'),
+            (200, 'Oil drum', '200 L', '52.83', '43.99'),
+            (1000, 'Roof water tank', '1,000 L', '264.17', '219.97'),
+        ],
+        'note': 'Tap a row to put it in the converter. One cubic metre is 1,000 litres.',
+    },
+    'example': {
+        'title': 'How many gallons in a 1,000 litre tank?',
+        'paras': [
+            'A roof tank holds 1,000 litres. To get US gallons, divide by 3.7854.',
+            '1,000 ÷ 3.7854 = 264.2 US gallons. In UK gallons it is 1,000 ÷ 4.546 = 220.',
+        ],
+        'math': '<p><span>1,000 L ÷ 3.7854</span><b>264.2 US gal</b></p><p><span>1,000 L ÷ 4.546</span><b>220 UK gal</b></p>',
+    },
+    'mistakes': [
+        ('Mixing US and UK gallons', 'A UK gallon is 20% bigger. 10 UK gallons is 45.5 L, but 10 US gallons is only 37.9 L.'),
+        ('Rounding a gallon to 4 litres', 'Fine for a guess, but over a big tank it adds up: 500 US gallons is 1,893 L, not 2,000.'),
+        ('Using gallons for dry goods', 'US dry gallons exist but are rare. This converter uses liquid gallons.'),
+    ],
+    'faq': [
+        ('How many litres in a gallon?', 'A US gallon is 3.785 litres. A UK (imperial) gallon is 4.546 litres.'),
+        ('How many gallons is 1 litre?', '0.264 US gallons, or 0.22 UK gallons.'),
+        ('How many litres in a cubic metre?', '1,000 litres.'),
+        ('Which countries use gallons?', 'The US uses US gallons. The UK still uses gallons for fuel economy, but sells fuel in litres.'),
+        ('How many cups in a litre?', 'About 4.23 US cups.'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['oz-to-ml', 'cups-to-grams', 'kml-to-mpg', 'kg-to-lbs'],
+}

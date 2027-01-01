@@ -17,7 +17,7 @@ TOOL = {
     'tag': 'Converter',
     'conv': {
         'a_label': 'Kilograms', 'a_unit': 'kg', 'b_label': 'Pounds', 'b_unit': 'lb', 'start': 70, 'dp': 2,
-        'presets': [(1, '1'), (5, '5'), (7, '7'), (10, '10'), (20, '20'), (23, '23'), (50, '50'), (70, '70'), (100, '100')],
+        'presets': [(1, '1'), (5, '5'), (10, '10'), (20, '20'), (23, '23'), (50, '50'), (70, '70'), (100, '100')],
         'formula': 'One kilogram is 2.20462 pounds, so multiply by 2.20462. One pound is exactly 0.45359237 kg.',
         'batch_hint': '5\n23\n70\n100',
     },

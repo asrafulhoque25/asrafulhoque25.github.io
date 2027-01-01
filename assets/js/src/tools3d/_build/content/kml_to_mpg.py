@@ -1,0 +1,72 @@
+from content._art import step_input, step_pair, step_table, tile, icon_conv, icon_svg
+
+TOOL = {
+    'slug': 'kml-to-mpg',
+    'name': 'Km/L to MPG Converter (Fuel Economy)',
+    'title': 'Km/L to MPG Converter: Fuel Economy in km per litre, MPG (US and UK) and L/100 km',
+    'desc': 'Convert km per litre to miles per gallon (US and UK) and litres per 100 km. See how far a tank goes and compare cars. A 3D fuel economy gauge shows the value.',
+    'eyebrow': 'Converter · Fuel economy · No sign-up',
+    'h1': ('KM/L', 'TO MPG'),
+    'lead': 'Type fuel economy in km/L or mpg and the other box fills in, with UK mpg and L/100 km. The gauge needle swings to it.',
+    'badges': ['US and UK mpg', 'L/100 km', 'Works offline'],
+    'hero_icon': icon_conv('KM/L', 'MPG'),
+    'glow': 'rgba(23, 195, 162, .28)',
+    'stage_label': 'A 3D fuel economy gauge. The needle and a ring of lights move to the value, with km per litre outside and US miles per gallon inside.',
+    'icon': icon_svg('<path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 11h12"/><path d="M15 8h2a2 2 0 0 1 2 2v7a1.5 1.5 0 0 0 3 0V9l-3-3"/>'),
+    'card': 'Convert km/L, mpg (US and UK) and L/100 km to compare cars, on a 3D gauge.',
+    'tag': 'Converter',
+    'conv': {
+        'a_label': 'Kilometres per litre', 'a_unit': 'km/L', 'b_label': 'Miles per gallon (US)', 'b_unit': 'mpg', 'start': 15, 'dp': 1,
+        'presets': [(8, '8'), (10, '10'), (12, '12'), (15, '15'), (18, '18'), (20, '20'), (25, '25'), (40, '40')],
+        'formula': '1 km/L is 2.352 US mpg and 2.825 UK mpg. L/100 km is 100 divided by km/L, so lower is better there.',
+        'batch_hint': '10\n15\n20',
+    },
+    'steps': [
+        (step_input('Economy', '15', 'km/L'), 'Type the economy your car or bike gets, in km/L or US mpg.'),
+        (step_pair('15', 'km/L', '35.3', 'mpg'), 'The other box changes as you type, and the gauge moves to it.'),
+        (step_table([('L/100 km', '6.67'), ('UK mpg', '42.4'), ('per 1,000 km', '66.7 L')]), 'Compare with cars listed in L/100 km or UK mpg.'),
+    ],
+    'uses': [
+        ('“The US review says 30 mpg.”', tile('30 mpg', '12.75 km/L', '#17c3a2'), 'Reading foreign reviews', 'US reviews use US gallons. 30 mpg is 12.75 km/L, or 7.84 L/100 km.'),
+        ('“My bike does 45 km/L.”', tile('45 km/L', '2.22 L/100km', '#ffb01f', '#1a1c24'), 'Motorbikes', 'Small bikes are very economical. 45 km/L is 105.8 US mpg.'),
+        ('“How much fuel for a 600 km trip?”', tile('600 km', '40 L at 15', '#2f5bff'), 'Trip budget', 'At 15 km/L, 600 km needs 40 litres. Multiply by the fuel price to get the cost.'),
+    ],
+    'table': {
+        'title': 'Fuel economy in km/L, mpg and L/100 km',
+        'cols': ['km/L', 'US mpg', 'UK mpg', 'L/100 km'],
+        'pick': True,
+        'rows': [
+            (5, '5', '11.8', '14.1', '20'),
+            (8, '8', '18.8', '22.6', '12.5'),
+            (10, '10', '23.5', '28.2', '10'),
+            (12, '12', '28.2', '33.9', '8.33'),
+            (15, '15', '35.3', '42.4', '6.67'),
+            (20, '20', '47', '56.5', '5'),
+            (25, '25', '58.8', '70.6', '4'),
+            (40, '40', '94.1', '113', '2.5'),
+        ],
+        'note': 'Tap a row to put it in the converter. A UK gallon (4.546 L) is bigger than a US gallon (3.785 L), so UK mpg numbers are higher for the same car.',
+    },
+    'example': {
+        'title': 'Comparing a US car with a local one',
+        'paras': [
+            'A US review lists a car at 32 mpg. Your current car does 11 km/L. Which uses less fuel?',
+            'Divide 32 by 2.352 to get 13.6 km/L. The US car goes 2.6 km further on each litre, about 24% further than yours.',
+        ],
+        'math': '<p><span>32 mpg ÷ 2.352</span><b>13.6 km/L</b></p><p><span>13.6 − 11</span><b>2.6 km more per litre</b></p>',
+    },
+    'mistakes': [
+        ('Mixing US and UK mpg', 'The same car is about 20% higher in UK mpg. Check which gallon a review uses.'),
+        ('Thinking bigger L/100 km is better', 'L/100 km is fuel used, so lower is better. km/L and mpg are distance per fuel, so higher is better.'),
+        ('Trusting the brochure number', 'Brochure figures come from lab tests. Real driving in traffic is often 10–30% worse.'),
+    ],
+    'faq': [
+        ('How many mpg is 1 km/L?', '2.352 US mpg, or 2.825 UK mpg.'),
+        ('How do I convert km/L to L/100 km?', 'Divide 100 by the km/L number. 20 km/L is 5 L/100 km.'),
+        ('How do I work out my own km/L?', 'Fill the tank, reset the trip meter, drive, then fill again. Divide the kilometres by the litres you put in.'),
+        ('Why is UK mpg higher than US mpg?', 'A UK gallon is 4.546 litres and a US gallon is 3.785 litres, so you go further on a UK gallon.'),
+        ('What is good fuel economy for a car?', 'For a petrol car, above 15 km/L (about 35 US mpg) is good. Hybrids often reach 20 km/L or more.'),
+        ('Does this work offline?', 'Yes, once the page has loaded.'),
+    ],
+    'related': ['liters-to-gallons', 'miles-to-km', 'kmh-to-mph', 'psi-to-bar'],
+}
