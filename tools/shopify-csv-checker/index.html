@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Shopify Product CSV Checker | Find Import Errors Before You Upload</title>
-  <meta name="description" content="Check a Shopify product CSV for import errors before you upload it: column names, handles, variants, prices, status, image links and Excel-damaged SKUs. Free, runs in your browser.">
+  <meta name="description" content="Check a Shopify product CSV before you import it: old and new column names, handles, variants, prices, stock, Excel damage like 8.9E+12 SKUs, image links and SEO limits, with the line number of every problem. Nothing is uploaded.">
   <meta name="author" content="Md Asraful Hoque">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://asrafulhoque25.github.io/tools/shopify-csv-checker/">
@@ -13,16 +13,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Md Asraful Hoque">
   <meta property="og:title" content="Free Shopify Product CSV Checker | Find Import Errors Before You Upload">
-  <meta property="og:description" content="Check a Shopify product CSV for import errors before you upload it: column names, handles, variants, prices, status, image links and Excel-damaged SKUs. Free, runs in your browser.">
+  <meta property="og:description" content="Check a Shopify product CSV before you import it: old and new column names, handles, variants, prices, stock, Excel damage like 8.9E+12 SKUs, image links and SEO limits, with the line number of every problem. Nothing is uploaded.">
   <meta property="og:url" content="https://asrafulhoque25.github.io/tools/shopify-csv-checker/">
   <meta property="og:image" content="https://asrafulhoque25.github.io/assets/images/og-image.jpg?v=20261208">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Md Asraful Hoque, full-stack web developer">
+  <meta property="og:image:alt" content="Shopify Product CSV Checker, a free tool by Md Asraful Hoque">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Shopify Product CSV Checker | Find Import Errors Before You Upload">
-  <meta name="twitter:description" content="Check a Shopify product CSV for import errors before you upload it: column names, handles, variants, prices, status, image links and Excel-damaged SKUs. Free, runs in your browser.">
+  <meta name="twitter:description" content="Check a Shopify product CSV before you import it: old and new column names, handles, variants, prices, stock, Excel damage like 8.9E+12 SKUs, image links and SEO limits, with the line number of every problem. Nothing is uploaded.">
   <meta name="twitter:image" content="https://asrafulhoque25.github.io/assets/images/og-image.jpg?v=20261208">
   <link rel="icon" href="/assets/images/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -33,8 +33,11 @@
   <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261225g">
   <link rel="stylesheet" href="/assets/css/page.css?v=20261229b">
-  <link rel="stylesheet" href="/assets/css/tools.css?v=20261230a">
+  <link rel="stylesheet" href="/assets/css/tools.css?v=20270101a">
+  <link rel="stylesheet" href="/assets/css/t3d.css?v=20270102c">
   <link rel="stylesheet" href="/assets/css/chat.css?v=20261208b" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/css/chat.css?v=20261208b"></noscript>
+  <link rel="modulepreload" href="/assets/js/t3d/shopify-csv-checker.js?v=20270102c">
+  <script>!function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('t3-anim');setTimeout(function(){if(!window.__t3)d.classList.remove('t3-anim')},3500)}(document.documentElement)</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +47,7 @@
       "@id": "https://asrafulhoque25.github.io/tools/shopify-csv-checker/#app",
       "name": "Shopify Product CSV Checker",
       "url": "https://asrafulhoque25.github.io/tools/shopify-csv-checker/",
-      "description": "Check a Shopify product CSV for import errors before you upload it: column names, handles, variants, prices, status, image links and Excel-damaged SKUs. Free, runs in your browser.",
+      "description": "Check a Shopify product CSV before you import it: old and new column names, handles, variants, prices, stock, Excel damage like 8.9E+12 SKUs, image links and SEO limits, with the line number of every problem. Nothing is uploaded.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (runs in a web browser)",
       "browserRequirements": "Requires JavaScript",
@@ -59,8 +62,7 @@
       },
       "author": {
         "@id": "https://asrafulhoque25.github.io/#person"
-      },
-      "inLanguage": "en"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -93,7 +95,7 @@
           "name": "Is my product file uploaded anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The file is read and checked by JavaScript in your own browser. It is never sent to a server, so supplier prices and stock data stay private."
+            "text": "No. It is read and checked in your own browser. Nothing is sent to a server."
           }
         },
         {
@@ -101,7 +103,7 @@
           "name": "Does a clean result guarantee the import will work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It catches the most common problems, but Shopify has the final say. Always import two or three products first and check them in your admin and on the storefront before importing the whole file."
+            "text": "It catches the most common problems, but Shopify has the final say. Always import a few products first."
           }
         },
         {
@@ -109,7 +111,7 @@
           "name": "Does it work with the old Shopify CSV format?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It understands both the older headers (Handle, Body (HTML), Variant Price, Image Src) and the current ones (URL handle, Description, Price, Product image URL), and warns you when a file mixes the two."
+            "text": "Yes. It understands the older headers and the current ones, and warns when a file mixes the two."
           }
         },
         {
@@ -117,7 +119,23 @@
           "name": "Can it fix my file automatically?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not yet. It tells you exactly which line and column to fix. If you have a big catalogue to clean up, I can do the product upload for you."
+            "text": "Not yet. It tells you exactly which line and column to fix. For a big catalogue, I can do the upload for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How big a file can it check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 20 MB, which is tens of thousands of rows; the check takes a second or two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download the report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download report (CSV) lists every issue with its line and column."
           }
         }
       ]
@@ -148,67 +166,93 @@
     </div>
   </header>
 
-  <main id="main" class="wrap wrap--wide tool-page">
+  
+  <main id="main" class="wrap wrap--wide tool-page t3" data-tool="shopify-csv-checker">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Free tools</a><span aria-hidden="true">/</span><span>Shopify Product CSV Checker</span></nav>
-    <header class="phead">
-      <p class="eyebrow"><span class="num">Free tool</span> Shopify · No sign-up</p>
-      <h1>Shopify <em>CSV checker</em></h1>
-      <p class="lead">Drop in your product CSV and see what would break the import: wrong columns, bad prices, duplicate variants, broken image links and more. Your file never leaves your browser.</p>
-    </header>
-    <section class="tool" id="csv-app" aria-label="Shopify product CSV checker">
-      <div id="csv-start">
-        <div class="drop" id="csv-drop" role="button" tabindex="0" aria-label="Choose a product CSV file to check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 18v-6m0 0-2.5 2.5M12 12l2.5 2.5"/></svg>
-          <strong>Drop your product CSV here</strong>
-          <span>or click to choose a file · up to 20 MB</span>
-          <input type="file" id="csv-file" accept=".csv,text/csv" tabindex="-1">
-        </div>
-        <div class="actions" style="margin-top:14px"><button type="button" class="tbtn" id="csv-sample">No file handy? Try a sample with mistakes</button></div>
+    <header class="t3-head">
+      <div class="t3-head__icon" aria-hidden="true"><span class="t3-conv"><b>.csv</b><i>→</i><b class="is-on">✓</b></span></div>
+      <div>
+        <p class="eyebrow"><span class="num">Free tool</span> E-commerce · Shopify · Nothing uploaded</p>
+        <h1 class="t3-title"><span>SHOPIFY</span> <em>CSV CHECK</em></h1>
+        <p class="lead">Drop your product file and get every problem with its line and column before Shopify rejects it or imports it wrong. On the 3D sheet each issue is a strip: red for errors, amber for warnings.</p>
       </div>
-      <div id="csv-out" aria-live="polite"></div>
-      <p class="tool__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your file is checked on your device. Nothing is uploaded or stored.</p>
+      <ul class="t3-badges"><li>Old and new formats</li><li>Line-by-line report</li><li>Nothing uploaded</li></ul>
+    </header>
+    <section class="t3-panel" aria-label="Shopify Product CSV Checker">
+      
+        <div class="t3-calc t3-legacy" id="csv-app">
+          <div id="csv-start">
+            <div class="t3-drop" id="csv-drop" role="button" tabindex="0" aria-label="Choose a product CSV file to check"><span class="t3-drop__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span><strong>Drop your product CSV here</strong><span>or click to choose a file · up to 20 MB</span><input type="file" id="csv-file" accept=".csv,text/csv" tabindex="-1" hidden></div>
+            <div class="t3-row"><button type="button" class="t3-btn t3-btn--ghost" id="csv-sample">No file handy? Try a sample with mistakes</button><span class="t3-safe">Your file is checked on your device.</span></div>
+          </div>
+          <div id="csv-out" aria-live="polite"></div>
+        </div>
+      
+        <div class="t3-stage" style="--glow:rgba(149, 191, 71, .26)">
+          <canvas data-stage role="img" aria-label="Your CSV check as strips on a sheet: a summary line on top, errors in red and warnings in amber, with the line and column of each."></canvas>
+          <span class="t3-stage__tag"></span>
+          <span class="t3-stage__hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/><circle cx="12" cy="12" r="9"/></svg> Drag to turn</span>
+          <span class="t3-stage__load" aria-hidden="true"></span>
+        </div>
+      <p class="t3-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Your file is read and checked in your browser. It is never uploaded, so supplier prices and stock stay private.</p>
     </section>
-
-    <article class="prose tool-prose">
-      <h2>What this checker looks for</h2>
-      <ul>
-        <li><strong>Column names.</strong> Shopify renamed several columns (for example <code>Handle</code> is now <code>URL handle</code> and <code>Variant Price</code> is now <code>Price</code>). The checker spots files that mix the old and new formats, duplicate columns, and columns Shopify won't recognise.</li>
-        <li><strong>Handles and variants.</strong> Handles with spaces or symbols, rows of one product that aren't together, two products sharing a handle, a missing <em>Option1 name</em>, and variants with the same option values twice.</li>
-        <li><strong>Prices and stock.</strong> Prices with currency symbols or commas, compare-at prices that aren't higher than the price, variants without a price, and stock quantities that aren't whole numbers.</li>
-        <li><strong>Excel damage.</strong> SKUs and barcodes turned into scientific notation like <code>8.9E+12</code>, and files not saved as UTF-8, which breaks characters such as é or £.</li>
-        <li><strong>Images.</strong> Image cells that aren't web links, http instead of https, and Google Drive or Dropbox share links that open a page instead of the image file.</li>
-        <li><strong>Status and SEO.</strong> Status values other than active, draft or archived, published values other than true or false, and SEO titles or descriptions over Shopify's limits.</li>
-      </ul>
-
-      <h2>How to use it</h2>
-      <ol>
-        <li>Export or save your product sheet as a CSV file (in Excel choose <em>CSV UTF-8</em>).</li>
-        <li>Drop the file into the box above. The check takes a second, even for thousands of rows.</li>
-        <li>Fix the <strong>errors</strong> first, then read the warnings. Each one shows the line number from your file.</li>
-        <li>Import a few products in Shopify first, check them, then import the rest.</li>
-      </ol>
-      <p>New to Shopify product files? Read my step-by-step guide: <a href="/blog/shopify-product-csv-import/">Shopify product CSV import without mistakes</a>.</p>
-
-      <h2>FAQ</h2>
-      <h3>Is my product file uploaded anywhere?</h3>
-      <p>No. The file is read and checked by JavaScript in your own browser. It is never sent to a server, so supplier prices and stock data stay private.</p>
-      <h3>Does a clean result guarantee the import will work?</h3>
-      <p>It catches the most common problems, but Shopify has the final say. Always import two or three products first and check them in your admin and on the storefront before importing the whole file.</p>
-      <h3>Does it work with the old Shopify CSV format?</h3>
-      <p>Yes. It understands both the older headers (Handle, Body (HTML), Variant Price, Image Src) and the current ones (URL handle, Description, Price, Product image URL), and warns you when a file mixes the two.</p>
-      <h3>Can it fix my file automatically?</h3>
-      <p>Not yet. It tells you exactly which line and column to fix. If you have a big catalogue to clean up, I can do the product upload for you.</p>
-
-    </article>
-    <div class="tool-cta">
+    
+    <section class="t3-sec" aria-labelledby="t3-steps">
+      <h2 class="t3-h2" id="t3-steps" data-r>Three steps, and you are done</h2>
+      <ol class="t3-steps">
+        <li class="t3-step" data-r style="--i:0"><div class="t3-step__art" aria-hidden="true"><div class="m-drop"><span class="m-drop__icon">↑</span><b>products.csv</b><small>1,240 rows</small></div></div><p><b>1</b>Drop your product CSV.</p></li>
+        <li class="t3-step" data-r style="--i:1"><div class="t3-step__art" aria-hidden="true"><div class="m-table"><p><span>Errors</span><b>3</b></p><p><span>Warnings</span><b>7</b></p></div></div><p><b>2</b>Read the problems, with line numbers.</p></li>
+        <li class="t3-step" data-r style="--i:2"><div class="t3-step__art" aria-hidden="true"><div class="m-text"><span>Fix · import 3 products · check</span></div></div><p><b>3</b>Fix them, test a few, then import the rest.</p></li></ol>
+    </section>
+    
+    <section class="t3-sec" aria-labelledby="t3-uses">
+      <h2 class="t3-h2" id="t3-uses" data-r>When you need it</h2>
+      <ul class="t3-uses">
+        <li class="t3-use" data-r style="--i:0"><span class="t3-use__say">“Half my variants didn’t import.”</span><div class="t3-use__art" aria-hidden="true"><svg viewBox="0 0 120 150" class="m-svg"><rect x="14" y="22" width="92" height="106" rx="16" fill="#ff4f7b"/><text x="60" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="24" fill="#ffffff">Opt1</text><text x="60" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#ffffff">variants</text></svg></div><h3>Variants</h3><p>Rows of one product must sit together with the same handle, and each variant needs a unique option value. The check finds the rows that break this.</p></li>
+        <li class="t3-use" data-r style="--i:1"><span class="t3-use__say">“The SKUs turned into 8.9E+12.”</span><div class="t3-use__art" aria-hidden="true"><svg viewBox="0 0 120 150" class="m-svg"><rect x="14" y="22" width="92" height="106" rx="16" fill="#ffb01f"/><text x="60" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="24" fill="#1a1c24">E+12</text><text x="60" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#1a1c24">Excel</text></svg></div><h3>Excel damage</h3><p>Excel turns long numbers into scientific notation. The check spots them so you can format the column as text and export again.</p></li>
+        <li class="t3-use" data-r style="--i:2"><span class="t3-use__say">“The supplier’s image links don’t show.”</span><div class="t3-use__art" aria-hidden="true"><svg viewBox="0 0 120 150" class="m-svg"><rect x="14" y="22" width="92" height="106" rx="16" fill="#2f5bff"/><text x="60" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="24" fill="#ffffff">img</text><text x="60" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#ffffff">links</text></svg></div><h3>Images</h3><p>Google Drive and Dropbox share links open a page, not the picture. The check flags them and http links.</p></li></ul>
+    </section>
+    
+    <section class="t3-sec" aria-labelledby="t3-table">
+      <h2 class="t3-h2" id="t3-table" data-r>Old and new column names</h2>
+      <div class="t3-table" data-r><table><thead><tr><th scope="col">Old export</th><th scope="col">Current template</th></tr></thead><tbody><tr><td>Handle</td><td>URL handle</td></tr><tr><td>Body (HTML)</td><td>Description</td></tr><tr><td>Variant Price</td><td>Price</td></tr><tr><td>Variant Compare At Price</td><td>Compare-at price</td></tr><tr><td>Variant SKU</td><td>SKU</td></tr><tr><td>Variant Inventory Qty</td><td>Inventory quantity</td></tr><tr><td>Image Src</td><td>Product image URL</td></tr><tr><td>Published</td><td>Published on online store</td></tr></tbody></table></div>
+      <p class="t3-note" data-r>Shopify reads both, but not a mix of the two in one file. The checker warns you when a file mixes them.</p>
+    </section>
+    
+    <section class="t3-sec" aria-labelledby="t3-example">
+      <h2 class="t3-h2" id="t3-example" data-r>A worked example</h2>
+      <div class="t3-example" data-r><div><h3>A typical supplier file</h3><p>A 1,240-row file had prices like “৳2,450”, two products sharing the handle “linen-shirt”, and barcodes shown as 8.90123E+12.</p><p>The check listed each with its line number: 3 errors to fix before importing and 7 warnings to look at.</p></div><div class="t3-example__math"><p><span>Errors</span><b>3 · block the import</b></p><p><span>Warnings</span><b>7 · worth a look</b></p></div></div>
+    </section>
+    
+    <section class="t3-sec" aria-labelledby="t3-mistakes">
+      <h2 class="t3-h2" id="t3-mistakes" data-r>Mistakes that are easy to make</h2>
+      <ul class="t3-mistakes">
+        <li class="t3-mistake" data-r style="--i:0"><span class="t3-mistake__x" aria-hidden="true">!</span><h3>Saving as plain CSV from Excel</h3><p>Choose CSV UTF-8, or letters like é and ৳ break.</p></li>
+        <li class="t3-mistake" data-r style="--i:1"><span class="t3-mistake__x" aria-hidden="true">!</span><h3>Importing everything at once</h3><p>Import two or three products first and check them in the admin and on the storefront.</p></li>
+        <li class="t3-mistake" data-r style="--i:2"><span class="t3-mistake__x" aria-hidden="true">!</span><h3>Symbols in prices</h3><p>Prices are numbers only: 2450, not ৳2,450.</p></li></ul>
+    </section>
+    
+    <section class="t3-sec" aria-labelledby="t3-faq">
+      <h2 class="t3-h2" id="t3-faq" data-r>Questions people ask</h2>
+      <div class="t3-faq">
+        <details class="t3-faq__item" data-r style="--i:0" open><summary>Is my product file uploaded anywhere?</summary><p>No. It is read and checked in your own browser. Nothing is sent to a server.</p></details>
+        <details class="t3-faq__item" data-r style="--i:1" open><summary>Does a clean result guarantee the import will work?</summary><p>It catches the most common problems, but Shopify has the final say. Always import a few products first.</p></details>
+        <details class="t3-faq__item" data-r style="--i:0"><summary>Does it work with the old Shopify CSV format?</summary><p>Yes. It understands the older headers and the current ones, and warns when a file mixes the two.</p></details>
+        <details class="t3-faq__item" data-r style="--i:1"><summary>Can it fix my file automatically?</summary><p>Not yet. It tells you exactly which line and column to fix. For a big catalogue, I can do the upload for you.</p></details>
+        <details class="t3-faq__item" data-r style="--i:0"><summary>How big a file can it check?</summary><p>Up to 20 MB, which is tens of thousands of rows; the check takes a second or two.</p></details>
+        <details class="t3-faq__item" data-r style="--i:1"><summary>Can I download the report?</summary><p>Yes. Download report (CSV) lists every issue with its line and column.</p></details></div>
+    </section>
+    
+    <div class="tool-cta" data-r>
       <div><h2>Want this done for you?</h2><p>I build and fix Shopify stores, speed up slow websites and set up SEO the right way. Tell me what you're working on.</p></div>
       <a href="/#contact" class="btn btn--accent"><span>Let's talk</span></a>
     </div>
     <section class="more-tools" aria-labelledby="more-tools">
-      <h2 id="more-tools">More free tools <a href="/tools/" style="float:right;text-transform:none;letter-spacing:0;color:var(--accent-2)">See all 67 →</a></h2>
-      <div class="tools-grid"><a class="tool-card" href="/tools/shopify-speed-checker/" data-cat="ecommerce"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 16a9 9 0 1 1 17.4 0"/><path d="m12 14 4.5-4.5"/><circle cx="12" cy="14" r="1.6"/><path d="M8 20h8"/></svg></span><h3>Shopify Speed Checker</h3><p>See which apps slow your store, which still use script tags before March 1, 2027, and whether your hero image loads first.</p><span class="tool-card__foot"><span class="tool-card__tag">E-commerce</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/website-cost-calculator/" data-cat="business"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><path d="M9.5 8.5h3.2a1.4 1.4 0 0 1 0 2.8h-1.4a1.4 1.4 0 0 0 0 2.8h3.2M11 7v1.5M11 14.1v1.4"/></svg></span><h3>Website Cost Calculator</h3><p>Pick Shopify, WordPress or Webflow, your pages or products and features, and see the price and delivery time.</p><span class="tool-card__foot"><span class="tool-card__tag">Business</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/meta-tag-preview/" data-cat="seo"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><h3>Meta Tag &amp; Google Preview Tool</h3><p>See how your page title and description look in Google and on social media, then copy ready-made meta tags.</p><span class="tool-card__foot"><span class="tool-card__tag">SEO</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/qr-code-generator/" data-cat="marketing"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><h3>QR Code Generator</h3><p>Make QR codes for a link, WhatsApp chat, Wi-Fi network, email or phone number. Download PNG or SVG.</p><span class="tool-card__foot"><span class="tool-card__tag">Marketing</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></div>
+      <h2 id="more-tools">What next <a href="/tools/" style="float:right;text-transform:none;letter-spacing:0;color:var(--accent-2)">See all 67 →</a></h2>
+      <div class="tools-grid"><a class="tool-card" href="/tools/shopify-speed-checker/"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 16a9 9 0 1 1 17.4 0"/><path d="m12 14 4.5-4.5"/><circle cx="12" cy="14" r="1.6"/><path d="M8 20h8"/></svg></span><h3>Shopify Speed Checker</h3><p>See which apps slow your store, which still use script tags before March 1, 2027, and whether your hero image loads first.</p><span class="tool-card__foot"><span class="tool-card__tag">E-commerce</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/profit-margin-calculator/"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><h3>Profit Margin Calculator</h3><p>Work out profit per order, margin and break-even ROAS for a product.</p><span class="tool-card__foot"><span class="tool-card__tag">E-commerce</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/csv-to-json/"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></span><h3>CSV to JSON Converter</h3><p>Convert CSV to JSON and back, with quotes, delimiters and header rows handled.</p><span class="tool-card__foot"><span class="tool-card__tag">Developer</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="tool-card" href="/tools/website-cost-calculator/"><span class="tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><path d="M9.5 8.5h3.2a1.4 1.4 0 0 1 0 2.8h-1.4a1.4 1.4 0 0 0 0 2.8h3.2M11 7v1.5M11 14.1v1.4"/></svg></span><h3>Website Cost Calculator</h3><p>Pick Shopify, WordPress or Webflow, your pages or products and features, and see the price and delivery time.</p><span class="tool-card__foot"><span class="tool-card__tag">Business</span><span class="tool-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></div>
     </section>
   </main>
+
 
   <footer class="footer">
     <div class="footer__top">
@@ -241,7 +285,8 @@
   <script src="/assets/js/footer-name.js?v=20261208a" defer></script>
   <script src="/assets/js/digi.js?v=20261223a" defer></script>
   <script src="/assets/js/scene.min.js?v=20261225a" defer></script>
-  <script src="/assets/js/tools/csv-checker.js?v=20261230a" defer></script>
+<script src="/assets/js/tools/csv-checker.js?v=20261230a" defer></script>
+    <script type="module" src="/assets/js/t3d/shopify-csv-checker.js?v=20270102c"></script>
   <script src="/assets/js/chat.js?v=20261208b" defer></script>
   <script src="/assets/js/cal.js?v=20261224b" defer></script>
 </body>

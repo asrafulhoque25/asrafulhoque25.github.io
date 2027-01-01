@@ -191,6 +191,8 @@ def page(t, all_tools, count_all):
     h1a, h1b = t['h1']
     panel = t['panel'](t) if callable(t.get('panel')) else converter_panel(t)
     badges = ''.join(f'<li>{b}</li>' for b in t['badges'])
+    # Older tools whose checking code is kept as it was (a classic script that fills the panel)
+    legacy = ''.join(f'<script src="{src}" defer></script>\n  ' for src in t.get('legacy_js', []))
     body = f'''
   <main id="main" class="wrap wrap--wide tool-page t3" data-tool="{t['slug']}">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Free tools</a><span aria-hidden="true">/</span><span>{e(t['name'])}</span></nav>
@@ -206,7 +208,7 @@ def page(t, all_tools, count_all):
     <section class="t3-panel" aria-label="{e(t['name'])}">
       {panel}
       {stage(t)}
-      <p class="t3-private">{LOCK} Everything happens in your browser. Nothing you type or open is sent anywhere.</p>
+      <p class="t3-private">{LOCK} {t.get('private', 'Everything happens in your browser. Nothing you type or open is sent anywhere.')}</p>
     </section>
     {steps(t)}
     {uses(t)}
@@ -266,7 +268,7 @@ def page(t, all_tools, count_all):
   <script src="/assets/js/footer-name.js?v=20261208a" defer></script>
   <script src="/assets/js/digi.js?v=20261223a" defer></script>
   <script src="/assets/js/scene.min.js?v=20261225a" defer></script>
-  <script type="module" src="/assets/js/t3d/{t['slug']}.js?v={V}"></script>
+{legacy}  <script type="module" src="/assets/js/t3d/{t['slug']}.js?v={V}"></script>
   <script src="/assets/js/chat.js?v=20261208b" defer></script>
   <script src="/assets/js/cal.js?v=20261224b" defer></script>
 </body>
