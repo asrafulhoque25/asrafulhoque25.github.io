@@ -99,3 +99,13 @@ Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except th
 - [Favicon Generator](https://asrafulhoque25.github.io/tools/favicon-generator/): Turn your logo into favicon.ico, Apple and Android icons, a web manifest and the HTML tags.
 - [JSON Formatter & Validator](https://asrafulhoque25.github.io/tools/json-formatter/): Format, validate and minify JSON, with the exact line and column of any error.
 - [Case Converter & Slug Generator](https://asrafulhoque25.github.io/tools/case-converter/): Convert text to Title Case, sentence case, UPPERCASE, camelCase or a clean URL slug.
+- [Image Resizer](https://asrafulhoque25.github.io/tools/image-resizer/): Resize many photos at once by pixels, percent or social media size, then download a ZIP.
+- [Merge PDF](https://asrafulhoque25.github.io/tools/merge-pdf/): Combine PDFs in any order, pick pages from each, and add images as pages. Files stay on your device.
+- [Image Converter (JPG, PNG, WebP, AVIF)](https://asrafulhoque25.github.io/tools/image-converter/): Convert images between JPG, PNG, WebP and AVIF in bulk, with quality control and a ZIP download.
+- [Colour Converter (HEX, RGB, HSL, CMYK)](https://asrafulhoque25.github.io/tools/color-converter/): Convert colours between HEX, RGB, HSL, HSV and CMYK, with shades, contrast and a 3D colour cube.
+- [Unix Timestamp Converter](https://asrafulhoque25.github.io/tools/unix-timestamp-converter/): Turn Unix timestamps into dates and dates into timestamps, in any time zone, with a 3D clock.
+- [Base64 Encoder and Decoder](https://asrafulhoque25.github.io/tools/base64-encoder-decoder/): Encode and decode Base64 for text and files, UTF-8 safe, with a 3D view of the bits.
+- [Ounces to ml Converter](https://asrafulhoque25.github.io/tools/oz-to-ml/): Convert US or UK fluid ounces to millilitres and back, with a 3D jug that fills to the amount.
+- [Kg to Lbs Converter](https://asrafulhoque25.github.io/tools/kg-to-lbs/): Convert kilograms and pounds both ways, with lb and oz, stones and a 3D scale.
+- [Cm to Inches Converter](https://asrafulhoque25.github.io/tools/cm-to-inches/): Convert centimetres and inches both ways, with feet and inches and a 3D tape measure.
+- [Celsius to Fahrenheit Converter](https://asrafulhoque25.github.io/tools/celsius-to-fahrenheit/): Convert Celsius and Fahrenheit both ways, with Kelvin and a 3D thermometer.
