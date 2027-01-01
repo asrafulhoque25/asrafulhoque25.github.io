@@ -10,7 +10,7 @@ import { textSprite, canvasTex } from '../core/tex.js';
 import { samplePhoto } from '../core/files.js';
 import { bytes } from '../core/ui.js';
 
-export const FORMAT_COL = { JPG: '#ffb01f', PNG: '#17c3a2', WEBP: '#4d6bff', AVIF: '#ff4f7b', GIF: '#a35bff', BMP: '#9aa0b4', HEIC: '#ff7a3d' };
+export const FORMAT_COL = { JPG: '#ffb01f', PNG: '#17c3a2', WEBP: '#4d6bff', AVIF: '#ff4f7b', GIF: '#a35bff', BMP: '#9aa0b4', HEIC: '#ff7a3d', SVG: '#e6b422', PDF: '#e63329' };
 const RUN = 4.3; // cards travel from -RUN to +RUN
 const SPEED = 1.45;
 const Y = 1.55;
@@ -167,20 +167,20 @@ export default function portalScene(canvas) {
   stage.onResize((w, h, aspect) => stage.frame({ distance: Math.max(10, 4.2 / (Math.tan((15 * Math.PI) / 180) * aspect)) }));
   stage.start();
 
-  function set({ items = [], to: target = 'WEBP' } = {}) {
+  function set({ items = [], to: target = 'WEBP', from = '', hint = 'add images to convert' } = {}) {
     to = target;
     const col = new Color(FORMAT_COL[to] || '#4d6bff');
     ringMat.emissive.copy(col);
     veilMat.color.copy(col);
     pMat.color.copy(col).lerp(new Color('#ffffff'), 0.35);
     clear();
-    const list = items.length ? items.slice(0, 3) : [{ src: null, from: 'PNG', inSize: 2400000, outSize: null }];
+    const list = items.length ? items.slice(0, 3) : [{ src: null, from: from || 'PNG', inSize: 2400000, outSize: null }];
     list.forEach((it, i) => cards.push(makeCard(it, i, list.length)));
     if (tag) {
       const first = items[0];
       tag.innerHTML = first
         ? `<b>${first.from} → ${to}</b><span>${bytes(items.reduce((s, it) => s + it.inSize, 0))} → ${items.every((it) => it.outSize) ? bytes(items.reduce((s, it) => s + it.outSize, 0)) : '…'}</span>`
-        : `<b>→ ${to}</b><span>add images to convert</span>`;
+        : `<b>${from ? `${from} ` : ''}→ ${to}</b><span>${hint}</span>`;
       tag.classList.add('is-on');
     }
   }

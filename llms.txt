@@ -139,3 +139,13 @@ Tools by Md Asraful Hoque. Free and no sign-up. All run in the browser except th
 - [Morse Code Translator](https://asrafulhoque25.github.io/tools/morse-code-translator/): Translate text and Morse code both ways, and play it as sound and light.
 - [PX to REM Converter](https://asrafulhoque25.github.io/tools/px-to-rem-converter/): Convert px and rem both ways with any base font size.
 - [Regex Tester](https://asrafulhoque25.github.io/tools/regex-tester/): Test regular expressions live, with highlighted matches, groups and replace.
+- [Crop Image](https://asrafulhoque25.github.io/tools/crop-image/): Crop photos by dragging or by exact pixels, with square, 16:9 and photo shapes.
+- [Image Colour Picker](https://asrafulhoque25.github.io/tools/image-color-picker/): Pick colours from a photo and get its main colours as a palette.
+- [JPG to PDF (Images to PDF)](https://asrafulhoque25.github.io/tools/image-to-pdf/): Turn photos and scans into one PDF, one image per page, on A4 or Letter.
+- [Add Watermark to Image](https://asrafulhoque25.github.io/tools/image-watermark/): Add a text or logo watermark to many photos at once, in a corner or tiled.
+- [Organize PDF Pages](https://asrafulhoque25.github.io/tools/organize-pdf/): Reorder, rotate and delete PDF pages, with page pictures.
+- [Add Page Numbers to PDF](https://asrafulhoque25.github.io/tools/pdf-page-numbers/): Number PDF pages, choose the position and style, and skip the cover.
+- [PDF to JPG](https://asrafulhoque25.github.io/tools/pdf-to-jpg/): Turn every PDF page into a JPG, PNG or WebP image, up to 300 dpi.
+- [Rotate and Flip Image](https://asrafulhoque25.github.io/tools/rotate-flip-image/): Rotate photos 90° or 180°, mirror or flip them, one or many at once.
+- [Split PDF](https://asrafulhoque25.github.io/tools/split-pdf/): Split a PDF by page ranges, into single pages, or pull out the pages you pick.
+- [SVG to PNG Converter](https://asrafulhoque25.github.io/tools/svg-to-png/): Turn SVG files or code into sharp PNG, JPG or WebP at any size.

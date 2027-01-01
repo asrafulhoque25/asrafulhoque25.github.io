@@ -94,11 +94,15 @@ export default function stackScene(canvas) {
     stacks = [];
   }
 
+  let cols = 1;
+  let lastAspect = 1;
   function build(files) {
     clear();
     const shown = files.slice(0, MAX_FILES);
     const n = shown.length;
     const perRow = n > 3 ? Math.ceil(n / 2) : n;
+    cols = Math.max(1, perRow);
+    refit();
     total = files.reduce((s, f) => s + f.pages, 0);
     const mergedSheets = [];
     shown.forEach((f, i) => {
@@ -192,7 +196,12 @@ export default function stackScene(canvas) {
       tag.style.transform = `translate(${spot.x}px, ${spot.y}px)`;
     }
   });
-  stage.onResize((w, h, aspect) => stage.frame({ distance: Math.max(7.5, 2.9 / (Math.tan((15 * Math.PI) / 180) * aspect)) }));
+  // Frame the camera on the stacks that are actually shown, so one file fills the stage
+  function refit() {
+    const half = (cols * (PW + 0.42)) / 2 + 0.5;
+    stage.frame({ distance: Math.min(22, Math.max(5.6, half / (Math.tan((15 * Math.PI) / 180) * lastAspect), cols > 1 ? 7.5 : 5.6)) });
+  }
+  stage.onResize((w, h, aspect) => { lastAspect = aspect; refit(); });
   build(SAMPLE);
   stage.start();
 
